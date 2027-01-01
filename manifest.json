@@ -1,0 +1,16 @@
+{
+  "name": "Archidoc - Archivage Digital",
+  "short_name": "Archidoc",
+  "description": "Archivage par département avec clôture journalière et vidage automatique de dossier.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%232563eb'/><path d='M25 35h50v40H25z' fill='none' stroke='white' stroke-width='6'/><path d='M35 25h30v10H35z' fill='white'/><path d='M42 53h16' stroke='white' stroke-width='6' stroke-linecap='round'/></svg>",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
