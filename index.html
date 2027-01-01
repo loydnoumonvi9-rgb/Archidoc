@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#0f172a" />
   <style>
     :root {
-      --sidebar: #0f172a;
-      --sidebar-hover: #1e293b;
-      --sidebar-active: #2563eb;
-      --bg: #f1f5f9;
+      --sidebar: #0b1224;
+      --sidebar-hover: #17233f;
+      --sidebar-active: linear-gradient(135deg, #2563eb, #0ea5e9);
+      --bg: #eef2f7;
       --surface: #ffffff;
       --surface-2: #f8fafc;
       --border: #e2e8f0;
@@ -21,48 +21,68 @@
       --primary-hover: #1d4ed8;
       --success: #16a34a;
       --danger: #dc2626;
-      --radius: 12px;
+      --radius: 14px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
     .hidden { display: none !important; }
 
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .anim-in { animation: fadeSlide 0.28s var(--ease) both; }
+    .shimmer-bar {
+      background: linear-gradient(90deg, #16a34a 0%, #38bdf8 50%, #16a34a 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.6s linear infinite;
+    }
+
     .app-shell { display: flex; min-height: 100vh; }
     .sidebar {
-      width: 260px; background: var(--sidebar); color: #e2e8f0;
+      width: 268px; background: var(--sidebar); color: #e2e8f0;
       display: flex; flex-direction: column; flex-shrink: 0;
       position: sticky; top: 0; height: 100vh; z-index: 40;
+      box-shadow: 4px 0 24px rgba(2, 6, 23, 0.14);
     }
     .sidebar-brand {
       padding: 16px 18px; border-bottom: 1px solid rgba(255,255,255,0.08);
-      display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem;
+      display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 1.15rem;
     }
     .sidebar-section-title {
-      padding: 12px 12px 4px; font-size: 0.7rem; text-transform: uppercase;
-      letter-spacing: 0.06em; color: #94a3b8; font-weight: 700;
+      padding: 12px 12px 4px; font-size: 0.69rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: #94a3b8; font-weight: 700;
     }
-    .sidebar-nav { padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; flex: 1; overflow-y: auto; }
+    .sidebar-nav { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
     .nav-btn {
       width: 100%; text-align: left; background: transparent; color: #cbd5e1;
-      padding: 9px 12px; border-radius: 8px; font-size: 0.89rem; font-weight: 600;
+      padding: 9px 12px; border-radius: 10px; font-size: 0.89rem; font-weight: 600;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      transition: transform 0.18s var(--ease), background 0.2s var(--ease), color 0.2s var(--ease);
     }
-    .nav-btn:hover { background: var(--sidebar-hover); color: #fff; }
-    .nav-btn.active { background: var(--sidebar-active); color: #fff; }
+    .nav-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .nav-btn:hover { background: var(--sidebar-hover); color: #fff; transform: translateX(2px); }
+    .nav-btn.active { background: var(--sidebar-active); color: #fff; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35); }
     .nav-count {
-      font-size: 0.72rem; background: rgba(255,255,255,0.14); color: #fff;
-      padding: 1px 7px; border-radius: 999px;
+      font-size: 0.72rem; background: rgba(255,255,255,0.16); color: #fff;
+      padding: 2px 7px; border-radius: 999px;
     }
     .sidebar-footer {
       padding: 12px; border-top: 1px solid rgba(255,255,255,0.08);
       display: flex; flex-direction: column; gap: 8px;
     }
     .profile-box {
-      background: rgba(255,255,255,0.06); border-radius: 10px; padding: 10px;
+      background: rgba(255,255,255,0.06); border-radius: 12px; padding: 10px;
       display: flex; align-items: center; gap: 10px;
     }
     .avatar {
-      width: 34px; height: 34px; border-radius: 999px; background: var(--primary);
+      width: 36px; height: 36px; border-radius: 999px;
+      background: linear-gradient(135deg, #2563eb, #06b6d4);
       display: grid; place-items: center; font-weight: 800; color: #fff; flex-shrink: 0;
     }
     .profile-meta { min-width: 0; }
@@ -72,7 +92,7 @@
     .main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
@@ -83,19 +103,26 @@
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+      animation: fadeSlide 0.26s var(--ease) both;
     }
     h2, h3 { margin-top: 0; }
     .muted { color: var(--muted); font-size: 0.88rem; }
     .grid { display: grid; gap: 14px; }
     .grid-2 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
     .grid-3 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 16px; }
     .kpi {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 14px 16px; border-left: 4px solid var(--primary);
+      padding: 15px 16px; position: relative; overflow: hidden;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
     }
-    .kpi-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+    .kpi::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+      background: linear-gradient(180deg, #2563eb, #06b6d4);
+    }
+    .kpi-label { font-size: 0.76rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
     .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; }
 
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -114,30 +141,34 @@
 
     label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
     input, select {
-      width: 100%; padding: 10px 12px; border-radius: 8px;
+      width: 100%; padding: 10px 12px; border-radius: 10px;
       border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.92rem;
+      transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
-    input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; background: #fff; }
+    input:focus, select:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16); background: #fff; }
 
     button {
-      padding: 10px 16px; border: none; border-radius: 8px;
+      padding: 10px 16px; border: none; border-radius: 10px;
       background: var(--primary); color: #fff; font-weight: 600; cursor: pointer; font-size: 0.9rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: transform 0.16s var(--ease), filter 0.18s var(--ease), background 0.18s var(--ease);
     }
-    button:hover { background: var(--primary-hover); }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
+    button:active:not(:disabled) { transform: scale(0.98); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-secondary { background: #e2e8f0; color: #0f172a; }
-    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-secondary:hover:not(:disabled) { background: #cbd5e1; }
     .btn-success { background: var(--success); }
-    .btn-success:hover { background: #15803d; }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
     .btn-danger { background: var(--danger); }
-    .btn-danger:hover { background: #b91c1c; }
-    .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 8px; }
 
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.89rem; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     th { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; background: var(--surface-2); }
 
-    .alert { padding: 11px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.89rem; font-weight: 500; }
+    .alert { padding: 11px 14px; border-radius: 10px; margin-bottom: 14px; font-size: 0.89rem; font-weight: 500; animation: fadeSlide 0.22s var(--ease); }
     .alert-info { background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; }
     .alert-ok { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
     .alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
@@ -148,19 +179,20 @@
       padding: 8px 10px; font-family: monospace; font-size: 0.79rem; word-break: break-all;
     }
     .upload-zone {
-      border: 2px dashed #93c5fd; border-radius: var(--radius); padding: 30px 18px;
-      text-align: center; background: #eff6ff;
+      border: 2px dashed #60a5fa; border-radius: var(--radius); padding: 30px 18px;
+      text-align: center; background: linear-gradient(180deg, #eff6ff, #f8fafc);
     }
-    .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 10px; overflow: hidden; margin-top: 10px; }
-    .progress-bar { background: var(--success); height: 100%; width: 0%; transition: width 0.2s; }
+    .progress-wrap { background: #e2e8f0; border-radius: 999px; height: 11px; overflow: hidden; margin-top: 10px; }
+    .progress-bar { height: 100%; width: 0%; transition: width 0.25s var(--ease); border-radius: 999px; }
     .status-ok { color: #15803d; font-weight: 700; }
     .status-err { color: #b91c1c; font-weight: 700; }
     .status-wait { color: #b45309; font-weight: 700; }
 
-    .bar-row { margin-bottom: 10px; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; margin-bottom: 4px; }
-    .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
+    /* Stats : tableau diagramme + circulaire */
+    .stats-layout { display: grid; grid-template-columns: minmax(240px, 320px) 1fr; gap: 18px; align-items: center; }
+    .mini-bar-track { height: 10px; width: 120px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+    .mini-bar-fill { height: 100%; border-radius: 999px; transition: width 0.45s var(--ease); }
+    .legend-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; margin-right: 6px; }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
@@ -169,15 +201,17 @@
     .modal-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       width: 100%; max-width: 920px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+      animation: fadeSlide 0.22s var(--ease);
     }
     .modal-body { padding: 12px; overflow: auto; flex: 1; background: #0f172a; }
     .modal-body iframe, .modal-body img { width: 100%; height: 70vh; object-fit: contain; border: none; }
 
     @media (max-width: 860px) {
       .menu-toggle { display: inline-flex; }
-      .sidebar { position: fixed; left: -270px; transition: left 0.2s ease; }
+      .sidebar { position: fixed; left: -275px; transition: left 0.24s var(--ease); }
       .sidebar.open { left: 0; }
       .sidebar-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); z-index: 35; }
+      .stats-layout { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -188,12 +222,18 @@
 <div class="app-shell">
   <aside id="sidebar" class="sidebar hidden">
     <div class="sidebar-brand">
-      <!-- Logo SVG inspiré de la capture -->
-      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-        <rect width="36" height="36" rx="9" fill="#2563eb"/>
-        <rect x="8" y="9" width="14" height="18" rx="2.5" fill="#ffffff" fill-opacity="0.95"/>
-        <rect x="14" y="12" width="14" height="16" rx="2.5" fill="#93c5fd"/>
-        <path d="M17 17h8M17 21h6" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+      <!-- Logo SVG inspiré de la capture[span_0](start_span)[span_0](end_span) -->
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="url(#logoGrad)"/>
+        <rect x="8" y="8" width="14" height="19" rx="2.5" fill="#ffffff" fill-opacity="0.96"/>
+        <rect x="14" y="11" width="14" height="17" rx="2.5" fill="#bae6fd"/>
+        <path d="M17 16.5h8M17 20.5h6" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="logoGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#2563eb"/>
+            <stop offset="1" stop-color="#06b6d4"/>
+          </linearGradient>
+        </defs>
       </svg>
       <div>
         <div>Archidoc</div>
@@ -211,7 +251,7 @@
           <div id="profileRole" class="profile-role">Session</div>
         </div>
       </div>
-      <button id="btnInstallPwa" class="btn-success btn-sm hidden">Télécharger / Installer</button>
+      <button id="btnInstallPwa" class="btn-success btn-sm hidden">Installer l'appli</button>
       <button id="btnLogout" class="btn-danger btn-sm hidden">Déconnexion</button>
     </div>
   </aside>
@@ -224,7 +264,7 @@
         <span id="roleBadge" class="badge hidden"></span>
       </div>
       <div class="row">
-        <button id="btnHeaderInstall" class="btn-success btn-sm hidden">Télécharger / Installer</button>
+        <button id="btnHeaderInstall" class="btn-success btn-sm hidden">Installer l'appli</button>
       </div>
     </header>
 
@@ -252,8 +292,8 @@
       <section id="viewSuperAdmin" class="hidden">
         <div class="kpi-grid">
           <div class="kpi"><div class="kpi-label">Entreprises</div><div id="kpiCompanies" class="kpi-val">0</div></div>
-          <div class="kpi" style="border-left-color:var(--success);"><div class="kpi-label">Actives</div><div id="kpiActiveCompanies" class="kpi-val">0</div></div>
-          <div class="kpi" style="border-left-color:var(--danger);"><div class="kpi-label">Bloquées</div><div id="kpiBlockedCompanies" class="kpi-val">0</div></div>
+          <div class="kpi"><div class="kpi-label">Actives</div><div id="kpiActiveCompanies" class="kpi-val">0</div></div>
+          <div class="kpi"><div class="kpi-label">Bloquées</div><div id="kpiBlockedCompanies" class="kpi-val">0</div></div>
         </div>
 
         <div id="saCreateCard" class="card">
@@ -311,9 +351,9 @@
         <div id="archDashboardSection">
           <div class="kpi-grid">
             <div class="kpi"><div class="kpi-label">Documents reçus</div><div id="kpiFiles" class="kpi-val">0</div></div>
-            <div class="kpi" style="border-left-color:#0f766e;"><div class="kpi-label">Départements</div><div id="kpiDepts" class="kpi-val">0</div></div>
-            <div class="kpi" style="border-left-color:#7c3aed;"><div class="kpi-label">Volume total</div><div id="kpiVolume" class="kpi-val">0 Mo</div></div>
-            <div class="kpi" style="border-left-color:var(--success);"><div class="kpi-label">Palier</div><div id="kpiPlan" class="kpi-val" style="font-size:1.15rem;">Essentiel</div></div>
+            <div class="kpi"><div class="kpi-label">Départements</div><div id="kpiDepts" class="kpi-val">0</div></div>
+            <div class="kpi"><div class="kpi-label">Volume total</div><div id="kpiVolume" class="kpi-val">0 Mo</div></div>
+            <div class="kpi"><div class="kpi-label">Palier</div><div id="kpiPlan" class="kpi-val" style="font-size:1.15rem;">Essentiel</div></div>
           </div>
 
           <div class="card">
@@ -328,37 +368,46 @@
           </div>
         </div>
 
-        <!-- Documents reçus -->
+        <!-- Documents reçus (avec bouton masquer/afficher la liste) -->
         <div id="archInboxSection" class="card">
           <div class="row space-between">
-            <h3>Documents reçus</h3>
-            <button class="btn-secondary btn-sm" onclick="resetDeptFilter()">Tous les départements</button>
-          </div>
-          <div class="grid grid-2 mt">
             <div>
-              <label>Département</label>
-              <select id="filterDept" onchange="renderArchivistFiles()">
-                <option value="">Tous les départements</option>
-              </select>
+              <h3 id="inboxHeading" style="margin-bottom:2px;">Documents reçus</h3>
+              <p id="inboxSub" class="muted" style="margin:0;">Liste masquée par défaut pour garder l'espace propre.</p>
             </div>
-            <div>
-              <label>Recherche (nom auto, agent, indices)</label>
-              <input type="text" id="filterSearch" oninput="renderArchivistFiles()" placeholder="Ex: Commercial, 2027-01-01, Koffi..." />
+            <div class="row">
+              <button id="btnToggleInboxList" class="btn-secondary btn-sm" onclick="toggleInboxList()">Afficher la liste des fichiers archivés</button>
+              <button class="btn-secondary btn-sm" onclick="resetDeptFilter()">Tous les départements</button>
             </div>
           </div>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Fichier (nommé par indices)</th>
-                  <th>Département</th>
-                  <th>Agent</th>
-                  <th>Indices</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody id="archFilesBody"></tbody>
-            </table>
+
+          <div id="inboxListPanel" class="hidden mt">
+            <div class="grid grid-2">
+              <div>
+                <label>Département</label>
+                <select id="filterDept" onchange="renderArchivistFiles()">
+                  <option value="">Tous les départements</option>
+                </select>
+              </div>
+              <div>
+                <label>Recherche (nom auto, agent, indices)</label>
+                <input type="text" id="filterSearch" oninput="renderArchivistFiles()" placeholder="Ex: Commercial, 2027-01-01, Koffi..." />
+              </div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Fichier (nommé par indices)</th>
+                    <th>Département</th>
+                    <th>Agent</th>
+                    <th>Indices</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="archFilesBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
 
@@ -382,10 +431,28 @@
           <div id="deptsList" class="grid"></div>
         </div>
 
-        <!-- Statistiques -->
+        <!-- Statistiques (Tableau diagramme + Circulaire) -->
         <div id="archStatsSection" class="card">
           <h3>Statistiques par département</h3>
-          <div id="statsBars" class="mt"></div>
+          <div class="stats-layout mt">
+            <div class="row" style="justify-content:center; gap:16px;">
+              <svg id="pieChartSvg" width="180" height="180" viewBox="0 0 180 180"></svg>
+              <div id="pieLegend" class="grid" style="gap:6px; font-size:0.84rem;"></div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Département</th>
+                    <th>Fichiers</th>
+                    <th>Part</th>
+                    <th>Diagramme</th>
+                  </tr>
+                </thead>
+                <tbody id="statsTableBody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
 
         <!-- Rapport -->
@@ -432,7 +499,7 @@
             <div class="row space-between">
               <div>
                 <h2 id="deptWorkspaceTitle" style="margin-bottom:4px;">Commercial</h2>
-                <p class="muted" style="margin:0;">Cliquez sur « Choisir les fichiers », sélectionnez vos documents (tout sélectionner possible), renseignez les indices (avec la date) et votre nom, puis archivez.</p>
+                <p class="muted" style="margin:0;">Cliquez sur « Choisir les fichiers », sélectionnez vos documents : l'appli scanne chaque fichier pour proposer un nom avec indices, puis archive.</p>
               </div>
               <button class="btn-secondary btn-sm" onclick="logoutDept()">Verrouiller</button>
             </div>
@@ -448,8 +515,8 @@
             <div id="deptControls" class="hidden mt">
               <div class="grid grid-2">
                 <div>
-                  <label>Indices du lot (sert aussi au nommage auto)</label>
-                  <input type="text" id="batchIndices" placeholder="Ex: 2027-01-01 - Matin - Factures" />
+                  <label>Indices complémentaires du lot (date, dossier...)</label>
+                  <input type="text" id="batchIndices" oninput="refreshAutoNamesPreview()" placeholder="Ex: 2027-01-01 - Matin - Factures" />
                 </div>
                 <div>
                   <label>Votre nom (Agent)</label>
@@ -462,11 +529,14 @@
                   <input type="checkbox" id="selectAllPicked" style="width:auto;" checked onchange="toggleAllPicked(this.checked)" />
                   Tout sélectionner
                 </label>
-                <button id="btnSendBatch" class="btn-primary">Archiver</button>
+                <div class="row">
+                  <button type="button" id="btnScanOcr" class="btn-secondary btn-sm" onclick="runImageOcrScan()">Scanner images (OCR)</button>
+                  <button id="btnSendBatch" class="btn-primary">Archiver</button>
+                </div>
               </div>
 
               <div id="progressWrap" class="progress-wrap hidden">
-                <div id="progressBar" class="progress-bar"></div>
+                <div id="progressBar" class="progress-bar shimmer-bar"></div>
               </div>
               <p id="progressText" class="muted mt" style="margin-bottom:0;"></p>
 
@@ -475,7 +545,7 @@
                   <thead>
                     <tr>
                       <th style="width:40px;">#</th>
-                      <th>Fichier</th>
+                      <th>Fichier / Nom auto</th>
                       <th>Taille</th>
                       <th>Statut</th>
                       <th>Aperçu</th>
@@ -531,6 +601,7 @@
 
   const SUPER_ADMIN_EMAIL = "loydrob0@gmail.com";
   const CHUNK_SIZE = 700 * 1024;
+  const CHART_COLORS = ["#2563eb", "#06b6d4", "#16a34a", "#f59e0b", "#8b5cf6", "#ec4899"];
 
   let currentRole = null;
   let currentCompanyId = null;
@@ -538,6 +609,8 @@
   let allArchFiles = [];
   let currentPreviewUrl = null;
   let activeArchSection = "archDashboardSection";
+  let inboxListOpen = false;
+  let selectedDeptFilterId = "";
 
   const params = new URLSearchParams(window.location.search);
   const urlCompId = params.get("company");
@@ -545,7 +618,19 @@
   let activeDeptData = null;
   let pickedEntries = [];
 
-  // Sidebar mobile
+  // Icônes SVG légères
+  function iconSvg(name) {
+    const map = {
+      dash: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>`,
+      inbox: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>`,
+      folder: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
+      stats: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+      report: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`,
+      sync: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`
+    };
+    return map[name] || map.folder;
+  }
+
   window.toggleSidebar = (force) => {
     const sb = document.getElementById("sidebar");
     const bd = document.getElementById("sidebarBackdrop");
@@ -573,38 +658,34 @@
     if (currentRole === "super_admin") {
       nav.innerHTML = `
         <div class="sidebar-section-title">Administration</div>
-        <button class="nav-btn active" onclick="scrollSa('saListCard', this)">Entreprises</button>
-        <button class="nav-btn" onclick="scrollSa('saCreateCard', this)">Nouvelle entreprise</button>
+        <button class="nav-btn active" onclick="scrollSa('saListCard', this)"><span class="nav-left">${iconSvg("dash")}Entreprises</span></button>
+        <button class="nav-btn" onclick="scrollSa('saCreateCard', this)"><span class="nav-left">${iconSvg("folder")}Nouvelle entreprise</span></button>
       `;
       return;
     }
 
-    // Archiviste : navigation demandée
     const totalCount = allArchFiles.length;
     nav.innerHTML = `
       <div class="sidebar-section-title">Navigation</div>
-      <button class="nav-btn ${activeArchSection === "archDashboardSection" ? "active" : ""}" onclick="showArchSection('archDashboardSection')">Tableau de bord</button>
-      <button class="nav-btn ${activeArchSection === "archInboxSection" ? "active" : ""}" onclick="showArchSection('archInboxSection')"><span>Documents reçus</span><span class="nav-count">${totalCount}</span></button>
+      <button class="nav-btn ${activeArchSection === "archDashboardSection" ? "active" : ""}" onclick="showArchSection('archDashboardSection')"><span class="nav-left">${iconSvg("dash")}Tableau de bord</span></button>
+      <button class="nav-btn ${activeArchSection === "archInboxSection" && !selectedDeptFilterId ? "active" : ""}" onclick="openAllInbox()"><span class="nav-left">${iconSvg("inbox")}Documents reçus</span><span class="nav-count">${totalCount}</span></button>
       <div class="sidebar-section-title">Départements</div>
-      <button class="nav-btn ${activeArchSection === "archDeptsSection" ? "active" : ""}" onclick="showArchSection('archDeptsSection')">Gérer les départements</button>
+      <button class="nav-btn ${activeArchSection === "archDeptsSection" ? "active" : ""}" onclick="showArchSection('archDeptsSection')"><span class="nav-left">${iconSvg("folder")}Gérer les départements</span></button>
       <div id="sidebarDeptItems"></div>
       <div class="sidebar-section-title">Pilotage</div>
-      <button class="nav-btn ${activeArchSection === "archStatsSection" ? "active" : ""}" onclick="showArchSection('archStatsSection')">Statistiques</button>
-      <button class="nav-btn ${activeArchSection === "archReportSection" ? "active" : ""}" onclick="showArchSection('archReportSection')">Rapport</button>
-      <button class="nav-btn ${activeArchSection === "archSyncSection" ? "active" : ""}" onclick="showArchSection('archSyncSection')">Synchronisation</button>
+      <button class="nav-btn ${activeArchSection === "archStatsSection" ? "active" : ""}" onclick="showArchSection('archStatsSection')"><span class="nav-left">${iconSvg("stats")}Statistiques</span></button>
+      <button class="nav-btn ${activeArchSection === "archReportSection" ? "active" : ""}" onclick="showArchSection('archReportSection')"><span class="nav-left">${iconSvg("report")}Rapport</span></button>
+      <button class="nav-btn ${activeArchSection === "archSyncSection" ? "active" : ""}" onclick="showArchSection('archSyncSection')"><span class="nav-left">${iconSvg("sync")}Synchronisation</span></button>
     `;
 
     const deptContainer = document.getElementById("sidebarDeptItems");
     allDepts.forEach(d => {
       const count = allArchFiles.filter(f => f.deptId === d.id).length;
+      const isSelected = activeArchSection === "archInboxSection" && selectedDeptFilterId === d.id;
       const btn = document.createElement("button");
-      btn.className = "nav-btn";
-      btn.innerHTML = `<span>${d.name}</span><span class="nav-count">${count}</span>`;
-      btn.onclick = () => {
-        document.getElementById("filterDept").value = d.id;
-        renderArchivistFiles();
-        showArchSection("archInboxSection");
-      };
+      btn.className = `nav-btn ${isSelected ? "active" : ""}`;
+      btn.innerHTML = `<span class="nav-left">${iconSvg("folder")}${d.name}</span><span class="nav-count">${count}</span>`;
+      btn.onclick = () => openDeptInbox(d.id, d.name);
       deptContainer.appendChild(btn);
     });
   }
@@ -618,20 +699,40 @@
 
   window.showArchSection = (sectionId) => {
     activeArchSection = sectionId;
-    const sections = [
-      "archDashboardSection",
-      "archInboxSection",
-      "archDeptsSection",
-      "archStatsSection",
-      "archReportSection",
-      "archSyncSection"
-    ];
-    sections.forEach(id => {
-      document.getElementById(id)?.classList.toggle("hidden", id !== sectionId);
-    });
+    ["archDashboardSection", "archInboxSection", "archDeptsSection", "archStatsSection", "archReportSection", "archSyncSection"]
+      .forEach(id => document.getElementById(id)?.classList.toggle("hidden", id !== sectionId));
     renderSidebarNav();
     toggleSidebar(false);
   };
+
+  window.openAllInbox = () => {
+    selectedDeptFilterId = "";
+    document.getElementById("filterDept").value = "";
+    document.getElementById("inboxHeading").textContent = "Documents reçus";
+    setInboxListOpen(false);
+    renderArchivistFiles();
+    showArchSection("archInboxSection");
+  };
+
+  window.openDeptInbox = (deptId, deptName) => {
+    selectedDeptFilterId = deptId;
+    document.getElementById("filterDept").value = deptId;
+    document.getElementById("inboxHeading").textContent = `Département ${deptName}`;
+    // Liste cachée sous un bouton cliquable à l'ouverture
+    setInboxListOpen(false);
+    renderArchivistFiles();
+    showArchSection("archInboxSection");
+  };
+
+  function setInboxListOpen(open) {
+    inboxListOpen = open;
+    document.getElementById("inboxListPanel").classList.toggle("hidden", !open);
+    document.getElementById("btnToggleInboxList").textContent = open
+      ? "Masquer la liste des fichiers archivés"
+      : "Afficher la liste des fichiers archivés";
+  }
+
+  window.toggleInboxList = () => setInboxListOpen(!inboxListOpen);
 
   // PWA
   let deferredPrompt = null;
@@ -675,20 +776,44 @@
     return String(s).replace(/'/g, "\\'");
   }
 
-  // Nommage automatique basé sur les indices + département
+  // Extraction d'indices côté navigateur (texte/CSV/JSON + repli nom)
   function sanitizeSlug(str) {
     return String(str || "")
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-zA-Z0-9._-]+/g, "_")
       .replace(/^_+|_+$/g, "")
-      .slice(0, 60);
+      .slice(0, 48);
   }
-  function buildAutoArchiveName(originalName, deptName, indices) {
+  function extractIndicesFromText(text) {
+    const cleaned = String(text || "").replace(/\s+/g, " ").trim();
+    if (!cleaned) return "";
+    const dateMatch = cleaned.match(/\b(\d{4}[-/]\d{2}[-/]\d{2}|\d{2}[-/]\d{2}[-/]\d{4})\b/);
+    const words = cleaned.replace(/[^A-Za-zÀ-ÿ0-9 ]+/g, " ").split(/\s+/).filter(w => w.length >= 4);
+    const picked = [];
+    if (dateMatch) picked.push(dateMatch[1].replace(/\//g, "-"));
+    if (words[0]) picked.push(words[0]);
+    if (words[1]) picked.push(words[1]);
+    return picked.slice(0, 2).join("_");
+  }
+  async function scanFileForIndices(file) {
+    const mime = (file.type || "").toLowerCase();
+    const name = file.name.toLowerCase();
+    if (mime.startsWith("text/") || /\.(txt|csv|json|xml|log|md)$/.test(name)) {
+      try {
+        const sample = await file.slice(0, 4096).text();
+        return extractIndicesFromText(sample);
+      } catch (_) {}
+    }
+    const baseMatch = file.name.match(/(\d{4}[-_]\d{2}[-_]\d{2}|\d{2}[-_]\d{2}[-_]\d{4})/);
+    return baseMatch ? baseMatch[1] : "";
+  }
+  function buildAutoArchiveName(item, deptName, batchIndices) {
+    const originalName = item.file.name;
     const lastDot = originalName.lastIndexOf(".");
     const ext = lastDot > 0 ? originalName.slice(lastDot) : "";
-    const base = lastDot > 0 ? originalName.slice(0, lastDot) : originalName;
-    const parts = [deptName, indices, base].map(sanitizeSlug).filter(Boolean);
-    return (parts.join("__") || "document") + ext;
+    const indices = [item.scannedIndices, batchIndices].filter(Boolean).join("_");
+    const parts = [deptName, indices].map(sanitizeSlug).filter(Boolean);
+    return (parts.join("__") || sanitizeSlug(originalName.replace(/\.[^.]+$/, "")) || "document") + ext;
   }
 
   // Routage
@@ -876,7 +1001,7 @@
   async function loadDepartments() {
     const list = document.getElementById("deptsList");
     const select = document.getElementById("filterDept");
-    const prevFilter = select.value;
+    const prevFilter = selectedDeptFilterId || select.value;
     list.innerHTML = "";
     select.innerHTML = `<option value="">Tous les départements</option>`;
     allDepts = [];
@@ -893,7 +1018,7 @@
 
       const shortcutUrl = `${window.location.origin}${window.location.pathname}?company=${currentCompanyId}&dept=${d.id}`;
       const div = document.createElement("div");
-      div.style.cssText = "border:1px solid var(--border); border-radius:10px; padding:12px; background:var(--surface-2);";
+      div.style.cssText = "border:1px solid var(--border); border-radius:12px; padding:12px; background:var(--surface-2);";
       div.innerHTML = `
         <div class="row space-between">
           <strong>${d.name}</strong>
@@ -913,7 +1038,9 @@
   };
 
   window.resetDeptFilter = () => {
+    selectedDeptFilterId = "";
     document.getElementById("filterDept").value = "";
+    document.getElementById("inboxHeading").textContent = "Documents reçus";
     renderArchivistFiles();
   };
 
@@ -933,51 +1060,77 @@
     }
     document.getElementById("kpiFiles").textContent = allArchFiles.length;
     document.getElementById("kpiVolume").textContent = (totalBytes / 1048576).toFixed(1) + " Mo";
-    const nowStr = new Date().toLocaleTimeString("fr-FR");
-    document.getElementById("syncStatusText").textContent = `Dernière synchronisation : ${nowStr} (${allArchFiles.length} document(s))`;
+    document.getElementById("syncStatusText").textContent = `Dernière synchronisation : ${new Date().toLocaleTimeString("fr-FR")} (${allArchFiles.length} document(s))`;
     renderArchivistFiles();
     renderDashboardAndStats();
     renderSidebarNav();
   };
 
   function renderDashboardAndStats() {
-    const total = allArchFiles.length || 1;
-    const barsEl = document.getElementById("statsBars");
+    const total = allArchFiles.length;
+    const tbody = document.getElementById("statsTableBody");
+    const pieSvg = document.getElementById("pieChartSvg");
+    const legend = document.getElementById("pieLegend");
     const dashEl = document.getElementById("dashboardDeptSummary");
-    barsEl.innerHTML = "";
-    dashEl.innerHTML = "";
+    tbody.innerHTML = "";
+    legend.innerHTML = "";
+    pieSvg.innerHTML = "";
 
-    allDepts.forEach(d => {
-      const files = allArchFiles.filter(f => f.deptId === d.id);
-      const pct = Math.round((files.length / total) * 100);
-      const row = document.createElement("div");
-      row.className = "bar-row";
-      row.innerHTML = `
-        <div class="bar-head"><span>${d.name}</span><span>${files.length} fichier(s) (${pct}%)</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width:${files.length ? Math.max(pct, 4) : 0}%;"></div></div>
+    const counts = allDepts.map((d, i) => ({
+      name: d.name,
+      count: allArchFiles.filter(f => f.deptId === d.id).length,
+      color: CHART_COLORS[i % CHART_COLORS.length]
+    }));
+
+    counts.forEach(item => {
+      const pct = total ? Math.round((item.count / total) * 100) : 0;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><span class="legend-dot" style="background:${item.color};"></span><strong>${item.name}</strong></td>
+        <td>${item.count}</td>
+        <td>${pct}%</td>
+        <td><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${item.count ? Math.max(pct, 6) : 0}%; background:${item.color};"></div></div></td>
       `;
-      barsEl.appendChild(row);
+      tbody.appendChild(tr);
+
+      const leg = document.createElement("div");
+      leg.innerHTML = `<span class="legend-dot" style="background:${item.color};"></span>${item.name} (${pct}%)`;
+      legend.appendChild(leg);
     });
 
-    dashEl.innerHTML = `<strong>Récapitulatif par département :</strong> ` +
-      (allDepts.map(d => `${d.name} (${allArchFiles.filter(f => f.deptId === d.id).length})`).join(" · ") || "Aucun département");
+    // Diagramme circulaire SVG
+    const cx = 90, cy = 90, r = 68;
+    if (!total) {
+      pieSvg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="24"/>`;
+    } else {
+      let acc = 0;
+      counts.forEach(item => {
+        if (!item.count) return;
+        const frac = item.count / total;
+        const start = acc * 2 * Math.PI - Math.PI / 2;
+        acc += frac;
+        const end = acc * 2 * Math.PI - Math.PI / 2;
+        const x1 = cx + r * Math.cos(start), y1 = cy + r * Math.sin(start);
+        const x2 = cx + r * Math.cos(end), y2 = cy + r * Math.sin(end);
+        const large = frac > 0.5 ? 1 : 0;
+        const d = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`;
+        pieSvg.innerHTML += `<path d="${d}" fill="${item.color}" stroke="#fff" stroke-width="1.5"/>`;
+      });
+      pieSvg.innerHTML += `<circle cx="${cx}" cy="${cy}" r="34" fill="#fff"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">${total}</text>`;
+    }
+
+    dashEl.innerHTML = `<strong>Récapitulatif :</strong> ` +
+      (counts.map(c => `${c.name} (${c.count})`).join(" · ") || "Aucun département");
 
     const agents = new Set(allArchFiles.map(f => f.agentName).filter(Boolean));
     document.getElementById("reportSummaryText").textContent =
-      `Total : ${allArchFiles.length} document(s) archivé(s) sur ${allDepts.length} département(s) · ${agents.size} agent(s) actif(s).`;
+      `Total : ${total} document(s) archivé(s) sur ${allDepts.length} département(s) · ${agents.size} agent(s) actif(s).`;
   }
 
   window.exportReportCsv = () => {
     const rows = [["Nom archive", "Nom original", "Departement", "Agent", "Indices", "Taille octets"]];
     allArchFiles.forEach(f => {
-      rows.push([
-        f.archiveName || f.fileName,
-        f.fileName,
-        f.deptName,
-        f.agentName || "",
-        f.indices || "",
-        f.size || 0
-      ]);
+      rows.push([f.archiveName || f.fileName, f.fileName, f.deptName, f.agentName || "", f.indices || "", f.size || 0]);
     });
     const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
     const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -995,25 +1148,28 @@
     const tbody = document.getElementById("archFilesBody");
     tbody.innerHTML = "";
 
-    allArchFiles
+    const filtered = allArchFiles
       .filter(f => !fDept || f.deptId === fDept)
-      .filter(f => !fSearch || `${f.archiveName || ""} ${f.fileName} ${f.agentName || ""} ${f.indices || ""} ${f.deptName}`.toLowerCase().includes(fSearch))
-      .forEach(f => {
-        const displayName = f.archiveName || buildAutoArchiveName(f.fileName, f.deptName, f.indices);
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${displayName}</strong><br><span class="muted">${f.fileName} · ${formatBytes(f.size || 0)}</span></td>
-          <td><span class="badge badge-dept">${f.deptName}</span></td>
-          <td>${f.agentName || "-"}</td>
-          <td>${f.indices || "-"}</td>
-          <td class="row">
-            <button class="btn-secondary btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(displayName)}','${f.mimeType || ""}',false)">Aperçu</button>
-            <button class="btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(displayName)}','${f.mimeType || ""}',true)">Imprimer</button>
-            <button class="btn-danger btn-sm" onclick="deleteArchivedFile('${f.deptId}','${f.id}')">Supprimer définitivement</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
+      .filter(f => !fSearch || `${f.archiveName || ""} ${f.fileName} ${f.agentName || ""} ${f.indices || ""} ${f.deptName}`.toLowerCase().includes(fSearch));
+
+    document.getElementById("inboxSub").textContent = `${filtered.length} fichier(s) disponible(s) — cliquez sur le bouton pour ouvrir/fermer la liste.`;
+
+    filtered.forEach(f => {
+      const displayName = f.archiveName || f.fileName;
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td><strong>${displayName}</strong><br><span class="muted">${f.fileName} · ${formatBytes(f.size || 0)}</span></td>
+        <td><span class="badge badge-dept">${f.deptName}</span></td>
+        <td>${f.agentName || "-"}</td>
+        <td>${f.indices || "-"}</td>
+        <td class="row">
+          <button class="btn-secondary btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(displayName)}','${f.mimeType || ""}',false)">Aperçu</button>
+          <button class="btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(displayName)}','${f.mimeType || ""}',true)">Imprimer</button>
+          <button class="btn-danger btn-sm" onclick="deleteArchivedFile('${f.deptId}','${f.id}')">Supprimer définitivement</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    });
   };
 
   async function buildBlobFromChunks(deptId, fileId, mimeType) {
@@ -1147,22 +1303,54 @@
   const filePickerInput = document.getElementById("filePickerInput");
   document.getElementById("btnPickFiles").addEventListener("click", () => filePickerInput.click());
 
-  filePickerInput.addEventListener("change", () => {
+  filePickerInput.addEventListener("change", async () => {
     const files = Array.from(filePickerInput.files || []);
     if (!files.length) return;
-    const existingNames = new Set(pickedEntries.map(e => e.file.name + "_" + e.file.size));
-    files.forEach(file => {
+    const existingKeys = new Set(pickedEntries.map(e => e.file.name + "_" + e.file.size));
+    for (const file of files) {
       const key = file.name + "_" + file.size;
-      if (!existingNames.has(key)) {
-        pickedEntries.push({ file, selected: true, status: "wait" });
-        existingNames.add(key);
+      if (!existingKeys.has(key)) {
+        const scannedIndices = await scanFileForIndices(file);
+        pickedEntries.push({ file, scannedIndices, selected: true, status: "wait" });
+        existingKeys.add(key);
       }
-    });
+    }
     document.getElementById("selectAllPicked").checked = true;
-    document.getElementById("pickedCountText").textContent = `${pickedEntries.length} fichier(s) dans le lot`;
+    document.getElementById("pickedCountText").textContent = `${pickedEntries.length} fichier(s) dans le lot (scan auto effectué)`;
     document.getElementById("deptControls").classList.remove("hidden");
     renderPickedFiles();
   });
+
+  window.refreshAutoNamesPreview = () => renderPickedFiles();
+
+  window.runImageOcrScan = async () => {
+    const imgItems = pickedEntries.filter(i => (i.file.type || "").startsWith("image/"));
+    if (!imgItems.length) {
+      showAlert("Aucune image dans le lot à scanner.", "info");
+      return;
+    }
+    try {
+      showAlert("Chargement du moteur OCR...", "info");
+      if (!window.Tesseract) {
+        await new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+      for (const item of imgItems) {
+        const res = await window.Tesseract.recognize(item.file, "fra+eng");
+        const found = extractIndicesFromText(res?.data?.text || "");
+        if (found) item.scannedIndices = found;
+      }
+      renderPickedFiles();
+      showAlert("Scan OCR terminé sur les images.", "ok");
+    } catch (err) {
+      showAlert("OCR indisponible : " + err.message, "warn");
+    }
+  };
 
   window.renderPickedFiles = () => {
     const tbody = document.getElementById("pickedFilesBody");
@@ -1171,6 +1359,9 @@
       tbody.innerHTML = `<tr><td colspan="5" class="muted" style="text-align:center;">Aucun fichier dans le lot.</td></tr>`;
       return;
     }
+
+    const batchIndices = document.getElementById("batchIndices").value.trim();
+    const deptName = activeDeptData?.name || "Dept";
 
     pickedEntries.forEach((item, idx) => {
       const tr = document.createElement("tr");
@@ -1188,8 +1379,9 @@
         ? `<span class="status-err">Erreur</span>`
         : `<span class="status-wait">Prêt</span>`;
 
+      const autoName = buildAutoArchiveName(item, deptName, batchIndices);
       tr.innerHTML = `
-        <td><strong>${item.file.name}</strong></td>
+        <td><strong>${autoName}</strong><br><span class="muted">${item.file.name}${item.scannedIndices ? " · indice: " + item.scannedIndices : ""}</span></td>
         <td>${formatBytes(item.file.size)}</td>
         <td>${statusText}</td>
         <td><button type="button" class="btn-secondary btn-sm" onclick="previewLocalFile(${idx})">Aperçu</button></td>
@@ -1214,7 +1406,7 @@
   }
 
   document.getElementById("btnSendBatch").addEventListener("click", async () => {
-    const indices = document.getElementById("batchIndices").value.trim();
+    const batchIndices = document.getElementById("batchIndices").value.trim();
     const agentName = document.getElementById("batchAgentName").value.trim();
     const targets = pickedEntries.filter(item => item.selected);
 
@@ -1236,18 +1428,19 @@
     let okCount = 0;
     for (let i = 0; i < targets.length; i++) {
       const item = targets[i];
-      txt.textContent = `Archivage ${i + 1} / ${targets.length} : ${item.file.name}`;
+      const archiveName = buildAutoArchiveName(item, activeDeptData.name, batchIndices);
+      const mergedIndices = [item.scannedIndices, batchIndices].filter(Boolean).join(" · ");
+      txt.textContent = `Archivage ${i + 1} / ${targets.length} : ${archiveName}`;
       try {
         const base64 = await fileToBase64(item.file);
         const totalChunks = Math.ceil(base64.length / CHUNK_SIZE);
-        const archiveName = buildAutoArchiveName(item.file.name, activeDeptData.name, indices);
         const docRef = await deptRef.collection("files").add({
           fileName: item.file.name,
           archiveName,
           mimeType: item.file.type || "application/octet-stream",
           size: item.file.size,
           agentName,
-          indices,
+          indices: mergedIndices,
           totalChunks,
           uploadedAt: new Date().toISOString()
         });
@@ -1270,7 +1463,7 @@
     await deptRef.collection("closures").add({
       closedAt: new Date().toISOString(),
       agentName,
-      batchIndices: indices,
+      batchIndices,
       fileCount: okCount,
       status: okCount === targets.length ? "completed" : "partial"
     });
