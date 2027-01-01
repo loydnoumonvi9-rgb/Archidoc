@@ -3,118 +3,115 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Archidoc — Archivage Digital & Clôture</title>
+  <title>Archidoc — Archivage Digital</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#2563eb" />
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #334155;
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1f2937;
+      --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
-      --danger: #dc2626;
       --success: #16a34a;
+      --danger: #dc2626;
       --warning: #d97706;
-      --border: #334155;
       --radius: 12px;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
     .hidden { display: none !important; }
+
     header {
-      background: var(--surface);
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(17, 24, 39, 0.92); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
+      padding: 14px 22px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
-    .brand { font-size: 1.2rem; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
     .badge {
-      font-size: 0.72rem;
-      padding: 3px 8px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: #e2e8f0;
-      font-weight: 600;
+      font-size: 0.75rem; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-2); color: #e2e8f0; font-weight: 600;
     }
     .badge-pro { background: #7c3aed; }
     .badge-ent { background: #0f766e; }
     .badge-ok { background: var(--success); }
     .badge-block { background: var(--danger); }
-    main { max-width: 1120px; margin: 24px auto; padding: 0 16px 60px; }
+
+    main { max-width: 1180px; margin: 24px auto; padding: 0 16px 64px; }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
     }
     h2, h3 { margin-top: 0; }
+    .muted { color: var(--muted); font-size: 0.9rem; }
     .grid { display: grid; gap: 14px; }
     .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
-    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 5px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.95rem;
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .space-between { justify-content: space-between; }
+    .mt { margin-top: 12px; }
+
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%; padding: 10px 12px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.94rem;
     }
-    input:focus, select:focus, textarea:focus { outline: 2px solid var(--primary); border-color: transparent; }
+    input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
+
     button {
-      padding: 10px 16px;
-      border: none;
-      border-radius: 8px;
-      background: var(--primary);
-      color: white;
-      font-weight: 600;
-      cursor: pointer;
-      font-size: 0.92rem;
-      transition: 0.15s;
+      padding: 10px 15px; border: none; border-radius: 8px;
+      background: var(--primary); color: #fff; font-weight: 600; cursor: pointer; font-size: 0.9rem;
     }
     button:hover { background: var(--primary-hover); }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-secondary { background: var(--surface-2); }
-    .btn-secondary:hover { background: #475569; }
-    .btn-danger { background: var(--danger); }
-    .btn-danger:hover { background: #b91c1c; }
+    .btn-secondary:hover { background: #374151; }
     .btn-success { background: var(--success); }
     .btn-success:hover { background: #15803d; }
+    .btn-danger { background: var(--danger); }
+    .btn-danger:hover { background: #b91c1c; }
     .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-    .space-between { justify-content: space-between; }
-    .mt { margin-top: 12px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; }
-    .alert { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.9rem; }
-    .alert-info { background: #1e3a8a; border: 1px solid #3b82f6; }
-    .alert-warn { background: #78350f; border: 1px solid #f59e0b; }
-    .alert-ok { background: #14532d; border: 1px solid #22c55e; }
-    .alert-err { background: #7f1d1d; border: 1px solid #ef4444; }
-    .progress-wrap { background: var(--bg); border-radius: 999px; height: 10px; overflow: hidden; margin-top: 8px; }
-    .progress-bar { background: var(--success); height: 100%; width: 0%; transition: width 0.2s; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+
+    .alert { padding: 11px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.9rem; }
+    .alert-info { background: #172554; border: 1px solid #3b82f6; }
+    .alert-ok { background: #052e16; border: 1px solid #22c55e; }
+    .alert-warn { background: #451a03; border: 1px solid #f59e0b; }
+    .alert-err { background: #450a0a; border: 1px solid #ef4444; }
+
     .link-box {
-      background: var(--bg);
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px dashed var(--border);
-      font-family: monospace;
-      font-size: 0.8rem;
-      word-break: break-all;
+      background: var(--bg); border: 1px dashed var(--border); border-radius: 8px;
+      padding: 8px 10px; font-family: monospace; font-size: 0.8rem; word-break: break-all;
     }
-    .file-status-ok { color: #4ade80; font-weight: 600; }
-    .file-status-err { color: #f87171; font-weight: 600; }
-    .file-status-wait { color: #fbbf24; }
+    .upload-zone {
+      border: 2px dashed #3b82f6; border-radius: var(--radius); padding: 24px;
+      text-align: center; background: rgba(37, 99, 235, 0.08);
+    }
+    .progress-wrap { background: var(--bg); border-radius: 999px; height: 10px; overflow: hidden; margin-top: 10px; }
+    .progress-bar { background: var(--success); height: 100%; width: 0%; transition: width 0.2s; }
+    .status-ok { color: #4ade80; font-weight: 600; }
+    .status-err { color: #f87171; font-weight: 600; }
+    .status-wait { color: #fbbf24; }
+
+    /* Modal Aperçu */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82);
+      display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+    }
+    .modal-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      width: 100%; max-width: 900px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+    }
+    .modal-body { padding: 14px; overflow: auto; flex: 1; background: var(--bg); }
+    .modal-body iframe, .modal-body img { width: 100%; height: 70vh; object-fit: contain; border: none; }
   </style>
 </head>
 <body>
@@ -125,7 +122,7 @@
     <span id="roleBadge" class="badge hidden"></span>
   </div>
   <div class="row">
-    <button id="btnInstallPwa" class="btn-success btn-sm hidden">Télécharger / Installer Archidoc</button>
+    <button id="btnInstallPwa" class="btn-success btn-sm hidden">Télécharger / Installer</button>
     <button id="btnLogout" class="btn-secondary btn-sm hidden">Déconnexion</button>
   </div>
 </header>
@@ -133,10 +130,10 @@
 <main>
   <div id="globalAlert" class="alert hidden"></div>
 
-  <!-- 1. CONNEXION PRINCIPALE (SUPER ADMIN / ARCHIVISTE) -->
-  <section id="viewLogin" class="card" style="max-width:460px; margin: 50px auto;">
+  <!-- CONNEXION SUPER ADMIN / ARCHIVISTE -->
+  <section id="viewLogin" class="card" style="max-width:460px; margin:48px auto;">
     <h2>Connexion Archidoc</h2>
-    <p style="color:var(--muted); font-size:0.9rem;">Espace Super Admin & Archiviste. Les collections Firebase se créent automatiquement.</p>
+    <p class="muted">Espace Super Admin & Archiviste. Les collections Firestore se créent automatiquement.</p>
     <form id="formLogin" class="grid">
       <div>
         <label>Email</label>
@@ -150,7 +147,7 @@
     </form>
   </section>
 
-  <!-- 2. ESPACE SUPER ADMIN -->
+  <!-- ESPACE SUPER ADMIN -->
   <section id="viewSuperAdmin" class="hidden">
     <div class="card">
       <h2>Créer une entreprise & son Archiviste</h2>
@@ -162,9 +159,9 @@
         <div>
           <label>Palier commercial</label>
           <select id="compPlan">
-            <option value="Essentiel">Essentiel (Boîtes + Clôture + Indices)</option>
-            <option value="Pro">Pro (+ Rotations + Journal + Corbeille)</option>
-            <option value="Entreprise">Entreprise (+ Audit + Export)</option>
+            <option value="Essentiel">Essentiel</option>
+            <option value="Pro">Pro</option>
+            <option value="Entreprise">Entreprise</option>
           </select>
         </div>
         <div>
@@ -203,7 +200,7 @@
     </div>
   </section>
 
-  <!-- 3. ESPACE ARCHIVISTE -->
+  <!-- ESPACE ARCHIVISTE (SANS CLÔTURE JOURNALIÈRE) -->
   <section id="viewArchivist" class="hidden">
     <div class="card">
       <div class="row space-between">
@@ -238,23 +235,23 @@
 
     <div class="card">
       <div class="row space-between">
-        <h3>Boîte de réception des archives (fichiers séparés)</h3>
+        <h3>Boîte de réception des archives</h3>
         <button class="btn-secondary btn-sm" onclick="loadArchivistFiles()">Actualiser</button>
       </div>
       <div class="grid grid-3 mt">
         <div>
-          <label>Filtrer par département</label>
+          <label>Département</label>
           <select id="filterDept" onchange="renderArchivistFiles()">
             <option value="">Tous les départements</option>
           </select>
         </div>
         <div>
-          <label>Filtrer par date</label>
+          <label>Date</label>
           <input type="date" id="filterDate" onchange="renderArchivistFiles()" />
         </div>
         <div>
-          <label>Rechercher par indices / nom</label>
-          <input type="text" id="filterSearch" oninput="renderArchivistFiles()" placeholder="Ex: CEET, Facture, Matin..." />
+          <label>Recherche (nom, indices, équipe)</label>
+          <input type="text" id="filterSearch" oninput="renderArchivistFiles()" placeholder="Ex: CEET, Matin, Facture..." />
         </div>
       </div>
       <div style="overflow-x:auto;">
@@ -263,9 +260,9 @@
             <tr>
               <th>Fichier</th>
               <th>Département</th>
-              <th>Date / Heure</th>
-              <th>Équipe / Shift</th>
-              <th>Indices du lot</th>
+              <th>Date & Heure</th>
+              <th>Équipe</th>
+              <th>Indices</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -275,21 +272,21 @@
     </div>
   </section>
 
-  <!-- 4. RACCOURCI DÉPARTEMENT (CLÔTURE JOURNALIÈRE & VIDAGE RÉEL) -->
+  <!-- PAGE WEB DÉPARTEMENT (RACCOURCI FLUIDE) -->
   <section id="viewDepartment" class="hidden">
-    <div id="deptAuthCard" class="card" style="max-width:460px; margin:40px auto;">
+    <div id="deptAuthCard" class="card" style="max-width:460px; margin:48px auto;">
       <h2>Accès Département</h2>
-      <p style="color:var(--muted); font-size:0.9rem;">Saisissez le code de votre département pour ouvrir votre raccourci de clôture journalière.</p>
+      <p class="muted">Entrez le code de votre département pour accéder à l'envoi par lot.</p>
       <form id="formDeptAuth" class="grid">
         <div>
-          <label>Nom du département</label>
+          <label>Département</label>
           <input id="authDeptName" readonly />
         </div>
         <div>
-          <label>Mot de passe du département</label>
+          <label>Mot de passe</label>
           <input type="password" id="authDeptPass" required placeholder="••••••••" />
         </div>
-        <button type="submit">Ouvrir la boîte de clôture</button>
+        <button type="submit">Ouvrir la page du département</button>
       </form>
     </div>
 
@@ -297,54 +294,53 @@
       <div class="card">
         <div class="row space-between">
           <div>
-            <h2 id="deptWorkspaceTitle" style="margin-bottom:4px;">Clôture journalière</h2>
-            <p style="color:var(--muted); margin:0; font-size:0.88rem;">
-              Sélectionnez votre dossier habituel sur Windows (Chrome/Edge). Chaque fichier confirmé est envoyé chez l'archiviste puis supprimé du dossier local.
-            </p>
+            <h2 id="deptWorkspaceTitle" style="margin-bottom:4px;">Département</h2>
+            <p class="muted" style="margin:0;">Choisissez vos fichiers depuis votre disque dur comme un téléversement web, renseignez les indices du lot et archivez.</p>
           </div>
           <button class="btn-secondary btn-sm" onclick="logoutDept()">Verrouiller</button>
         </div>
       </div>
 
       <div class="card">
-        <div class="row space-between">
-          <button id="btnPickFolder" class="btn-success">1. Choisir mon dossier habituel</button>
-          <span id="folderNameDisplay" style="color:var(--muted); font-size:0.9rem;">Aucun dossier sélectionné</span>
+        <div class="upload-zone">
+          <input type="file" id="filePickerInput" multiple class="hidden" />
+          <button id="btnPickFiles" class="btn-success">Choisir les fichiers sur l'ordinateur</button>
+          <p id="pickedCountText" class="muted mt" style="margin-bottom:0;">Aucun fichier sélectionné</p>
         </div>
 
-        <div id="folderControls" class="hidden mt">
+        <div id="deptControls" class="hidden mt">
           <div class="grid grid-3">
             <div>
-              <label>Filtrer par date</label>
-              <input type="date" id="batchDateFilter" onchange="renderFolderFiles()" />
+              <label>Date du lot</label>
+              <input type="date" id="batchDateFilter" onchange="renderPickedFiles()" />
             </div>
             <div>
               <label>Équipe / Tranche horaire</label>
-              <select id="batchShift" onchange="renderFolderFiles()">
-                <option value="Toute la journée">Toute la journée (sans filtre heure)</option>
-                <option value="Matin (06h-13h)">Matin (06h00 - 13h00)</option>
-                <option value="Après-midi (13h-19h)">Après-midi (13h00 - 19h00)</option>
-                <option value="Nuit (19h-06h)">Nuit (19h00 - 06h00)</option>
+              <select id="batchShift" onchange="renderPickedFiles()">
+                <option value="Toute la journée">Toute la journée</option>
+                <option value="Matin (06h-13h)">Matin (06h-13h)</option>
+                <option value="Après-midi (13h-19h)">Après-midi (13h-19h)</option>
+                <option value="Nuit (19h-06h)">Nuit (19h-06h)</option>
               </select>
             </div>
             <div>
-              <label>Indices communs du lot (mots-clés)</label>
+              <label>Indices du lot</label>
               <input type="text" id="batchIndices" placeholder="Ex: Caisse, CEET, Clôture" />
             </div>
           </div>
 
           <div class="row space-between mt">
             <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; color:var(--text);">
-              <input type="checkbox" id="selectAllFiles" style="width:auto;" checked onchange="toggleSelectAll(this.checked)" />
+              <input type="checkbox" id="selectAllPicked" style="width:auto;" checked onchange="toggleAllPicked(this.checked)" />
               Tout sélectionner
             </label>
-            <button id="btnArchiveAndClear" class="btn-danger">2. Archiver et vider les fichiers sélectionnés</button>
+            <button id="btnSendBatch" class="btn-danger">Archiver et vider</button>
           </div>
 
-          <div class="progress-wrap hidden" id="progressWrap">
-            <div class="progress-bar" id="progressBar"></div>
+          <div id="progressWrap" class="progress-wrap hidden">
+            <div id="progressBar" class="progress-bar"></div>
           </div>
-          <div id="progressText" style="font-size:0.85rem; color:var(--muted); margin-top:6px;"></div>
+          <p id="progressText" class="muted mt" style="margin-bottom:0;"></p>
 
           <div style="overflow-x:auto;">
             <table>
@@ -357,7 +353,7 @@
                   <th>Statut</th>
                 </tr>
               </thead>
-              <tbody id="folderFilesBody"></tbody>
+              <tbody id="pickedFilesBody"></tbody>
             </table>
           </div>
         </div>
@@ -365,6 +361,22 @@
     </div>
   </section>
 </main>
+
+<!-- MODAL APERÇU / IMPRESSION -->
+<div id="previewModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div class="card" style="margin:0; border:none; border-bottom:1px solid var(--border); border-radius:0;">
+      <div class="row space-between">
+        <strong id="previewTitle">Aperçu du document</strong>
+        <div class="row">
+          <button class="btn-secondary btn-sm" onclick="printPreview()">Imprimer</button>
+          <button class="btn-danger btn-sm" onclick="closePreview()">Fermer</button>
+        </div>
+      </div>
+    </div>
+    <div id="previewBody" class="modal-body"></div>
+  </div>
+</div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
@@ -390,23 +402,20 @@
   const SUPER_ADMIN_EMAIL = "loydrob0@gmail.com";
   const CHUNK_SIZE = 700 * 1024;
 
-  let currentUser = null;
-  let currentProfile = null;
   let currentCompanyId = null;
   let allDepts = [];
   let allArchFiles = [];
+  let currentPreviewUrl = null;
 
   const params = new URLSearchParams(window.location.search);
   const urlCompId = params.get("company");
   const urlDeptId = params.get("dept");
   let activeDeptData = null;
-  let selectedDirHandle = null;
-  let folderEntries = [];
+  let pickedEntries = [];
 
+  // PWA
   let deferredPrompt = null;
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("sw.js").catch(() => {});
-  }
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredPrompt = e;
@@ -437,21 +446,24 @@
     if (b < 1048576) return (b / 1024).toFixed(1) + " Ko";
     return (b / 1048576).toFixed(2) + " Mo";
   }
+  function toLocalDate(ts) {
+    const d = new Date(ts);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
 
+  // Routage
   if (urlCompId && urlDeptId) {
     initDepartmentShortcut(urlCompId, urlDeptId);
   } else {
     auth.onAuthStateChanged(async (user) => {
       if (!user) {
-        currentUser = null;
         document.getElementById("btnLogout").classList.add("hidden");
         document.getElementById("roleBadge").classList.add("hidden");
         showView("viewLogin");
         return;
       }
-      currentUser = user;
       document.getElementById("btnLogout").classList.remove("hidden");
-      await routeAuthenticatedUser(user);
+      await routeUser(user);
     });
   }
 
@@ -465,21 +477,21 @@
         document.getElementById("loginPassword").value
       );
     } catch (err) {
-      showAlert("Erreur de connexion : " + err.message, "err");
+      showAlert("Connexion impossible : " + err.message, "err");
     }
   });
 
-  async function routeAuthenticatedUser(user) {
+  async function routeUser(user) {
     const userRef = db.collection("users").doc(user.uid);
     const snap = await userRef.get();
+    let profile = snap.exists ? snap.data() : null;
 
-    if (!snap.exists && user.email.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase()) {
-      currentProfile = { role: "super_admin", email: user.email, createdAt: new Date().toISOString() };
-      await userRef.set(currentProfile);
-    } else if (snap.exists) {
-      currentProfile = snap.data();
-    } else {
-      showAlert("Aucun profil associé à ce compte.", "err");
+    if (!profile && user.email.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase()) {
+      profile = { role: "super_admin", email: user.email, createdAt: new Date().toISOString() };
+      await userRef.set(profile);
+    }
+    if (!profile) {
+      showAlert("Profil non autorisé.", "err");
       await auth.signOut();
       return;
     }
@@ -487,15 +499,15 @@
     const badge = document.getElementById("roleBadge");
     badge.classList.remove("hidden");
 
-    if (currentProfile.role === "super_admin") {
+    if (profile.role === "super_admin") {
       badge.textContent = "Super Admin";
       showView("viewSuperAdmin");
       loadCompanies();
-    } else if (currentProfile.role === "archiviste") {
-      currentCompanyId = currentProfile.companyId;
+    } else if (profile.role === "archiviste") {
+      currentCompanyId = profile.companyId;
       const compSnap = await db.collection("companies").doc(currentCompanyId).get();
       if (!compSnap.exists || compSnap.data().status === "blocked") {
-        showAlert("Votre entreprise est suspendue ou introuvable.", "err");
+        showAlert("Entreprise inactive ou bloquée.", "err");
         await auth.signOut();
         return;
       }
@@ -511,39 +523,30 @@
     }
   }
 
+  // Super Admin
   document.getElementById("formCreateCompany").addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = document.getElementById("compName").value.trim();
     const plan = document.getElementById("compPlan").value;
     const email = document.getElementById("archEmail").value.trim();
     const pass = document.getElementById("archPass").value;
-
     try {
       const cred = await secondaryAuth.createUserWithEmailAndPassword(email, pass);
       const archUid = cred.user.uid;
       await secondaryAuth.signOut();
 
       const compRef = await db.collection("companies").add({
-        name,
-        plan,
-        archivistEmail: email,
-        archivistUid: archUid,
-        status: "active",
-        createdAt: new Date().toISOString()
+        name, plan, archivistEmail: email, archivistUid: archUid,
+        status: "active", createdAt: new Date().toISOString()
       });
-
       await db.collection("users").doc(archUid).set({
-        role: "archiviste",
-        email,
-        companyId: compRef.id,
-        createdAt: new Date().toISOString()
+        role: "archiviste", email, companyId: compRef.id, createdAt: new Date().toISOString()
       });
-
       e.target.reset();
-      showAlert(`Entreprise "${name}" créée avec succès.`, "ok");
+      showAlert(`Entreprise "${name}" créée.`, "ok");
       loadCompanies();
     } catch (err) {
-      showAlert("Erreur création entreprise : " + err.message, "err");
+      showAlert("Erreur : " + err.message, "err");
     }
   });
 
@@ -556,11 +559,11 @@
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td><strong>${c.name}</strong></td>
-        <td><span class="badge ${c.plan === 'Pro' ? 'badge-pro' : c.plan === 'Entreprise' ? 'badge-ent' : ''}">${c.plan || 'Essentiel'}</span></td>
+        <td><span class="badge ${c.plan === "Pro" ? "badge-pro" : c.plan === "Entreprise" ? "badge-ent" : ""}">${c.plan || "Essentiel"}</span></td>
         <td>${c.archivistEmail}</td>
-        <td><span class="badge ${c.status === 'active' ? 'badge-ok' : 'badge-block'}">${c.status === 'active' ? 'Active' : 'Bloquée'}</span></td>
+        <td><span class="badge ${c.status === "active" ? "badge-ok" : "badge-block"}">${c.status === "active" ? "Active" : "Bloquée"}</span></td>
         <td class="row">
-          <button class="btn-secondary btn-sm" onclick="toggleCompany('${doc.id}','${c.status}')">${c.status === 'active' ? 'Bloquer' : 'Réactiver'}</button>
+          <button class="btn-secondary btn-sm" onclick="toggleCompany('${doc.id}','${c.status}')">${c.status === "active" ? "Bloquer" : "Réactiver"}</button>
           <button class="btn-danger btn-sm" onclick="deleteCompany('${doc.id}')">Supprimer</button>
         </td>
       `;
@@ -578,15 +581,14 @@
     loadCompanies();
   };
 
+  // Archiviste
   document.getElementById("formCreateDept").addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = document.getElementById("deptName").value.trim();
     const password = document.getElementById("deptPass").value;
     try {
       await db.collection("companies").doc(currentCompanyId).collection("departments").add({
-        name,
-        password,
-        createdAt: new Date().toISOString()
+        name, password, createdAt: new Date().toISOString()
       });
       e.target.reset();
       showAlert(`Département "${name}" créé.`, "ok");
@@ -629,7 +631,7 @@
 
   window.copyText = async (txt) => {
     await navigator.clipboard.writeText(txt);
-    showAlert("Lien raccourci copié !", "ok");
+    showAlert("Lien raccourci copié.", "ok");
   };
 
   async function loadArchivistFiles() {
@@ -654,94 +656,136 @@
 
     allArchFiles
       .filter(f => !fDept || f.deptId === fDept)
-      .filter(f => !fDate || (f.fileDate && f.fileDate.startsWith(fDate)))
+      .filter(f => !fDate || (f.fileDate && toLocalDate(f.fileTimestamp || f.fileDate) === fDate))
       .filter(f => !fSearch || `${f.fileName} ${f.indices || ""} ${f.shift || ""}`.toLowerCase().includes(fSearch))
       .forEach(f => {
-        const dt = f.fileTimestamp ? new Date(f.fileTimestamp).toLocaleString("fr-FR") : f.fileDate || "-";
+        const dt = f.fileTimestamp ? new Date(f.fileTimestamp).toLocaleString("fr-FR") : "-";
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td><strong>${f.fileName}</strong><br><span style="color:var(--muted); font-size:0.78rem;">${formatBytes(f.size || 0)}</span></td>
+          <td><strong>${f.fileName}</strong><br><span class="muted">${formatBytes(f.size || 0)}</span></td>
           <td><span class="badge">${f.deptName}</span></td>
           <td>${dt}</td>
           <td>${f.shift || "-"}</td>
           <td>${f.indices || "-"}</td>
           <td class="row">
-            <button class="btn-secondary btn-sm" onclick="openArchivedFile('${f.deptId}','${f.id}','${f.fileName}','${f.mimeType}')">Ouvrir / Imprimer</button>
-            <button class="btn-danger btn-sm" onclick="deleteArchivedFile('${f.deptId}','${f.id}')">Supprimer</button>
+            <button class="btn-secondary btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(f.fileName)}','${f.mimeType || ""}',false)">Aperçu</button>
+            <button class="btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(f.fileName)}','${f.mimeType || ""}',true)">Imprimer</button>
+            <button class="btn-danger btn-sm" onclick="deleteArchivedFile('${f.deptId}','${f.id}')">Supprimer définitivement</button>
           </td>
         `;
         tbody.appendChild(tr);
       });
   };
 
-  window.openArchivedFile = async (deptId, fileId, fileName, mimeType) => {
-    try {
-      showAlert("Reconstruction du fichier...", "info");
-      const chunksSnap = await db.collection("companies").doc(currentCompanyId)
-        .collection("departments").doc(deptId).collection("files").doc(fileId)
-        .collection("chunks").orderBy("index", "asc").get();
-      let fullBase64 = "";
-      chunksSnap.forEach(c => fullBase64 += c.data().data);
+  function escapeAttr(s) {
+    return String(s).replace(/'/g, "\\'");
+  }
 
-      const byteChars = atob(fullBase64);
-      const byteNums = new Array(byteChars.length);
-      for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
-      const blob = new Blob([new Uint8Array(byteNums)], { type: mimeType || "application/octet-stream" });
-      const url = URL.createObjectURL(blob);
-      window.open(url, "_blank");
+  async function buildBlobFromChunks(deptId, fileId, mimeType) {
+    const chunksSnap = await db.collection("companies").doc(currentCompanyId)
+      .collection("departments").doc(deptId).collection("files").doc(fileId)
+      .collection("chunks").orderBy("index", "asc").get();
+    let fullBase64 = "";
+    chunksSnap.forEach(c => { fullBase64 += c.data().data; });
+    const byteChars = atob(fullBase64);
+    const byteNums = new Array(byteChars.length);
+    for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
+    return new Blob([new Uint8Array(byteNums)], { type: mimeType || "application/octet-stream" });
+  }
+
+  window.previewArchivedFile = async (deptId, fileId, fileName, mimeType, autoPrint) => {
+    try {
+      showAlert("Chargement du document...", "info");
+      const blob = await buildBlobFromChunks(deptId, fileId, mimeType);
+      if (currentPreviewUrl) URL.revokeObjectURL(currentPreviewUrl);
+      currentPreviewUrl = URL.createObjectURL(blob);
+
+      document.getElementById("previewTitle").textContent = fileName;
+      const body = document.getElementById("previewBody");
+      if (mimeType.startsWith("image/")) {
+        body.innerHTML = `<img id="previewFrame" src="${currentPreviewUrl}" alt="${fileName}" />`;
+      } else {
+        body.innerHTML = `<iframe id="previewFrame" src="${currentPreviewUrl}"></iframe>`;
+      }
+      document.getElementById("previewModal").classList.remove("hidden");
+
+      if (autoPrint) {
+        setTimeout(() => printPreview(), 450);
+      }
     } catch (err) {
-      showAlert("Impossible d'ouvrir le fichier : " + err.message, "err");
+      showAlert("Erreur aperçu : " + err.message, "err");
+    }
+  };
+
+  window.printPreview = () => {
+    const frame = document.getElementById("previewFrame");
+    if (frame && frame.contentWindow) {
+      frame.contentWindow.focus();
+      frame.contentWindow.print();
+    } else if (currentPreviewUrl) {
+      const w = window.open(currentPreviewUrl, "_blank");
+      if (w) w.print();
+    }
+  };
+
+  window.closePreview = () => {
+    document.getElementById("previewModal").classList.add("hidden");
+    document.getElementById("previewBody").innerHTML = "";
+    if (currentPreviewUrl) {
+      URL.revokeObjectURL(currentPreviewUrl);
+      currentPreviewUrl = null;
     }
   };
 
   window.deleteArchivedFile = async (deptId, fileId) => {
-    if (!confirm("Supprimer définitivement ce fichier ?")) return;
-    const fRef = db.collection("companies").doc(currentCompanyId).collection("departments").doc(deptId).collection("files").doc(fileId);
+    if (!confirm("Supprimer définitivement ce fichier et ses morceaux ?")) return;
+    const fRef = db.collection("companies").doc(currentCompanyId)
+      .collection("departments").doc(deptId).collection("files").doc(fileId);
     const chunksSnap = await fRef.collection("chunks").get();
     for (const c of chunksSnap.docs) await c.ref.delete();
     await fRef.delete();
-    showAlert("Fichier supprimé.", "ok");
+    showAlert("Fichier supprimé définitivement.", "ok");
     loadArchivistFiles();
   };
 
+  // Département (Raccourci web)
   async function initDepartmentShortcut(compId, deptId) {
     showView("viewDepartment");
-    document.getElementById("roleBadge").textContent = "Raccourci Département";
-    document.getElementById("roleBadge").classList.remove("hidden");
+    const badge = document.getElementById("roleBadge");
+    badge.textContent = "Département";
+    badge.classList.remove("hidden");
 
     try {
-      const deptSnap = await db.collection("companies").doc(compId).collection("departments").doc(deptId).get();
-      if (!deptSnap.exists) {
-        showAlert("Lien de département invalide ou supprimé.", "err");
+      const snap = await db.collection("companies").doc(compId).collection("departments").doc(deptId).get();
+      if (!snap.exists) {
+        showAlert("Lien de département invalide.", "err");
         return;
       }
-      activeDeptData = { id: deptId, companyId: compId, ...deptSnap.data() };
+      activeDeptData = { id: deptId, companyId: compId, ...snap.data() };
       document.getElementById("authDeptName").value = activeDeptData.name;
-      document.getElementById("deptWorkspaceTitle").textContent = `Clôture — ${activeDeptData.name}`;
-
+      document.getElementById("deptWorkspaceTitle").textContent = activeDeptData.name;
       if (localStorage.getItem(`archidoc_dept_${deptId}`) === "ok") {
-        unlockDeptWorkspace();
+        unlockDept();
       }
     } catch (err) {
-      showAlert("Erreur chargement département : " + err.message, "err");
+      showAlert("Erreur : " + err.message, "err");
     }
   }
 
   document.getElementById("formDeptAuth").addEventListener("submit", (e) => {
     e.preventDefault();
-    const pass = document.getElementById("authDeptPass").value;
-    if (pass === activeDeptData.password) {
+    if (document.getElementById("authDeptPass").value === activeDeptData.password) {
       localStorage.setItem(`archidoc_dept_${activeDeptData.id}`, "ok");
-      unlockDeptWorkspace();
+      unlockDept();
     } else {
       showAlert("Mot de passe incorrect.", "err");
     }
   });
 
-  function unlockDeptWorkspace() {
+  function unlockDept() {
     document.getElementById("deptAuthCard").classList.add("hidden");
     document.getElementById("deptWorkspace").classList.remove("hidden");
-    document.getElementById("batchDateFilter").value = new Date().toISOString().split("T")[0];
+    document.getElementById("batchDateFilter").value = toLocalDate(Date.now());
   }
 
   window.logoutDept = () => {
@@ -750,81 +794,77 @@
     document.getElementById("deptAuthCard").classList.remove("hidden");
   };
 
-  document.getElementById("btnPickFolder").addEventListener("click", async () => {
-    if (!window.showDirectoryPicker) {
-      showAlert("Utilisez Google Chrome ou Microsoft Edge sur Windows pour le vidage automatique de dossier.", "warn");
-      return;
-    }
-    try {
-      selectedDirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
-      document.getElementById("folderNameDisplay").textContent = `Dossier : ${selectedDirHandle.name}`;
-      folderEntries = [];
+  // Sélection classique via disque dur (comme téléversement web)
+  const filePickerInput = document.getElementById("filePickerInput");
+  document.getElementById("btnPickFiles").addEventListener("click", () => filePickerInput.click());
 
-      for await (const [name, handle] of selectedDirHandle.entries()) {
-        if (handle.kind === "file") {
-          const file = await handle.getFile();
-          folderEntries.push({ name, handle, file, selected: true, status: "wait" });
-        }
-      }
-      document.getElementById("folderControls").classList.remove("hidden");
-      renderFolderFiles();
-    } catch (err) {
-      if (err.name !== "AbortError") showAlert("Erreur accès dossier : " + err.message, "err");
-    }
+  filePickerInput.addEventListener("change", () => {
+    const files = Array.from(filePickerInput.files || []);
+    pickedEntries = files.map(file => ({ file, selected: true, status: "wait" }));
+    document.getElementById("pickedCountText").textContent =
+      files.length ? `${files.length} fichier(s) sélectionné(s)` : "Aucun fichier sélectionné";
+    document.getElementById("deptControls").classList.toggle("hidden", files.length === 0);
+    renderPickedFiles();
   });
 
-  function matchesShift(timestamp, shift) {
+  function matchesShift(ts, shift) {
     if (shift === "Toute la journée") return true;
-    const h = new Date(timestamp).getHours();
+    const h = new Date(ts).getHours();
     if (shift.startsWith("Matin")) return h >= 6 && h < 13;
     if (shift.startsWith("Après-midi")) return h >= 13 && h < 19;
     if (shift.startsWith("Nuit")) return h >= 19 || h < 6;
     return true;
   }
 
-  window.renderFolderFiles = () => {
+  function getFilteredPicked() {
     const fDate = document.getElementById("batchDateFilter").value;
     const shift = document.getElementById("batchShift").value;
-    const tbody = document.getElementById("folderFilesBody");
+    return pickedEntries.filter(item =>
+      (!fDate || toLocalDate(item.file.lastModified) === fDate) &&
+      matchesShift(item.file.lastModified, shift)
+    );
+  }
+
+  window.renderPickedFiles = () => {
+    const tbody = document.getElementById("pickedFilesBody");
     tbody.innerHTML = "";
+    const list = getFilteredPicked();
 
-    const visible = folderEntries.filter(item => {
-      const isoDate = new Date(item.file.lastModified).toISOString().split("T")[0];
-      return (!fDate || isoDate === fDate) && matchesShift(item.file.lastModified, shift);
-    });
-
-    if (visible.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted); text-align:center;">Aucun fichier pour cette date / tranche horaire.</td></tr>`;
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="5" class="muted" style="text-align:center;">Aucun fichier correspondant au filtre.</td></tr>`;
       return;
     }
 
-    visible.forEach((item) => {
-      const dt = new Date(item.file.lastModified).toLocaleString("fr-FR");
+    list.forEach((item) => {
       const tr = document.createElement("tr");
-      const statusHtml = item.status === "ok"
-        ? `<span class="file-status-ok">Archivé & vidé</span>`
+      const tdCheck = document.createElement("td");
+      const cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.style.width = "auto";
+      cb.checked = item.selected;
+      cb.addEventListener("change", () => { item.selected = cb.checked; });
+      tdCheck.appendChild(cb);
+
+      const statusText = item.status === "ok"
+        ? `<span class="status-ok">Archivé</span>`
         : item.status === "err"
-        ? `<span class="file-status-err">Erreur (conservé)</span>`
-        : `<span class="file-status-wait">En attente</span>`;
+        ? `<span class="status-err">Erreur</span>`
+        : `<span class="status-wait">Prêt</span>`;
 
       tr.innerHTML = `
-        <td><input type="checkbox" style="width:auto;" ${item.selected ? "checked" : ""} onchange="toggleItem('${item.name.replace(/'/g, "\\'")}', this.checked)" /></td>
-        <td><strong>${item.name}</strong></td>
-        <td>${dt}</td>
+        <td><strong>${item.file.name}</strong></td>
+        <td>${new Date(item.file.lastModified).toLocaleString("fr-FR")}</td>
         <td>${formatBytes(item.file.size)}</td>
-        <td>${statusHtml}</td>
+        <td>${statusText}</td>
       `;
+      tr.prepend(tdCheck);
       tbody.appendChild(tr);
     });
   };
 
-  window.toggleItem = (name, checked) => {
-    const found = folderEntries.find(e => e.name === name);
-    if (found) found.selected = checked;
-  };
-  window.toggleSelectAll = (checked) => {
-    folderEntries.forEach(e => e.selected = checked);
-    renderFolderFiles();
+  window.toggleAllPicked = (checked) => {
+    getFilteredPicked().forEach(item => { item.selected = checked; });
+    renderPickedFiles();
   };
 
   function fileToBase64(file) {
@@ -836,79 +876,75 @@
     });
   }
 
-  document.getElementById("btnArchiveAndClear").addEventListener("click", async () => {
-    const fDate = document.getElementById("batchDateFilter").value;
+  document.getElementById("btnSendBatch").addEventListener("click", async () => {
     const shift = document.getElementById("batchShift").value;
     const indices = document.getElementById("batchIndices").value.trim();
+    const targets = getFilteredPicked().filter(item => item.selected);
 
-    const targets = folderEntries.filter(item => {
-      const isoDate = new Date(item.file.lastModified).toISOString().split("T")[0];
-      return item.selected && (!fDate || isoDate === fDate) && matchesShift(item.file.lastModified, shift);
-    });
-
-    if (targets.length === 0) {
-      showAlert("Sélectionnez au moins un fichier à archiver.", "warn");
+    if (!targets.length) {
+      showAlert("Sélectionnez au moins un fichier.", "warn");
       return;
     }
 
-    const btn = document.getElementById("btnArchiveAndClear");
+    const btn = document.getElementById("btnSendBatch");
     btn.disabled = true;
-    document.getElementById("progressWrap").classList.remove("hidden");
+    const wrap = document.getElementById("progressWrap");
     const bar = document.getElementById("progressBar");
     const txt = document.getElementById("progressText");
+    wrap.classList.remove("hidden");
 
-    let successCount = 0;
-    const deptRef = db.collection("companies").doc(activeDeptData.companyId).collection("departments").doc(activeDeptData.id);
+    const deptRef = db.collection("companies").doc(activeDeptData.companyId)
+      .collection("departments").doc(activeDeptData.id);
 
+    let okCount = 0;
     for (let i = 0; i < targets.length; i++) {
       const item = targets[i];
-      txt.textContent = `Envoi ${i + 1} / ${targets.length} : ${item.name}...`;
+      txt.textContent = `Envoi ${i + 1} / ${targets.length} : ${item.file.name}`;
       try {
         const base64 = await fileToBase64(item.file);
         const totalChunks = Math.ceil(base64.length / CHUNK_SIZE);
-        const fileDateIso = new Date(item.file.lastModified).toISOString();
-
         const docRef = await deptRef.collection("files").add({
-          fileName: item.name,
+          fileName: item.file.name,
           mimeType: item.file.type || "application/octet-stream",
           size: item.file.size,
           fileTimestamp: item.file.lastModified,
-          fileDate: fileDateIso,
+          fileDate: new Date(item.file.lastModified).toISOString(),
           shift,
           indices,
           totalChunks,
           uploadedAt: new Date().toISOString()
         });
-
         for (let c = 0; c < totalChunks; c++) {
-          const slice = base64.slice(c * CHUNK_SIZE, (c + 1) * CHUNK_SIZE);
-          await docRef.collection("chunks").add({ index: c, data: slice });
+          await docRef.collection("chunks").add({
+            index: c,
+            data: base64.slice(c * CHUNK_SIZE, (c + 1) * CHUNK_SIZE)
+          });
         }
-
-        await selectedDirHandle.removeEntry(item.name);
         item.status = "ok";
-        successCount++;
+        okCount++;
       } catch (err) {
         item.status = "err";
         console.error(err);
       }
       bar.style.width = `${Math.round(((i + 1) / targets.length) * 100)}%`;
-      renderFolderFiles();
+      renderPickedFiles();
     }
 
     await deptRef.collection("closures").add({
       closedAt: new Date().toISOString(),
       shift,
       batchIndices: indices,
-      fileCount: successCount,
-      status: successCount === targets.length ? "completed" : "partial"
+      fileCount: okCount,
+      status: okCount === targets.length ? "completed" : "partial"
     });
 
-    folderEntries = folderEntries.filter(e => e.status !== "ok");
-    renderFolderFiles();
-
-    txt.textContent = `Terminé : ${successCount} / ${targets.length} fichier(s) archivé(s) et vidé(s) du dossier.`;
-    showAlert(`${successCount} fichier(s) envoyé(s) chez l'archiviste et supprimé(s) du dossier local.`, "ok");
+    pickedEntries = pickedEntries.filter(e => e.status !== "ok");
+    filePickerInput.value = "";
+    document.getElementById("pickedCountText").textContent =
+      pickedEntries.length ? `${pickedEntries.length} fichier(s) restant(s)` : "Lot archivé (liste vidée)";
+    renderPickedFiles();
+    txt.textContent = `${okCount} / ${targets.length} fichier(s) archivé(s).`;
+    showAlert("Archivage terminé. Note : en sélection web classique, supprimez manuellement les fichiers locaux si besoin.", "ok");
     btn.disabled = false;
   });
 </script>
