@@ -27,35 +27,52 @@
     body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
     .hidden { display: none !important; }
 
-    /* Layout Sidebar + Main */
     .app-shell { display: flex; min-height: 100vh; }
     .sidebar {
-      width: 248px; background: var(--sidebar); color: #e2e8f0;
+      width: 260px; background: var(--sidebar); color: #e2e8f0;
       display: flex; flex-direction: column; flex-shrink: 0;
       position: sticky; top: 0; height: 100vh; z-index: 40;
     }
     .sidebar-brand {
-      padding: 18px 18px 14px; border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 16px 18px; border-bottom: 1px solid rgba(255,255,255,0.08);
       display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem;
     }
-    .brand-mark {
-      width: 32px; height: 32px; border-radius: 8px; background: var(--primary);
-      display: grid; place-items: center; color: #fff; font-weight: 800;
+    .sidebar-section-title {
+      padding: 12px 12px 4px; font-size: 0.7rem; text-transform: uppercase;
+      letter-spacing: 0.06em; color: #94a3b8; font-weight: 700;
     }
-    .sidebar-nav { padding: 12px; display: flex; flex-direction: column; gap: 4px; flex: 1; overflow-y: auto; }
+    .sidebar-nav { padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; flex: 1; overflow-y: auto; }
     .nav-btn {
       width: 100%; text-align: left; background: transparent; color: #cbd5e1;
-      padding: 10px 12px; border-radius: 8px; font-size: 0.9rem; font-weight: 600;
-      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; border-radius: 8px; font-size: 0.89rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .nav-btn:hover { background: var(--sidebar-hover); color: #fff; }
     .nav-btn.active { background: var(--sidebar-active); color: #fff; }
-    .sidebar-footer { padding: 12px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; flex-direction: column; gap: 8px; }
+    .nav-count {
+      font-size: 0.72rem; background: rgba(255,255,255,0.14); color: #fff;
+      padding: 1px 7px; border-radius: 999px;
+    }
+    .sidebar-footer {
+      padding: 12px; border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .profile-box {
+      background: rgba(255,255,255,0.06); border-radius: 10px; padding: 10px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .avatar {
+      width: 34px; height: 34px; border-radius: 999px; background: var(--primary);
+      display: grid; place-items: center; font-weight: 800; color: #fff; flex-shrink: 0;
+    }
+    .profile-meta { min-width: 0; }
+    .profile-name { font-size: 0.84rem; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .profile-role { font-size: 0.72rem; color: #94a3b8; }
 
     .main-wrap { flex: 1; min-width: 0; display: flex; flex-direction: column; }
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
@@ -127,7 +144,7 @@
     .alert-err { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
 
     .link-box {
-      background: var(--surface-2); border: 1px dashed var(--border); border-radius: 8px;
+      background: var(--surface); border: 1px dashed var(--border); border-radius: 8px;
       padding: 8px 10px; font-family: monospace; font-size: 0.79rem; word-break: break-all;
     }
     .upload-zone {
@@ -139,6 +156,11 @@
     .status-ok { color: #15803d; font-weight: 700; }
     .status-err { color: #b91c1c; font-weight: 700; }
     .status-wait { color: #b45309; font-weight: 700; }
+
+    .bar-row { margin-bottom: 10px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; margin-bottom: 4px; }
+    .bar-track { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 999px; }
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
@@ -153,13 +175,9 @@
 
     @media (max-width: 860px) {
       .menu-toggle { display: inline-flex; }
-      .sidebar {
-        position: fixed; left: -260px; transition: left 0.2s ease;
-      }
+      .sidebar { position: fixed; left: -270px; transition: left 0.2s ease; }
       .sidebar.open { left: 0; }
-      .sidebar-backdrop {
-        position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); z-index: 35;
-      }
+      .sidebar-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); z-index: 35; }
     }
   </style>
 </head>
@@ -170,13 +188,31 @@
 <div class="app-shell">
   <aside id="sidebar" class="sidebar hidden">
     <div class="sidebar-brand">
-      <span class="brand-mark">A</span>
-      <span>Archidoc</span>
+      <!-- Logo SVG inspiré de la capture -->
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="9" fill="#2563eb"/>
+        <rect x="8" y="9" width="14" height="18" rx="2.5" fill="#ffffff" fill-opacity="0.95"/>
+        <rect x="14" y="12" width="14" height="16" rx="2.5" fill="#93c5fd"/>
+        <path d="M17 17h8M17 21h6" stroke="#0f172a" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div>Archidoc</div>
+        <div style="font-size:0.68rem; color:#94a3b8; font-weight:500;">Archivage digital</div>
+      </div>
     </div>
+
     <nav id="sidebarNav" class="sidebar-nav"></nav>
+
     <div class="sidebar-footer">
+      <div class="profile-box">
+        <div id="profileAvatar" class="avatar">A</div>
+        <div class="profile-meta">
+          <div id="profileName" class="profile-name">Utilisateur</div>
+          <div id="profileRole" class="profile-role">Session</div>
+        </div>
+      </div>
       <button id="btnInstallPwa" class="btn-success btn-sm hidden">Télécharger / Installer</button>
-      <button id="btnLogout" class="btn-secondary btn-sm hidden">Déconnexion</button>
+      <button id="btnLogout" class="btn-danger btn-sm hidden">Déconnexion</button>
     </div>
   </aside>
 
@@ -271,20 +307,32 @@
 
       <!-- ARCHIVISTE -->
       <section id="viewArchivist" class="hidden">
-        <div class="kpi-grid">
-          <div class="kpi"><div class="kpi-label">Documents reçus</div><div id="kpiFiles" class="kpi-val">0</div></div>
-          <div class="kpi" style="border-left-color:#0f766e;"><div class="kpi-label">Départements</div><div id="kpiDepts" class="kpi-val">0</div></div>
-          <div class="kpi" style="border-left-color:#7c3aed;"><div class="kpi-label">Volume total</div><div id="kpiVolume" class="kpi-val">0 Mo</div></div>
-          <div class="kpi" style="border-left-color:var(--success);"><div class="kpi-label">Palier</div><div id="kpiPlan" class="kpi-val" style="font-size:1.15rem;">Essentiel</div></div>
+        <!-- Tableau de bord -->
+        <div id="archDashboardSection">
+          <div class="kpi-grid">
+            <div class="kpi"><div class="kpi-label">Documents reçus</div><div id="kpiFiles" class="kpi-val">0</div></div>
+            <div class="kpi" style="border-left-color:#0f766e;"><div class="kpi-label">Départements</div><div id="kpiDepts" class="kpi-val">0</div></div>
+            <div class="kpi" style="border-left-color:#7c3aed;"><div class="kpi-label">Volume total</div><div id="kpiVolume" class="kpi-val">0 Mo</div></div>
+            <div class="kpi" style="border-left-color:var(--success);"><div class="kpi-label">Palier</div><div id="kpiPlan" class="kpi-val" style="font-size:1.15rem;">Essentiel</div></div>
+          </div>
+
+          <div class="card">
+            <div class="row space-between">
+              <div>
+                <h2 id="archCompTitle" style="margin-bottom:4px;">Tableau de bord</h2>
+                <span id="archPlanBadge" class="badge"></span>
+              </div>
+              <button class="btn-secondary btn-sm" onclick="syncAllArchivist()">Synchroniser</button>
+            </div>
+            <div id="dashboardDeptSummary" class="mt"></div>
+          </div>
         </div>
 
-        <div id="archInboxCard" class="card">
+        <!-- Documents reçus -->
+        <div id="archInboxSection" class="card">
           <div class="row space-between">
-            <div>
-              <h2 id="archCompTitle" style="margin-bottom:4px;">Boîte de réception des archives</h2>
-              <span id="archPlanBadge" class="badge"></span>
-            </div>
-            <button class="btn-secondary btn-sm" onclick="loadArchivistFiles()">Actualiser</button>
+            <h3>Documents reçus</h3>
+            <button class="btn-secondary btn-sm" onclick="resetDeptFilter()">Tous les départements</button>
           </div>
           <div class="grid grid-2 mt">
             <div>
@@ -294,18 +342,18 @@
               </select>
             </div>
             <div>
-              <label>Recherche (nom, agent, indices)</label>
-              <input type="text" id="filterSearch" oninput="renderArchivistFiles()" placeholder="Ex: 01/01/2027, Koffi, Facture..." />
+              <label>Recherche (nom auto, agent, indices)</label>
+              <input type="text" id="filterSearch" oninput="renderArchivistFiles()" placeholder="Ex: Commercial, 2027-01-01, Koffi..." />
             </div>
           </div>
           <div style="overflow-x:auto;">
             <table>
               <thead>
                 <tr>
-                  <th>Fichier</th>
+                  <th>Fichier (nommé par indices)</th>
                   <th>Département</th>
                   <th>Agent</th>
-                  <th>Indices du lot</th>
+                  <th>Indices</th>
                   <th>Actions</th>
                 </tr>
               </thead>
@@ -314,12 +362,13 @@
           </div>
         </div>
 
-        <div id="archDeptsCard" class="card">
+        <!-- Gestion Départements -->
+        <div id="archDeptsSection" class="card">
           <h3>Créer un Département</h3>
           <form id="formCreateDept" class="grid grid-3">
             <div>
               <label>Nom du département</label>
-              <input id="deptName" required placeholder="Ex: Caisse, Comptabilité, Commercial" />
+              <input id="deptName" required placeholder="Ex: Commercial, Comptabilité, RH" />
             </div>
             <div>
               <label>Mot de passe / Code d'accès</label>
@@ -331,6 +380,32 @@
           </form>
           <h3 class="mt">Départements & liens raccourcis</h3>
           <div id="deptsList" class="grid"></div>
+        </div>
+
+        <!-- Statistiques -->
+        <div id="archStatsSection" class="card">
+          <h3>Statistiques par département</h3>
+          <div id="statsBars" class="mt"></div>
+        </div>
+
+        <!-- Rapport -->
+        <div id="archReportSection" class="card">
+          <div class="row space-between">
+            <h3>Rapport d'archivage</h3>
+            <button class="btn-secondary btn-sm" onclick="exportReportCsv()">Exporter CSV</button>
+          </div>
+          <p id="reportSummaryText" class="muted mt"></p>
+        </div>
+
+        <!-- Synchronisation -->
+        <div id="archSyncSection" class="card">
+          <div class="row space-between">
+            <div>
+              <h3 style="margin-bottom:4px;">Synchronisation</h3>
+              <p id="syncStatusText" class="muted" style="margin:0;">Dernière synchronisation : en attente</p>
+            </div>
+            <button class="btn-success btn-sm" onclick="syncAllArchivist()">Synchroniser maintenant</button>
+          </div>
         </div>
       </section>
 
@@ -373,8 +448,8 @@
             <div id="deptControls" class="hidden mt">
               <div class="grid grid-2">
                 <div>
-                  <label>Indices du lot (ex. date, équipe, dossier)</label>
-                  <input type="text" id="batchIndices" placeholder="Ex: 01/01/2027 - Matin - Factures" />
+                  <label>Indices du lot (sert aussi au nommage auto)</label>
+                  <input type="text" id="batchIndices" placeholder="Ex: 2027-01-01 - Matin - Factures" />
                 </div>
                 <div>
                   <label>Votre nom (Agent)</label>
@@ -457,10 +532,12 @@
   const SUPER_ADMIN_EMAIL = "loydrob0@gmail.com";
   const CHUNK_SIZE = 700 * 1024;
 
+  let currentRole = null;
   let currentCompanyId = null;
   let allDepts = [];
   let allArchFiles = [];
   let currentPreviewUrl = null;
+  let activeArchSection = "archDashboardSection";
 
   const params = new URLSearchParams(window.location.search);
   const urlCompId = params.get("company");
@@ -477,31 +554,82 @@
     bd.classList.toggle("hidden", !open);
   };
 
-  function setSidebarNav(role) {
-    const sb = document.getElementById("sidebar");
-    const nav = document.getElementById("sidebarNav");
-    sb.classList.remove("hidden");
-    nav.innerHTML = "";
-    if (role === "super_admin") {
-      nav.innerHTML = `
-        <button class="nav-btn active" onclick="scrollToEl('saListCard', this)">Entreprises</button>
-        <button class="nav-btn" onclick="scrollToEl('saCreateCard', this)">Nouvelle entreprise</button>
-      `;
-    } else if (role === "archiviste") {
-      nav.innerHTML = `
-        <button class="nav-btn active" onclick="scrollToEl('archInboxCard', this)">Boîte de réception</button>
-        <button class="nav-btn" onclick="scrollToEl('archDeptsCard', this)">Départements</button>
-      `;
-    } else {
-      sb.classList.add("hidden");
-    }
+  function setProfile(label, roleLabel) {
+    document.getElementById("profileName").textContent = label || "Utilisateur";
+    document.getElementById("profileRole").textContent = roleLabel || "";
+    document.getElementById("profileAvatar").textContent = (label || "A").trim().charAt(0).toUpperCase();
   }
 
-  window.scrollToEl = (id, btn) => {
+  function renderSidebarNav() {
+    const sb = document.getElementById("sidebar");
+    const nav = document.getElementById("sidebarNav");
+    if (!currentRole || currentRole === "dept") {
+      sb.classList.add("hidden");
+      return;
+    }
+    sb.classList.remove("hidden");
+    nav.innerHTML = "";
+
+    if (currentRole === "super_admin") {
+      nav.innerHTML = `
+        <div class="sidebar-section-title">Administration</div>
+        <button class="nav-btn active" onclick="scrollSa('saListCard', this)">Entreprises</button>
+        <button class="nav-btn" onclick="scrollSa('saCreateCard', this)">Nouvelle entreprise</button>
+      `;
+      return;
+    }
+
+    // Archiviste : navigation demandée
+    const totalCount = allArchFiles.length;
+    nav.innerHTML = `
+      <div class="sidebar-section-title">Navigation</div>
+      <button class="nav-btn ${activeArchSection === "archDashboardSection" ? "active" : ""}" onclick="showArchSection('archDashboardSection')">Tableau de bord</button>
+      <button class="nav-btn ${activeArchSection === "archInboxSection" ? "active" : ""}" onclick="showArchSection('archInboxSection')"><span>Documents reçus</span><span class="nav-count">${totalCount}</span></button>
+      <div class="sidebar-section-title">Départements</div>
+      <button class="nav-btn ${activeArchSection === "archDeptsSection" ? "active" : ""}" onclick="showArchSection('archDeptsSection')">Gérer les départements</button>
+      <div id="sidebarDeptItems"></div>
+      <div class="sidebar-section-title">Pilotage</div>
+      <button class="nav-btn ${activeArchSection === "archStatsSection" ? "active" : ""}" onclick="showArchSection('archStatsSection')">Statistiques</button>
+      <button class="nav-btn ${activeArchSection === "archReportSection" ? "active" : ""}" onclick="showArchSection('archReportSection')">Rapport</button>
+      <button class="nav-btn ${activeArchSection === "archSyncSection" ? "active" : ""}" onclick="showArchSection('archSyncSection')">Synchronisation</button>
+    `;
+
+    const deptContainer = document.getElementById("sidebarDeptItems");
+    allDepts.forEach(d => {
+      const count = allArchFiles.filter(f => f.deptId === d.id).length;
+      const btn = document.createElement("button");
+      btn.className = "nav-btn";
+      btn.innerHTML = `<span>${d.name}</span><span class="nav-count">${count}</span>`;
+      btn.onclick = () => {
+        document.getElementById("filterDept").value = d.id;
+        renderArchivistFiles();
+        showArchSection("archInboxSection");
+      };
+      deptContainer.appendChild(btn);
+    });
+  }
+
+  window.scrollSa = (id, btn) => {
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    toggleSidebar(false);
+  };
+
+  window.showArchSection = (sectionId) => {
+    activeArchSection = sectionId;
+    const sections = [
+      "archDashboardSection",
+      "archInboxSection",
+      "archDeptsSection",
+      "archStatsSection",
+      "archReportSection",
+      "archSyncSection"
+    ];
+    sections.forEach(id => {
+      document.getElementById(id)?.classList.toggle("hidden", id !== sectionId);
+    });
+    renderSidebarNav();
     toggleSidebar(false);
   };
 
@@ -547,15 +675,32 @@
     return String(s).replace(/'/g, "\\'");
   }
 
+  // Nommage automatique basé sur les indices + département
+  function sanitizeSlug(str) {
+    return String(str || "")
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9._-]+/g, "_")
+      .replace(/^_+|_+$/g, "")
+      .slice(0, 60);
+  }
+  function buildAutoArchiveName(originalName, deptName, indices) {
+    const lastDot = originalName.lastIndexOf(".");
+    const ext = lastDot > 0 ? originalName.slice(lastDot) : "";
+    const base = lastDot > 0 ? originalName.slice(0, lastDot) : originalName;
+    const parts = [deptName, indices, base].map(sanitizeSlug).filter(Boolean);
+    return (parts.join("__") || "document") + ext;
+  }
+
   // Routage
   if (urlCompId && urlDeptId) {
     initDepartmentShortcut(urlCompId, urlDeptId);
   } else {
     auth.onAuthStateChanged(async (user) => {
       if (!user) {
+        currentRole = null;
         document.getElementById("btnLogout").classList.add("hidden");
         document.getElementById("roleBadge").classList.add("hidden");
-        setSidebarNav(null);
+        renderSidebarNav();
         showView("viewLogin");
         return;
       }
@@ -598,11 +743,14 @@
     badge.classList.remove("hidden");
 
     if (profile.role === "super_admin") {
+      currentRole = "super_admin";
       badge.textContent = "Super Admin";
-      setSidebarNav("super_admin");
+      setProfile(user.email, "Super Admin");
+      renderSidebarNav();
       showView("viewSuperAdmin");
       loadCompanies();
     } else if (profile.role === "archiviste") {
+      currentRole = "archiviste";
       currentCompanyId = profile.companyId;
       const compSnap = await db.collection("companies").doc(currentCompanyId).get();
       if (!compSnap.exists || compSnap.data().status === "blocked") {
@@ -612,7 +760,7 @@
       }
       const comp = compSnap.data();
       badge.textContent = "Archiviste";
-      setSidebarNav("archiviste");
+      setProfile(user.email, `Archiviste · ${comp.name}`);
       document.getElementById("archCompTitle").textContent = comp.name;
       const plan = comp.plan || "Essentiel";
       document.getElementById("kpiPlan").textContent = plan;
@@ -620,8 +768,8 @@
       pBadge.textContent = "Palier " + plan;
       pBadge.className = "badge " + (plan === "Pro" ? "badge-pro" : plan === "Entreprise" ? "badge-ent" : "");
       showView("viewArchivist");
-      await loadDepartments();
-      await loadArchivistFiles();
+      showArchSection("archDashboardSection");
+      await syncAllArchivist();
     }
   }
 
@@ -719,7 +867,7 @@
       });
       e.target.reset();
       showAlert(`Département "${name}" créé.`, "ok");
-      loadDepartments();
+      await syncAllArchivist();
     } catch (err) {
       showAlert("Erreur : " + err.message, "err");
     }
@@ -728,6 +876,7 @@
   async function loadDepartments() {
     const list = document.getElementById("deptsList");
     const select = document.getElementById("filterDept");
+    const prevFilter = select.value;
     list.innerHTML = "";
     select.innerHTML = `<option value="">Tous les départements</option>`;
     allDepts = [];
@@ -754,6 +903,7 @@
       `;
       list.appendChild(div);
     });
+    if (prevFilter && allDepts.some(d => d.id === prevFilter)) select.value = prevFilter;
     document.getElementById("kpiDepts").textContent = allDepts.length;
   }
 
@@ -762,7 +912,13 @@
     showAlert("Lien raccourci copié.", "ok");
   };
 
-  async function loadArchivistFiles() {
+  window.resetDeptFilter = () => {
+    document.getElementById("filterDept").value = "";
+    renderArchivistFiles();
+  };
+
+  window.syncAllArchivist = async () => {
+    await loadDepartments();
     allArchFiles = [];
     let totalBytes = 0;
     for (const d of allDepts) {
@@ -777,8 +933,61 @@
     }
     document.getElementById("kpiFiles").textContent = allArchFiles.length;
     document.getElementById("kpiVolume").textContent = (totalBytes / 1048576).toFixed(1) + " Mo";
+    const nowStr = new Date().toLocaleTimeString("fr-FR");
+    document.getElementById("syncStatusText").textContent = `Dernière synchronisation : ${nowStr} (${allArchFiles.length} document(s))`;
     renderArchivistFiles();
+    renderDashboardAndStats();
+    renderSidebarNav();
+  };
+
+  function renderDashboardAndStats() {
+    const total = allArchFiles.length || 1;
+    const barsEl = document.getElementById("statsBars");
+    const dashEl = document.getElementById("dashboardDeptSummary");
+    barsEl.innerHTML = "";
+    dashEl.innerHTML = "";
+
+    allDepts.forEach(d => {
+      const files = allArchFiles.filter(f => f.deptId === d.id);
+      const pct = Math.round((files.length / total) * 100);
+      const row = document.createElement("div");
+      row.className = "bar-row";
+      row.innerHTML = `
+        <div class="bar-head"><span>${d.name}</span><span>${files.length} fichier(s) (${pct}%)</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${files.length ? Math.max(pct, 4) : 0}%;"></div></div>
+      `;
+      barsEl.appendChild(row);
+    });
+
+    dashEl.innerHTML = `<strong>Récapitulatif par département :</strong> ` +
+      (allDepts.map(d => `${d.name} (${allArchFiles.filter(f => f.deptId === d.id).length})`).join(" · ") || "Aucun département");
+
+    const agents = new Set(allArchFiles.map(f => f.agentName).filter(Boolean));
+    document.getElementById("reportSummaryText").textContent =
+      `Total : ${allArchFiles.length} document(s) archivé(s) sur ${allDepts.length} département(s) · ${agents.size} agent(s) actif(s).`;
   }
+
+  window.exportReportCsv = () => {
+    const rows = [["Nom archive", "Nom original", "Departement", "Agent", "Indices", "Taille octets"]];
+    allArchFiles.forEach(f => {
+      rows.push([
+        f.archiveName || f.fileName,
+        f.fileName,
+        f.deptName,
+        f.agentName || "",
+        f.indices || "",
+        f.size || 0
+      ]);
+    });
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "rapport_archidoc.csv";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
 
   window.renderArchivistFiles = () => {
     const fDept = document.getElementById("filterDept").value;
@@ -788,17 +997,18 @@
 
     allArchFiles
       .filter(f => !fDept || f.deptId === fDept)
-      .filter(f => !fSearch || `${f.fileName} ${f.agentName || ""} ${f.indices || ""}`.toLowerCase().includes(fSearch))
+      .filter(f => !fSearch || `${f.archiveName || ""} ${f.fileName} ${f.agentName || ""} ${f.indices || ""} ${f.deptName}`.toLowerCase().includes(fSearch))
       .forEach(f => {
+        const displayName = f.archiveName || buildAutoArchiveName(f.fileName, f.deptName, f.indices);
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td><strong>${f.fileName}</strong><br><span class="muted">${formatBytes(f.size || 0)}</span></td>
+          <td><strong>${displayName}</strong><br><span class="muted">${f.fileName} · ${formatBytes(f.size || 0)}</span></td>
           <td><span class="badge badge-dept">${f.deptName}</span></td>
           <td>${f.agentName || "-"}</td>
           <td>${f.indices || "-"}</td>
           <td class="row">
-            <button class="btn-secondary btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(f.fileName)}','${f.mimeType || ""}',false)">Aperçu</button>
-            <button class="btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(f.fileName)}','${f.mimeType || ""}',true)">Imprimer</button>
+            <button class="btn-secondary btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(displayName)}','${f.mimeType || ""}',false)">Aperçu</button>
+            <button class="btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(displayName)}','${f.mimeType || ""}',true)">Imprimer</button>
             <button class="btn-danger btn-sm" onclick="deleteArchivedFile('${f.deptId}','${f.id}')">Supprimer définitivement</button>
           </td>
         `;
@@ -881,13 +1091,14 @@
     for (const c of chunksSnap.docs) await c.ref.delete();
     await fRef.delete();
     showAlert("Fichier supprimé définitivement.", "ok");
-    loadArchivistFiles();
+    await syncAllArchivist();
   };
 
   // Département
   async function initDepartmentShortcut(compId, deptId) {
+    currentRole = "dept";
     showView("viewDepartment");
-    setSidebarNav(null);
+    renderSidebarNav();
     const badge = document.getElementById("roleBadge");
     badge.className = "badge badge-dept";
     badge.textContent = "Département";
@@ -1029,8 +1240,10 @@
       try {
         const base64 = await fileToBase64(item.file);
         const totalChunks = Math.ceil(base64.length / CHUNK_SIZE);
+        const archiveName = buildAutoArchiveName(item.file.name, activeDeptData.name, indices);
         const docRef = await deptRef.collection("files").add({
           fileName: item.file.name,
+          archiveName,
           mimeType: item.file.type || "application/octet-stream",
           size: item.file.size,
           agentName,
