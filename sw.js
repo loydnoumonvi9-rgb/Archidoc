@@ -1,12 +1,11 @@
-self.addEventListener('install', (e) => {
+self.addEventListener("install", (event) => {
   self.skipWaiting();
 });
 
-self.addEventListener('activate', (e) => {
-  e.waitUntil(self.clients.claim());
+self.addEventListener("activate", (event) => {
+  event.waitUntil(self.clients.claim());
 });
 
-self.addEventListener('fetch', (e) => {
-  // Passe-plat réseau (évite les caches obsolètes Firebase)
-  e.respondWith(fetch(e.request));
+self.addEventListener("fetch", (event) => {
+  event.respondWith(fetch(event.request));
 });
