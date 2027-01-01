@@ -18,7 +18,6 @@
       --primary-hover: #1d4ed8;
       --success: #16a34a;
       --danger: #dc2626;
-      --warning: #d97706;
       --radius: 12px;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
@@ -27,14 +26,14 @@
 
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(17, 24, 39, 0.92); backdrop-filter: blur(10px);
+      background: rgba(17, 24, 39, 0.94); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 22px;
-      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      padding: 12px 20px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
     .badge {
-      font-size: 0.75rem; padding: 3px 9px; border-radius: 999px;
+      font-size: 0.74rem; padding: 3px 9px; border-radius: 999px;
       background: var(--surface-2); color: #e2e8f0; font-weight: 600;
     }
     .badge-pro { background: #7c3aed; }
@@ -42,24 +41,24 @@
     .badge-ok { background: var(--success); }
     .badge-block { background: var(--danger); }
 
-    main { max-width: 1180px; margin: 24px auto; padding: 0 16px 64px; }
+    main { max-width: 1160px; margin: 22px auto; padding: 0 16px 60px; }
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
+      border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
     }
     h2, h3 { margin-top: 0; }
-    .muted { color: var(--muted); font-size: 0.9rem; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
     .grid { display: grid; gap: 14px; }
-    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
     .grid-3 { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
     .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
     .space-between { justify-content: space-between; }
     .mt { margin-top: 12px; }
 
-    label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 5px; }
+    label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
     input, select {
       width: 100%; padding: 10px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.94rem;
+      border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.93rem;
     }
     input:focus, select:focus { outline: 2px solid var(--primary); border-color: transparent; }
 
@@ -77,11 +76,11 @@
     .btn-danger:hover { background: #b91c1c; }
     .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.89rem; }
     th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    th { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; }
+    th { color: var(--muted); font-size: 0.76rem; text-transform: uppercase; }
 
-    .alert { padding: 11px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.9rem; }
+    .alert { padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.89rem; }
     .alert-info { background: #172554; border: 1px solid #3b82f6; }
     .alert-ok { background: #052e16; border: 1px solid #22c55e; }
     .alert-warn { background: #451a03; border: 1px solid #f59e0b; }
@@ -89,10 +88,10 @@
 
     .link-box {
       background: var(--bg); border: 1px dashed var(--border); border-radius: 8px;
-      padding: 8px 10px; font-family: monospace; font-size: 0.8rem; word-break: break-all;
+      padding: 8px 10px; font-family: monospace; font-size: 0.79rem; word-break: break-all;
     }
     .upload-zone {
-      border: 2px dashed #3b82f6; border-radius: var(--radius); padding: 24px;
+      border: 2px dashed #3b82f6; border-radius: var(--radius); padding: 22px;
       text-align: center; background: rgba(37, 99, 235, 0.08);
     }
     .progress-wrap { background: var(--bg); border-radius: 999px; height: 10px; overflow: hidden; margin-top: 10px; }
@@ -101,16 +100,15 @@
     .status-err { color: #f87171; font-weight: 600; }
     .status-wait { color: #fbbf24; }
 
-    /* Modal Aperçu */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82);
-      display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px;
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.84);
+      display: flex; align-items: center; justify-content: center; z-index: 50; padding: 14px;
     }
     .modal-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      width: 100%; max-width: 900px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+      width: 100%; max-width: 920px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
     }
-    .modal-body { padding: 14px; overflow: auto; flex: 1; background: var(--bg); }
+    .modal-body { padding: 12px; overflow: auto; flex: 1; background: var(--bg); }
     .modal-body iframe, .modal-body img { width: 100%; height: 70vh; object-fit: contain; border: none; }
   </style>
 </head>
@@ -130,10 +128,10 @@
 <main>
   <div id="globalAlert" class="alert hidden"></div>
 
-  <!-- CONNEXION SUPER ADMIN / ARCHIVISTE -->
-  <section id="viewLogin" class="card" style="max-width:460px; margin:48px auto;">
+  <!-- CONNEXION -->
+  <section id="viewLogin" class="card" style="max-width:450px; margin:48px auto;">
     <h2>Connexion Archidoc</h2>
-    <p class="muted">Espace Super Admin & Archiviste. Les collections Firestore se créent automatiquement.</p>
+    <p class="muted">Super Admin & Archiviste. Collections Firestore créées automatiquement.</p>
     <form id="formLogin" class="grid">
       <div>
         <label>Email</label>
@@ -147,7 +145,7 @@
     </form>
   </section>
 
-  <!-- ESPACE SUPER ADMIN -->
+  <!-- SUPER ADMIN -->
   <section id="viewSuperAdmin" class="hidden">
     <div class="card">
       <h2>Créer une entreprise & son Archiviste</h2>
@@ -172,9 +170,7 @@
           <label>Mot de passe initial de l'Archiviste</label>
           <input type="text" id="archPass" required minlength="6" placeholder="Min. 6 caractères" />
         </div>
-        <div>
-          <button type="submit">Créer l'entreprise</button>
-        </div>
+        <div><button type="submit">Créer l'entreprise</button></div>
       </form>
     </div>
 
@@ -200,7 +196,7 @@
     </div>
   </section>
 
-  <!-- ESPACE ARCHIVISTE (SANS CLÔTURE JOURNALIÈRE) -->
+  <!-- ARCHIVISTE -->
   <section id="viewArchivist" class="hidden">
     <div class="card">
       <div class="row space-between">
@@ -272,11 +268,11 @@
     </div>
   </section>
 
-  <!-- PAGE WEB DÉPARTEMENT (RACCOURCI FLUIDE) -->
+  <!-- DÉPARTEMENT (RACCOURCI WEB) -->
   <section id="viewDepartment" class="hidden">
-    <div id="deptAuthCard" class="card" style="max-width:460px; margin:48px auto;">
+    <div id="deptAuthCard" class="card" style="max-width:450px; margin:48px auto;">
       <h2>Accès Département</h2>
-      <p class="muted">Entrez le code de votre département pour accéder à l'envoi par lot.</p>
+      <p class="muted">Entrez le mot de passe du département pour ouvrir l'envoi par lot.</p>
       <form id="formDeptAuth" class="grid">
         <div>
           <label>Département</label>
@@ -295,7 +291,7 @@
         <div class="row space-between">
           <div>
             <h2 id="deptWorkspaceTitle" style="margin-bottom:4px;">Département</h2>
-            <p class="muted" style="margin:0;">Choisissez vos fichiers depuis votre disque dur comme un téléversement web, renseignez les indices du lot et archivez.</p>
+            <p id="deptModeHint" class="muted" style="margin:0;">Mode principal : sélection web rapide. Mode secondaire : dossier avec vidage auto (Chrome/Edge).</p>
           </div>
           <button class="btn-secondary btn-sm" onclick="logoutDept()">Verrouiller</button>
         </div>
@@ -304,7 +300,10 @@
       <div class="card">
         <div class="upload-zone">
           <input type="file" id="filePickerInput" multiple class="hidden" />
-          <button id="btnPickFiles" class="btn-success">Choisir les fichiers sur l'ordinateur</button>
+          <div class="row" style="justify-content:center;">
+            <button id="btnPickFiles" class="btn-success">Choisir les fichiers</button>
+            <button id="btnPickFolderMode" class="btn-secondary">Mode dossier (vidage auto)</button>
+          </div>
           <p id="pickedCountText" class="muted mt" style="margin-bottom:0;">Aucun fichier sélectionné</p>
         </div>
 
@@ -367,7 +366,7 @@
   <div class="modal-card">
     <div class="card" style="margin:0; border:none; border-bottom:1px solid var(--border); border-radius:0;">
       <div class="row space-between">
-        <strong id="previewTitle">Aperçu du document</strong>
+        <strong id="previewTitle">Aperçu</strong>
         <div class="row">
           <button class="btn-secondary btn-sm" onclick="printPreview()">Imprimer</button>
           <button class="btn-danger btn-sm" onclick="closePreview()">Fermer</button>
@@ -411,6 +410,10 @@
   const urlCompId = params.get("company");
   const urlDeptId = params.get("dept");
   let activeDeptData = null;
+
+  // Double mode département : "files" (principal) ou "folder" (secondaire avec vidage auto)
+  let pickMode = "files";
+  let selectedDirHandle = null;
   let pickedEntries = [];
 
   // PWA
@@ -434,7 +437,8 @@
     el.className = `alert alert-${type}`;
     el.textContent = msg;
     el.classList.remove("hidden");
-    setTimeout(() => el.classList.add("hidden"), 6000);
+    clearTimeout(showAlert._t);
+    showAlert._t = setTimeout(() => el.classList.add("hidden"), 6000);
   }
   function showView(id) {
     ["viewLogin", "viewSuperAdmin", "viewArchivist", "viewDepartment"].forEach(v => {
@@ -449,6 +453,9 @@
   function toLocalDate(ts) {
     const d = new Date(ts);
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  }
+  function escapeAttr(s) {
+    return String(s).replace(/'/g, "\\'");
   }
 
   // Routage
@@ -575,10 +582,29 @@
     await db.collection("companies").doc(id).update({ status: status === "active" ? "blocked" : "active" });
     loadCompanies();
   };
+
   window.deleteCompany = async (id) => {
-    if (!confirm("Supprimer définitivement cette entreprise ?")) return;
-    await db.collection("companies").doc(id).delete();
-    loadCompanies();
+    if (!confirm("Supprimer définitivement cette entreprise et ses départements/archives ?")) return;
+    try {
+      const compRef = db.collection("companies").doc(id);
+      const deptsSnap = await compRef.collection("departments").get();
+      for (const d of deptsSnap.docs) {
+        const filesSnap = await d.ref.collection("files").get();
+        for (const f of filesSnap.docs) {
+          const chunksSnap = await f.ref.collection("chunks").get();
+          for (const c of chunksSnap.docs) await c.ref.delete();
+          await f.ref.delete();
+        }
+        const closuresSnap = await d.ref.collection("closures").get();
+        for (const cl of closuresSnap.docs) await cl.ref.delete();
+        await d.ref.delete();
+      }
+      await compRef.delete();
+      showAlert("Entreprise et archives supprimées.", "ok");
+      loadCompanies();
+    } catch (err) {
+      showAlert("Erreur suppression : " + err.message, "err");
+    }
   };
 
   // Archiviste
@@ -677,10 +703,6 @@
       });
   };
 
-  function escapeAttr(s) {
-    return String(s).replace(/'/g, "\\'");
-  }
-
   async function buildBlobFromChunks(deptId, fileId, mimeType) {
     const chunksSnap = await db.collection("companies").doc(currentCompanyId)
       .collection("departments").doc(deptId).collection("files").doc(fileId)
@@ -709,22 +731,24 @@
       }
       document.getElementById("previewModal").classList.remove("hidden");
 
-      if (autoPrint) {
-        setTimeout(() => printPreview(), 450);
-      }
+      if (autoPrint) setTimeout(() => printPreview(), 500);
     } catch (err) {
       showAlert("Erreur aperçu : " + err.message, "err");
     }
   };
 
   window.printPreview = () => {
-    const frame = document.getElementById("previewFrame");
-    if (frame && frame.contentWindow) {
-      frame.contentWindow.focus();
-      frame.contentWindow.print();
-    } else if (currentPreviewUrl) {
+    try {
+      const frame = document.getElementById("previewFrame");
+      if (frame && frame.tagName === "IFRAME" && frame.contentWindow) {
+        frame.contentWindow.focus();
+        frame.contentWindow.print();
+        return;
+      }
+    } catch (_) {}
+    if (currentPreviewUrl) {
       const w = window.open(currentPreviewUrl, "_blank");
-      if (w) w.print();
+      if (w) setTimeout(() => w.print(), 400);
     }
   };
 
@@ -748,7 +772,7 @@
     loadArchivistFiles();
   };
 
-  // Département (Raccourci web)
+  // Département
   async function initDepartmentShortcut(compId, deptId) {
     showView("viewDepartment");
     const badge = document.getElementById("roleBadge");
@@ -790,21 +814,51 @@
 
   window.logoutDept = () => {
     if (activeDeptData) localStorage.removeItem(`archidoc_dept_${activeDeptData.id}`);
+    selectedDirHandle = null;
+    pickedEntries = [];
     document.getElementById("deptWorkspace").classList.add("hidden");
     document.getElementById("deptAuthCard").classList.remove("hidden");
   };
 
-  // Sélection classique via disque dur (comme téléversement web)
+  // Mode principal : sélection classique
   const filePickerInput = document.getElementById("filePickerInput");
   document.getElementById("btnPickFiles").addEventListener("click", () => filePickerInput.click());
 
   filePickerInput.addEventListener("change", () => {
+    pickMode = "files";
+    selectedDirHandle = null;
     const files = Array.from(filePickerInput.files || []);
-    pickedEntries = files.map(file => ({ file, selected: true, status: "wait" }));
+    pickedEntries = files.map(file => ({ name: file.name, file, selected: true, status: "wait" }));
+    document.getElementById("deptModeHint").textContent = "Mode fichiers (sans suppression automatique du disque).";
     document.getElementById("pickedCountText").textContent =
       files.length ? `${files.length} fichier(s) sélectionné(s)` : "Aucun fichier sélectionné";
     document.getElementById("deptControls").classList.toggle("hidden", files.length === 0);
     renderPickedFiles();
+  });
+
+  // Mode secondaire : dossier avec vidage auto (Chrome/Edge)
+  document.getElementById("btnPickFolderMode").addEventListener("click", async () => {
+    if (!window.showDirectoryPicker) {
+      showAlert("Mode dossier indisponible ici. Utilisez Chrome/Edge sur PC ou le bouton Choisir les fichiers.", "warn");
+      return;
+    }
+    try {
+      selectedDirHandle = await window.showDirectoryPicker({ mode: "readwrite" });
+      pickMode = "folder";
+      pickedEntries = [];
+      for await (const [name, handle] of selectedDirHandle.entries()) {
+        if (handle.kind === "file") {
+          const file = await handle.getFile();
+          pickedEntries.push({ name, handle, file, selected: true, status: "wait" });
+        }
+      }
+      document.getElementById("deptModeHint").textContent = `Mode dossier actif : "${selectedDirHandle.name}" (vidage auto après envoi).`;
+      document.getElementById("pickedCountText").textContent = `${pickedEntries.length} fichier(s) détecté(s)`;
+      document.getElementById("deptControls").classList.remove("hidden");
+      renderPickedFiles();
+    } catch (err) {
+      if (err.name !== "AbortError") showAlert("Accès dossier refusé : " + err.message, "err");
+    }
   });
 
   function matchesShift(ts, shift) {
@@ -897,6 +951,8 @@
       .collection("departments").doc(activeDeptData.id);
 
     let okCount = 0;
+    let clearedCount = 0;
+
     for (let i = 0; i < targets.length; i++) {
       const item = targets[i];
       txt.textContent = `Envoi ${i + 1} / ${targets.length} : ${item.file.name}`;
@@ -922,6 +978,15 @@
         }
         item.status = "ok";
         okCount++;
+
+        if (pickMode === "folder" && selectedDirHandle && item.name) {
+          try {
+            await selectedDirHandle.removeEntry(item.name);
+            clearedCount++;
+          } catch (delErr) {
+            console.warn("Suppression locale impossible :", delErr);
+          }
+        }
       } catch (err) {
         item.status = "err";
         console.error(err);
@@ -932,9 +997,11 @@
 
     await deptRef.collection("closures").add({
       closedAt: new Date().toISOString(),
+      mode: pickMode,
       shift,
       batchIndices: indices,
       fileCount: okCount,
+      clearedCount,
       status: okCount === targets.length ? "completed" : "partial"
     });
 
@@ -943,8 +1010,12 @@
     document.getElementById("pickedCountText").textContent =
       pickedEntries.length ? `${pickedEntries.length} fichier(s) restant(s)` : "Lot archivé (liste vidée)";
     renderPickedFiles();
-    txt.textContent = `${okCount} / ${targets.length} fichier(s) archivé(s).`;
-    showAlert("Archivage terminé. Note : en sélection web classique, supprimez manuellement les fichiers locaux si besoin.", "ok");
+
+    const msg = pickMode === "folder"
+      ? `${okCount} / ${targets.length} archivé(s), ${clearedCount} vidé(s) du dossier.`
+      : `${okCount} / ${targets.length} archivé(s) (suppression locale manuelle en mode fichiers).`;
+    txt.textContent = msg;
+    showAlert(msg, "ok");
     btn.disabled = false;
   });
 </script>
