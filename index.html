@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#15803d" />
   <style>
     :root {
-      --bg: #f6f8f7;
+      --bg: #f5f7f6;
       --surface: #ffffff;
       --surface-2: #f8faf9;
       --border: #e2e8e5;
@@ -41,7 +41,7 @@
       animation: shimmer 1.6s linear infinite;
     }
 
-    /* Topbar style capture */
+    /* Navigation horizontale (sans latérale) */
     .topbar {
       position: sticky; top: 0; z-index: 30;
       background: var(--surface); border-bottom: 1px solid var(--border);
@@ -64,7 +64,7 @@
     }
     .nav-tab.active .nav-count { background: rgba(255, 255, 255, 0.25); color: #fff; }
 
-    /* Tiroir mobile */
+    /* Tiroir mobile uniquement */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 45; }
     .drawer {
       position: fixed; top: 0; left: -280px; width: 270px; height: 100vh; z-index: 50;
@@ -88,7 +88,6 @@
     .grid-2 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
     .grid-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
 
-    /* 4 KPI pastel comme la capture */
     .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 14px; }
     .kpi {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -182,7 +181,14 @@
 <div id="drawerBackdrop" class="drawer-backdrop hidden" onclick="toggleDrawer(false)"></div>
 <aside id="mobileDrawer" class="drawer">
   <div class="row space-between" style="padding-bottom:10px; border-bottom:1px solid var(--border);">
-    <strong style="color:var(--green-dark);">Archidoc</strong>
+    <div class="brand-pill" style="cursor:default;">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="4" y="6" width="11" height="20" rx="2.5" fill="#15803d"/>
+        <rect x="17" y="6" width="11" height="20" rx="2.5" fill="#22c55e"/>
+        <path d="M7 12h5M7 16h4M20 12h5M20 16h4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      <span>Archidoc</span>
+    </div>
     <button class="btn-secondary btn-sm" onclick="toggleDrawer(false)">✕</button>
   </div>
   <div id="drawerNavItems" class="grid" style="gap:4px; margin-top:8px;"></div>
@@ -192,9 +198,11 @@
   <div class="topbar-left">
     <button id="btnMenu" class="menu-btn btn-sm" onclick="toggleDrawer()">☰</button>
     <div class="brand-pill" onclick="goDefaultPage()">
-      <svg width="26" height="26" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="#15803d"/>
-        <path d="M9 22L16 9l7 13H9z" fill="#dcfce7"/>
+      <!-- Logo : deux feuilles juxtaposées -->
+      <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect x="4" y="6" width="11" height="20" rx="2.5" fill="#15803d"/>
+        <rect x="17" y="6" width="11" height="20" rx="2.5" fill="#22c55e"/>
+        <path d="M7 12h5M7 16h4M20 12h5M20 16h4" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
       </svg>
       <span>Archidoc</span>
     </div>
@@ -674,8 +682,7 @@
       btn.className = `nav-tab ${item.active ? "active" : ""}`;
       btn.innerHTML = `${iconSvg(item.icon)}<span>${item.label}</span>${typeof item.count === "number" ? `<span class="nav-count">${item.count}</span>` : ""}`;
       btn.onclick = () => { item.fn(); toggleDrawer(false); };
-      topNav.appendChild(btn.cloneNode(true));
-      topNav.lastElementChild.onclick = () => { item.fn(); toggleDrawer(false); };
+      topNav.appendChild(btn);
 
       const dBtn = document.createElement("button");
       dBtn.className = `nav-tab ${item.active ? "active" : ""}`;
