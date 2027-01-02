@@ -8,16 +8,21 @@
   <meta name="theme-color" content="#15803d" />
   <style>
     :root {
-      --bg: #f5f7f6;
+      --bg: #f6f8f7;
       --surface: #ffffff;
       --surface-2: #f8faf9;
-      --border: #e2e8e5;
+      --border: #e3e8e5;
       --text: #0f172a;
       --muted: #64748b;
       --green: #15803d;
       --green-dark: #166534;
       --green-soft: #dcfce7;
+      --coral: #e11d48;
+      --coral-soft: #ffe4e6;
       --blue: #2563eb;
+      --blue-soft: #dbeafe;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
       --danger: #dc2626;
       --radius: 12px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -34,35 +39,31 @@
       0% { background-position: -200% 0; }
       100% { background-position: 200% 0; }
     }
-    .page-in { animation: pageIn 0.22s var(--ease) both; }
+    .page-in { animation: pageIn 0.2s var(--ease) both; }
     .shimmer-bar {
       background: linear-gradient(90deg, #15803d 0%, #22c55e 50%, #15803d 100%);
       background-size: 200% 100%;
       animation: shimmer 1.6s linear infinite;
     }
 
-    /* Navigation horizontale (sans latérale) */
+    /* Topbar horizontale type maquette */
     .topbar {
       position: sticky; top: 0; z-index: 30;
       background: var(--surface); border-bottom: 1px solid var(--border);
       padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
     }
-    .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; min-width: 0; flex: 1; }
-    .brand-pill { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--green-dark); font-size: 1.05rem; cursor: pointer; }
-    .top-nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; min-width: 0; }
+    .brand-pill { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--green-dark); font-size: 1.04rem; cursor: pointer; }
+    .top-nav { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
     .nav-tab {
-      background: transparent; color: #334155; padding: 6px 10px; border-radius: 8px;
-      font-size: 0.82rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;
-      transition: background 0.16s var(--ease), color 0.16s var(--ease);
+      background: transparent; color: #334155; padding: 6px 9px; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 600; display: inline-flex; align-items: center; gap: 5px;
+      transition: background 0.15s var(--ease), color 0.15s var(--ease);
     }
     .nav-tab:hover { background: #f1f5f9; color: var(--text); }
     .nav-tab.active { background: var(--green); color: #fff; }
-    .nav-count {
-      font-size: 0.7rem; padding: 1px 6px; border-radius: 999px;
-      background: rgba(15, 23, 42, 0.1); color: inherit;
-    }
-    .nav-tab.active .nav-count { background: rgba(255, 255, 255, 0.25); color: #fff; }
+    .nav-count { font-size: 0.69rem; padding: 1px 6px; border-radius: 999px; background: rgba(15,23,42,0.09); }
+    .nav-tab.active .nav-count { background: rgba(255,255,255,0.24); color: #fff; }
 
     /* Tiroir mobile uniquement */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 45; }
@@ -74,51 +75,66 @@
     .drawer.open { left: 0; }
     .menu-btn { display: none; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 6px 10px; }
 
-    main { max-width: 1280px; margin: 16px auto; padding: 0 16px 56px; }
-    .breadcrumb { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    main { max-width: 1320px; margin: 14px auto; padding: 0 16px 56px; }
+    .breadcrumb-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      font-size: 0.8rem; color: var(--muted); margin-bottom: 10px;
     }
-    .dash-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 14px; align-items: start; }
-    h2, h3 { margin-top: 0; }
-    .muted { color: var(--muted); font-size: 0.86rem; }
-    .grid { display: grid; gap: 12px; }
-    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
-    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .hero-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .hero-title { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; color: #0f172a; }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 700;
+      background: var(--green-soft); color: var(--green-dark); padding: 4px 10px; border-radius: 999px;
+    }
+    .live-dot { width: 7px; height: 7px; border-radius: 999px; background: #16a34a; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; margin-bottom: 14px; }
-    .kpi {
+    /* 4 KPI pastel alignés */
+    .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpi-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 14px 16px; border-top: 3px solid var(--green);
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
     }
-    .kpi-label { font-size: 0.74rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
-    .kpi-val { font-size: 1.55rem; font-weight: 800; margin-top: 4px; color: var(--green-dark); }
+    .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .kpi-icon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; }
+    .kpi-num { font-size: 1.65rem; font-weight: 800; line-height: 1.1; }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
 
+    .layout-2col { display: grid; grid-template-columns: 1.65fr 1fr; gap: 14px; align-items: start; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; margin-bottom: 14px;
+    }
+    .muted { color: var(--muted); font-size: 0.85rem; }
+    .grid { display: grid; gap: 12px; }
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
     .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .space-between { justify-content: space-between; }
     .mt { margin-top: 12px; }
 
-    .badge { font-size: 0.74rem; padding: 3px 9px; border-radius: 999px; background: #e2e8f0; color: #0f172a; font-weight: 700; }
+    .badge { font-size: 0.73rem; padding: 3px 9px; border-radius: 999px; background: #e2e8f0; color: #0f172a; font-weight: 700; }
     .badge-green { background: var(--green-soft); color: var(--green-dark); }
-    .badge-dept { background: #dbeafe; color: #1d4ed8; }
+    .badge-blue { background: var(--blue-soft); color: #1d4ed8; }
+    .badge-amber { background: var(--amber-soft); color: #92400e; }
+    .badge-coral { background: var(--coral-soft); color: #be123c; }
     .badge-pro { background: #ede9fe; color: #6d28d9; }
     .badge-ent { background: #ccfbf1; color: #0f766e; }
-    .badge-block { background: #fee2e2; color: #b91c1c; }
 
-    label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    label { display: block; font-size: 0.79rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
     input, select {
-      width: 100%; padding: 9px 12px; border-radius: 8px;
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.9rem;
+      width: 100%; padding: 8px 11px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.88rem;
     }
     input:focus, select:focus { outline: 2px solid var(--green); border-color: transparent; background: #fff; }
 
     button {
-      padding: 9px 14px; border: none; border-radius: 8px;
-      background: var(--green); color: #fff; font-weight: 600; cursor: pointer; font-size: 0.86rem;
+      padding: 8px 14px; border: none; border-radius: 8px;
+      background: var(--green); color: #fff; font-weight: 600; cursor: pointer; font-size: 0.85rem;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: background 0.16s var(--ease), transform 0.14s var(--ease);
+      transition: background 0.15s var(--ease), transform 0.14s var(--ease);
     }
     button:hover:not(:disabled) { background: var(--green-dark); }
     button:active:not(:disabled) { transform: scale(0.98); }
@@ -128,11 +144,30 @@
     .btn-blue { background: var(--blue); }
     .btn-danger { background: var(--danger); }
     .btn-danger:hover:not(:disabled) { background: #b91c1c; }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; }
+    .btn-sm { padding: 5px 10px; font-size: 0.77rem; }
 
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.87rem; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 0.86rem; }
     th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    th { color: var(--muted); font-size: 0.73rem; text-transform: uppercase; background: var(--surface-2); }
+    th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; background: var(--surface-2); }
+
+    .filter-strip {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 8px; margin-top: 10px;
+    }
+    .quick-strip { display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
+    .quick-tile {
+      border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
+      background: var(--surface-2); cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+      transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
+    }
+    .quick-tile:hover { border-color: var(--green); background: #f0fdf4; }
+
+    .flux-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2);
+    }
+    .mini-bar-track { height: 9px; width: 100px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; }
+    .mini-bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s var(--ease); }
+    .legend-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; margin-right: 6px; }
 
     .alert { padding: 10px 14px; border-radius: 8px; margin-bottom: 12px; font-size: 0.87rem; font-weight: 500; }
     .alert-info { background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; }
@@ -154,10 +189,6 @@
     .status-err { color: #b91c1c; font-weight: 700; }
     .status-wait { color: #b45309; font-weight: 700; }
 
-    .mini-bar-track { height: 9px; width: 105px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; }
-    .mini-bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s var(--ease); }
-    .legend-dot { width: 9px; height: 9px; border-radius: 999px; display: inline-block; margin-right: 6px; }
-
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
       display: flex; align-items: center; justify-content: center; z-index: 60; padding: 14px;
@@ -169,8 +200,9 @@
     .modal-body { padding: 12px; overflow: auto; flex: 1; background: #0f172a; }
     .modal-body iframe, .modal-body img { width: 100%; height: 70vh; object-fit: contain; border: none; }
 
-    @media (max-width: 980px) {
-      .dash-grid { grid-template-columns: 1fr; }
+    @media (max-width: 1040px) {
+      .kpi-row { grid-template-columns: repeat(2, minmax(170px, 1fr)); }
+      .layout-2col, .filter-strip, .quick-strip { grid-template-columns: 1fr; }
       .top-nav { display: none; }
       .menu-btn { display: inline-flex; }
     }
@@ -213,12 +245,13 @@
   <div class="row">
     <span id="userLabel" class="muted"></span>
     <button id="btnInstallPwa" class="btn-sm hidden">Installer</button>
+    <button id="btnHeaderSync" class="btn-sm hidden" onclick="syncAllArchivist()">+ Synchroniser</button>
     <button id="btnLogout" class="btn-danger btn-sm hidden">Déconnexion</button>
   </div>
 </header>
 
 <main>
-  <div class="breadcrumb">
+  <div class="breadcrumb-bar">
     <div id="breadcrumbText">Accueil</div>
     <div id="syncMiniText" class="muted"></div>
   </div>
@@ -243,10 +276,19 @@
 
   <!-- SUPER ADMIN -->
   <section id="viewSuperAdmin" class="hidden page-in">
-    <div class="kpi-grid">
-      <div class="kpi"><div class="kpi-label">Entreprises</div><div id="kpiCompanies" class="kpi-val">0</div></div>
-      <div class="kpi" style="border-top-color:#16a34a;"><div class="kpi-label">Actives</div><div id="kpiActiveCompanies" class="kpi-val">0</div></div>
-      <div class="kpi" style="border-top-color:#dc2626;"><div class="kpi-label">Bloquées</div><div id="kpiBlockedCompanies" class="kpi-val" style="color:#b91c1c;">0</div></div>
+    <div class="kpi-row" style="grid-template-columns:repeat(3,minmax(180px,1fr));">
+      <div class="kpi-card">
+        <div class="kpi-top"><span class="muted">Entreprises</span><span class="kpi-icon badge-green">E</span></div>
+        <div id="kpiCompanies" class="kpi-num" style="color:var(--green-dark);">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span class="muted">Actives</span><span class="kpi-icon badge-blue">✓</span></div>
+        <div id="kpiActiveCompanies" class="kpi-num" style="color:var(--blue);">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-top"><span class="muted">Bloquées</span><span class="kpi-icon badge-coral">!</span></div>
+        <div id="kpiBlockedCompanies" class="kpi-num" style="color:var(--coral);">0</div>
+      </div>
     </div>
 
     <div id="saPageList" class="card">
@@ -257,13 +299,7 @@
       <div style="overflow-x:auto;">
         <table>
           <thead>
-            <tr>
-              <th>Entreprise</th>
-              <th>Palier</th>
-              <th>Archiviste</th>
-              <th>Statut</th>
-              <th>Actions</th>
-            </tr>
+            <tr><th>Entreprise</th><th>Palier</th><th>Archiviste</th><th>Statut</th><th>Actions</th></tr>
           </thead>
           <tbody id="companiesTableBody"></tbody>
         </table>
@@ -273,10 +309,7 @@
     <div id="saPageCreate" class="card hidden">
       <h2>Créer une entreprise & son Archiviste</h2>
       <form id="formCreateCompany" class="grid grid-2">
-        <div>
-          <label>Nom de l'entreprise</label>
-          <input id="compName" required placeholder="Ex: Société Togolaise SA" />
-        </div>
+        <div><label>Nom de l'entreprise</label><input id="compName" required placeholder="Ex: Société Togolaise SA" /></div>
         <div>
           <label>Palier commercial</label>
           <select id="compPlan">
@@ -285,14 +318,8 @@
             <option value="Entreprise">Entreprise</option>
           </select>
         </div>
-        <div>
-          <label>Email de l'Archiviste</label>
-          <input type="email" id="archEmail" required placeholder="archiviste@entreprise.tg" />
-        </div>
-        <div>
-          <label>Mot de passe initial de l'Archiviste</label>
-          <input type="text" id="archPass" required minlength="6" placeholder="Min. 6 caractères" />
-        </div>
+        <div><label>Email de l'Archiviste</label><input type="email" id="archEmail" required placeholder="archiviste@entreprise.tg" /></div>
+        <div><label>Mot de passe initial de l'Archiviste</label><input type="text" id="archPass" required minlength="6" placeholder="Min. 6 caractères" /></div>
         <div><button type="submit">Créer l'entreprise</button></div>
       </form>
     </div>
@@ -300,54 +327,102 @@
 
   <!-- ARCHIVISTE (RUBRIQUES INDÉPENDANTES) -->
   <section id="viewArchivist" class="hidden">
-    <!-- 1. Tableau de bord (récapitulatif global) -->
+    <!-- 1. Tableau de bord (récapitulatif global type maquette) -->
     <div id="pageDashboard" class="page-in">
-      <div class="kpi-grid">
-        <div class="kpi"><div class="kpi-label">Documents reçus</div><div id="kpiFiles" class="kpi-val">0</div></div>
-        <div class="kpi" style="border-top-color:#2563eb;"><div class="kpi-label">Départements</div><div id="kpiDepts" class="kpi-val" style="color:#1d4ed8;">0</div></div>
-        <div class="kpi" style="border-top-color:#7c3aed;"><div class="kpi-label">Volume total</div><div id="kpiVolume" class="kpi-val" style="color:#6d28d9;">0 Mo</div></div>
-        <div class="kpi" style="border-top-color:#d97706;"><div class="kpi-label">Palier</div><div id="kpiPlan" class="kpi-val" style="font-size:1.15rem; color:#b45309;">Essentiel</div></div>
+      <div class="hero-head">
+        <div>
+          <div class="row" style="gap:10px;">
+            <h1 id="archCompTitle" class="hero-title">Tableau de bord</h1>
+            <span class="live-pill"><span class="live-dot"></span>Synchronisation active</span>
+          </div>
+          <p id="dashRecapText" class="muted" style="margin:4px 0 0;">Récapitulatif global de l'entreprise.</p>
+        </div>
+        <div class="row">
+          <span id="archPlanBadge" class="badge badge-green"></span>
+          <button class="btn-secondary btn-sm" onclick="openArchPage('depts','')">Tous les départements →</button>
+        </div>
       </div>
 
-      <div class="card">
-        <div class="row space-between">
-          <div>
-            <h2 id="archCompTitle" style="margin-bottom:4px;">Tableau de bord</h2>
-            <span id="archPlanBadge" class="badge badge-green"></span>
-          </div>
-          <button class="btn-secondary btn-sm" onclick="openArchPage('inbox','')">Documents reçus</button>
+      <div class="kpi-row">
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="muted">Documents reçus</span><span class="kpi-icon badge-green">📄</span></div>
+          <div id="kpiFiles" class="kpi-num" style="color:var(--green-dark);">0</div>
+          <div class="kpi-sub">Total archivé</div>
         </div>
-        <p id="dashRecapText" class="muted mt" style="margin-bottom:0;"></p>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="muted">Départements</span><span class="kpi-icon badge-coral">📁</span></div>
+          <div id="kpiDepts" class="kpi-num" style="color:var(--coral);">0</div>
+          <div class="kpi-sub">Services actifs</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="muted">Volume total</span><span class="kpi-icon badge-blue">💾</span></div>
+          <div id="kpiVolume" class="kpi-num" style="color:var(--blue);">0 Mo</div>
+          <div class="kpi-sub">Stockage Firestore</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span class="muted">Palier</span><span class="kpi-icon badge-amber">★</span></div>
+          <div id="kpiPlan" class="kpi-num" style="color:var(--amber); font-size:1.3rem;">Essentiel</div>
+          <div class="kpi-sub">Offre active</div>
+        </div>
       </div>
 
-      <div class="dash-grid">
-        <div class="card">
-          <div class="row space-between">
-            <h3>Derniers documents</h3>
-            <button class="btn-secondary btn-sm" onclick="openArchPage('inbox','')">Ouvrir la rubrique</button>
-          </div>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th>Fichier</th>
-                  <th>Département</th>
-                  <th>Agent</th>
-                </tr>
-              </thead>
-              <tbody id="dashRecentBody"></tbody>
-            </table>
+      <div class="layout-2col">
+        <div>
+          <div class="card">
+            <div class="row space-between">
+              <div>
+                <h3 style="margin:0;">Documents récemment reçus</h3>
+                <div class="muted">Aperçu récapitulatif des derniers fichiers</div>
+              </div>
+              <button class="btn-secondary btn-sm" onclick="openArchPage('inbox','')">Tout voir →</button>
+            </div>
+            <div style="overflow-x:auto;">
+              <table>
+                <thead><tr><th>Fichier</th><th>Département</th><th>Agent</th></tr></thead>
+                <tbody id="dashRecentBody"></tbody>
+              </table>
+            </div>
+
+            <div class="quick-strip">
+              <div class="quick-tile" onclick="openArchPage('depts','')">
+                <div><strong>Départements</strong><div class="muted">Gérer & liens</div></div>
+                <span>→</span>
+              </div>
+              <div class="quick-tile" onclick="openArchPage('report','')">
+                <div><strong>Voir le rapport</strong><div class="muted">Export CSV</div></div>
+                <span>→</span>
+              </div>
+              <div class="quick-tile" onclick="openArchPage('inbox','')">
+                <div><strong>Documents reçus</strong><div class="muted">Liste & aperçu</div></div>
+                <span>→</span>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="row space-between">
-            <h3>Répartition</h3>
-            <button class="btn-secondary btn-sm" onclick="openArchPage('stats','')">Statistiques</button>
+        <div>
+          <div class="card">
+            <div class="row space-between">
+              <h3 style="margin:0;">Documents reçus</h3>
+              <span class="badge badge-green">7 jours</span>
+            </div>
+            <svg id="areaChartSvg" width="100%" height="120" viewBox="0 0 360 120" style="margin-top:8px;"></svg>
           </div>
-          <div class="row" style="justify-content:center; gap:14px; margin-top:8px;">
-            <svg id="dashPieSvg" width="145" height="145" viewBox="0 0 180 180"></svg>
-            <div id="dashPieLegend" class="grid" style="gap:6px; font-size:0.83rem;"></div>
+
+          <div class="card">
+            <div class="row space-between">
+              <h3 style="margin:0;">Répartition par département</h3>
+              <button class="btn-secondary btn-sm" onclick="openArchPage('stats','')">Détails</button>
+            </div>
+            <div class="row" style="justify-content:center; gap:14px; margin-top:8px;">
+              <svg id="dashPieSvg" width="140" height="140" viewBox="0 0 180 180"></svg>
+              <div id="dashPieLegend" class="grid" style="gap:5px; font-size:0.82rem;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Flux de réception</h3>
+            <div id="fluxList" class="grid" style="gap:8px;"></div>
           </div>
         </div>
       </div>
@@ -357,7 +432,7 @@
     <div id="pageInbox" class="card hidden page-in">
       <div class="row space-between">
         <div>
-          <h2 id="inboxTitle" style="margin-bottom:4px;">Documents reçus</h2>
+          <h2 id="inboxTitle" style="margin-bottom:2px;">Documents reçus</h2>
           <p id="inboxCountHint" class="muted" style="margin:0;">Liste masquée par défaut — cliquez sur le bouton pour l'ouvrir.</p>
         </div>
         <div class="row">
@@ -367,28 +442,16 @@
       </div>
 
       <div id="inboxListPanel" class="hidden mt">
-        <div class="grid grid-2">
-          <div>
-            <label>Département</label>
-            <select id="filterDept" onchange="renderArchivistFiles()">
-              <option value="">Tous les départements</option>
-            </select>
-          </div>
-          <div>
-            <label>Recherche (nom auto, agent, indices)</label>
-            <input type="text" id="filterSearch" oninput="renderArchivistFiles()" placeholder="Ex: Commercial, 2027-01-01, Koffi..." />
-          </div>
+        <div class="filter-strip">
+          <div><label>Recherche</label><input type="text" id="filterSearch" oninput="renderArchivistFiles()" placeholder="Nom auto, agent, indices..." /></div>
+          <div><label>Département</label><select id="filterDept" onchange="renderArchivistFiles()"><option value="">Tous</option></select></div>
+          <div><label>Format</label><select id="filterExt" onchange="renderArchivistFiles()"><option value="">Tous</option><option value="pdf">PDF</option><option value="img">Images</option><option value="doc">Texte/CSV</option></select></div>
+          <div><label>Tri</label><select id="filterSort" onchange="renderArchivistFiles()"><option value="desc">Plus récents</option><option value="asc">Plus anciens</option></select></div>
         </div>
         <div style="overflow-x:auto;">
           <table>
             <thead>
-              <tr>
-                <th>Fichier (nommé par indices)</th>
-                <th>Département</th>
-                <th>Agent</th>
-                <th>Indices</th>
-                <th>Actions</th>
-              </tr>
+              <tr><th>Fichier (nommé par indices)</th><th>Département</th><th>Agent</th><th>Indices</th><th>Actions</th></tr>
             </thead>
             <tbody id="archFilesBody"></tbody>
           </table>
@@ -400,17 +463,9 @@
     <div id="pageDepts" class="card hidden page-in">
       <h2>Départements & liens raccourcis</h2>
       <form id="formCreateDept" class="grid grid-3 mt">
-        <div>
-          <label>Nom du département</label>
-          <input id="deptName" required placeholder="Ex: Commercial, Comptabilité, RH" />
-        </div>
-        <div>
-          <label>Mot de passe / Code d'accès</label>
-          <input id="deptPass" required minlength="4" placeholder="Code département" />
-        </div>
-        <div style="display:flex; align-items:flex-end;">
-          <button type="submit" style="width:100%;">Créer le département</button>
-        </div>
+        <div><label>Nom du département</label><input id="deptName" required placeholder="Ex: Commercial, Comptabilité, RH" /></div>
+        <div><label>Mot de passe / Code d'accès</label><input id="deptPass" required minlength="4" placeholder="Code département" /></div>
+        <div style="display:flex; align-items:flex-end;"><button type="submit" style="width:100%;">Créer le département</button></div>
       </form>
       <div id="deptsList" class="grid mt"></div>
     </div>
@@ -418,21 +473,14 @@
     <!-- 4. Statistiques -->
     <div id="pageStats" class="card hidden page-in">
       <h2>Statistiques par département</h2>
-      <div class="dash-grid mt">
+      <div class="layout-2col mt">
         <div class="row" style="justify-content:center; gap:16px;">
           <svg id="statsPieSvg" width="180" height="180" viewBox="0 0 180 180"></svg>
           <div id="statsPieLegend" class="grid" style="gap:6px; font-size:0.85rem;"></div>
         </div>
         <div style="overflow-x:auto;">
           <table>
-            <thead>
-              <tr>
-                <th>Département</th>
-                <th>Fichiers</th>
-                <th>Part</th>
-                <th>Diagramme</th>
-              </tr>
-            </thead>
+            <thead><tr><th>Département</th><th>Fichiers</th><th>Part</th><th>Diagramme</th></tr></thead>
             <tbody id="statsTableBody"></tbody>
           </table>
         </div>
@@ -462,27 +510,22 @@
       <h2>Accès Département</h2>
       <p class="muted">Entrez le mot de passe du département pour préparer un lot d'archives.</p>
       <form id="formDeptAuth" class="grid">
-        <div>
-          <label>Département</label>
-          <input id="authDeptName" readonly />
-        </div>
-        <div>
-          <label>Mot de passe</label>
-          <input type="password" id="authDeptPass" required placeholder="••••••••" />
-        </div>
+        <div><label>Département</label><input id="authDeptName" readonly /></div>
+        <div><label>Mot de passe</label><input type="password" id="authDeptPass" required placeholder="••••••••" /></div>
         <button type="submit">Ouvrir la page du département</button>
       </form>
     </div>
 
     <div id="deptWorkspace" class="hidden">
-      <div class="card">
-        <div class="row space-between">
-          <div>
-            <h2 id="deptWorkspaceTitle" style="margin-bottom:4px;">Commercial</h2>
-            <p class="muted" style="margin:0;">Choisissez vos fichiers : scan auto rapide sur texte/nom, et bouton PDF / OCR pour proposer 2 indices.</p>
+      <div class="hero-head">
+        <div>
+          <div class="row" style="gap:10px;">
+            <h1 id="deptWorkspaceTitle" class="hero-title">Commercial</h1>
+            <span class="live-pill"><span class="live-dot"></span>Prêt</span>
           </div>
-          <button class="btn-secondary btn-sm" onclick="logoutDept()">Verrouiller</button>
+          <p class="muted" style="margin:4px 0 0;">Scan auto rapide sur texte/nom + bouton PDF / OCR pour proposer 2 indices.</p>
         </div>
+        <button class="btn-secondary btn-sm" onclick="logoutDept()">Verrouiller</button>
       </div>
 
       <div class="card">
@@ -494,16 +537,9 @@
 
         <div id="deptControls" class="hidden mt">
           <div class="grid grid-2">
-            <div>
-              <label>Indices complémentaires du lot (date, dossier...)</label>
-              <input type="text" id="batchIndices" oninput="refreshAutoNamesPreview()" placeholder="Ex: 2027-01-01 - Matin - Factures" />
-            </div>
-            <div>
-              <label>Votre nom (Agent)</label>
-              <input type="text" id="batchAgentName" placeholder="Ex: Jean Mensah" />
-            </div>
+            <div><label>Indices complémentaires du lot</label><input type="text" id="batchIndices" oninput="refreshAutoNamesPreview()" placeholder="Ex: 2027-01-01 - Matin" /></div>
+            <div><label>Votre nom (Agent)</label><input type="text" id="batchAgentName" placeholder="Ex: Jean Mensah" /></div>
           </div>
-
           <div class="row space-between mt">
             <label style="display:flex; align-items:center; gap:8px; margin:0; cursor:pointer; color:var(--text);">
               <input type="checkbox" id="selectAllPicked" style="width:auto;" checked onchange="toggleAllPicked(this.checked)" />
@@ -514,23 +550,11 @@
               <button id="btnSendBatch" class="btn-blue">Archiver</button>
             </div>
           </div>
-
-          <div id="progressWrap" class="progress-wrap hidden">
-            <div id="progressBar" class="progress-bar shimmer-bar"></div>
-          </div>
+          <div id="progressWrap" class="progress-wrap hidden"><div id="progressBar" class="progress-bar shimmer-bar"></div></div>
           <p id="progressText" class="muted mt" style="margin-bottom:0;"></p>
-
           <div style="overflow-x:auto;">
             <table>
-              <thead>
-                <tr>
-                  <th style="width:40px;">#</th>
-                  <th>Fichier / Nom auto</th>
-                  <th>Taille</th>
-                  <th>Statut</th>
-                  <th>Aperçu</th>
-                </tr>
-              </thead>
+              <thead><tr><th style="width:40px;">#</th><th>Fichier / Nom auto</th><th>Taille</th><th>Statut</th><th>Aperçu</th></tr></thead>
               <tbody id="pickedFilesBody"></tbody>
             </table>
           </div>
@@ -654,6 +678,8 @@
     topNav.innerHTML = "";
     drawerItems.innerHTML = "";
 
+    document.getElementById("btnHeaderSync").classList.toggle("hidden", currentRole !== "archiviste");
+
     if (!currentRole || currentRole === "dept") {
       topNav.classList.add("hidden");
       return;
@@ -703,14 +729,7 @@
 
   window.openArchPage = (page, deptId = "", deptName = "") => {
     activeArchPage = page;
-    const map = {
-      dashboard: "pageDashboard",
-      inbox: "pageInbox",
-      depts: "pageDepts",
-      stats: "pageStats",
-      report: "pageReport",
-      sync: "pageSync"
-    };
+    const map = { dashboard: "pageDashboard", inbox: "pageInbox", depts: "pageDepts", stats: "pageStats", report: "pageReport", sync: "pageSync" };
     Object.values(map).forEach(id => document.getElementById(id).classList.add("hidden"));
     document.getElementById(map[page]).classList.remove("hidden");
 
@@ -936,7 +955,7 @@
         <td><strong>${c.name}</strong></td>
         <td><span class="badge ${c.plan === "Pro" ? "badge-pro" : c.plan === "Entreprise" ? "badge-ent" : "badge-green"}">${c.plan || "Essentiel"}</span></td>
         <td>${c.archivistEmail}</td>
-        <td><span class="badge ${c.status === "active" ? "badge-green" : "badge-block"}">${c.status === "active" ? "Active" : "Bloquée"}</span></td>
+        <td><span class="badge ${c.status === "active" ? "badge-green" : "badge-coral"}">${c.status === "active" ? "Active" : "Bloquée"}</span></td>
         <td class="row">
           <button class="btn-secondary btn-sm" onclick="toggleCompany('${doc.id}','${c.status}')">${c.status === "active" ? "Bloquer" : "Réactiver"}</button>
           <button class="btn-danger btn-sm" onclick="deleteCompany('${doc.id}')">Supprimer</button>
@@ -956,26 +975,22 @@
 
   window.deleteCompany = async (id) => {
     if (!confirm("Supprimer définitivement cette entreprise et ses départements/archives ?")) return;
-    try {
-      const compRef = db.collection("companies").doc(id);
-      const deptsSnap = await compRef.collection("departments").get();
-      for (const d of deptsSnap.docs) {
-        const filesSnap = await d.ref.collection("files").get();
-        for (const f of filesSnap.docs) {
-          const chunksSnap = await f.ref.collection("chunks").get();
-          for (const c of chunksSnap.docs) await c.ref.delete();
-          await f.ref.delete();
-        }
-        const closuresSnap = await d.ref.collection("closures").get();
-        for (const cl of closuresSnap.docs) await cl.ref.delete();
-        await d.ref.delete();
+    const compRef = db.collection("companies").doc(id);
+    const deptsSnap = await compRef.collection("departments").get();
+    for (const d of deptsSnap.docs) {
+      const filesSnap = await d.ref.collection("files").get();
+      for (const f of filesSnap.docs) {
+        const chunksSnap = await f.ref.collection("chunks").get();
+        for (const c of chunksSnap.docs) await c.ref.delete();
+        await f.ref.delete();
       }
-      await compRef.delete();
-      showAlert("Entreprise et archives supprimées.", "ok");
-      loadCompanies();
-    } catch (err) {
-      showAlert("Erreur suppression : " + err.message, "err");
+      const closuresSnap = await d.ref.collection("closures").get();
+      for (const cl of closuresSnap.docs) await cl.ref.delete();
+      await d.ref.delete();
     }
+    await compRef.delete();
+    showAlert("Entreprise et archives supprimées.", "ok");
+    loadCompanies();
   };
 
   // Archiviste
@@ -999,7 +1014,7 @@
     const list = document.getElementById("deptsList");
     const select = document.getElementById("filterDept");
     list.innerHTML = "";
-    select.innerHTML = `<option value="">Tous les départements</option>`;
+    select.innerHTML = `<option value="">Tous</option>`;
     allDepts = [];
 
     const snap = await db.collection("companies").doc(currentCompanyId).collection("departments").orderBy("createdAt", "asc").get();
@@ -1060,6 +1075,29 @@
     renderNav();
   };
 
+  function drawAreaChart() {
+    const svg = document.getElementById("areaChartSvg");
+    const buckets = [0, 0, 0, 0, 0, 0, 0];
+    const now = Date.now();
+    allArchFiles.forEach(f => {
+      const t = f.uploadedAt ? new Date(f.uploadedAt).getTime() : now;
+      const diffDays = Math.floor((now - t) / 86400000);
+      if (diffDays >= 0 && diffDays < 7) buckets[6 - diffDays]++;
+    });
+    const maxV = Math.max(1, ...buckets);
+    const pts = buckets.map((v, i) => {
+      const x = 10 + (i * 340) / 6;
+      const y = 100 - (v / maxV) * 78;
+      return `${x},${y}`;
+    });
+    const areaD = `M 10,106 L ${pts.join(" L ")} L 350,106 Z`;
+    svg.innerHTML = `
+      <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#15803d" stop-opacity="0.32"/><stop offset="100%" stop-color="#15803d" stop-opacity="0.02"/></linearGradient></defs>
+      <path d="${areaD}" fill="url(#gArea)"/>
+      <polyline fill="none" stroke="#15803d" stroke-width="2.5" points="${pts.join(" ")}"/>
+    `;
+  }
+
   function drawPie(svgId, legendId, counts, total) {
     const pieSvg = document.getElementById(svgId);
     const legend = document.getElementById(legendId);
@@ -1085,8 +1123,7 @@
       const x1 = cx + r * Math.cos(start), y1 = cy + r * Math.sin(start);
       const x2 = cx + r * Math.cos(end), y2 = cy + r * Math.sin(end);
       const large = frac > 0.5 ? 1 : 0;
-      const d = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`;
-      pieSvg.innerHTML += `<path d="${d}" fill="${item.color}" stroke="#fff" stroke-width="1.5"/>`;
+      pieSvg.innerHTML += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z" fill="${item.color}" stroke="#fff" stroke-width="1.5"/>`;
     });
     pieSvg.innerHTML += `<circle cx="${cx}" cy="${cy}" r="34" fill="#fff"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">${total}</text>`;
   }
@@ -1099,8 +1136,19 @@
       color: CHART_COLORS[i % CHART_COLORS.length]
     }));
 
+    drawAreaChart();
     drawPie("dashPieSvg", "dashPieLegend", counts, total);
     drawPie("statsPieSvg", "statsPieLegend", counts, total);
+
+    const flux = document.getElementById("fluxList");
+    flux.innerHTML = "";
+    allDepts.slice(0, 4).forEach(d => {
+      const cnt = allArchFiles.filter(f => f.deptId === d.id).length;
+      const div = document.createElement("div");
+      div.className = "flux-item";
+      div.innerHTML = `<div><strong>${d.name}</strong><div class="muted">${cnt} fichier(s)</div></div><span class="badge badge-green">Connecté</span>`;
+      flux.appendChild(div);
+    });
 
     const tbody = document.getElementById("statsTableBody");
     tbody.innerHTML = "";
@@ -1118,11 +1166,11 @@
 
     const recentBody = document.getElementById("dashRecentBody");
     recentBody.innerHTML = "";
-    allArchFiles.slice(0, 5).forEach(f => {
+    allArchFiles.slice(0, 6).forEach(f => {
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td><strong>${f.archiveName || f.fileName}</strong></td>
-        <td><span class="badge badge-dept">${f.deptName}</span></td>
+        <td><span class="badge badge-blue">${f.deptName}</span></td>
         <td>${f.agentName || "-"}</td>
       `;
       recentBody.appendChild(tr);
@@ -1152,13 +1200,24 @@
 
   window.renderArchivistFiles = () => {
     const fDept = document.getElementById("filterDept").value;
+    const fExt = document.getElementById("filterExt").value;
+    const fSort = document.getElementById("filterSort").value;
     const fSearch = document.getElementById("filterSearch").value.toLowerCase();
     const tbody = document.getElementById("archFilesBody");
     tbody.innerHTML = "";
 
-    const filtered = allArchFiles
+    let filtered = allArchFiles
       .filter(f => !fDept || f.deptId === fDept)
+      .filter(f => {
+        if (!fExt) return true;
+        const mime = (f.mimeType || "").toLowerCase();
+        if (fExt === "pdf") return mime.includes("pdf") || f.fileName.toLowerCase().endsWith(".pdf");
+        if (fExt === "img") return mime.startsWith("image/");
+        return mime.startsWith("text/") || /\.(csv|txt|json)$/i.test(f.fileName);
+      })
       .filter(f => !fSearch || `${f.archiveName || ""} ${f.fileName} ${f.agentName || ""} ${f.indices || ""} ${f.deptName}`.toLowerCase().includes(fSearch));
+
+    if (fSort === "asc") filtered = [...filtered].reverse();
 
     document.getElementById("inboxCountHint").textContent =
       `${filtered.length} fichier(s) — cliquez sur le bouton pour ouvrir/fermer la liste.`;
@@ -1167,10 +1226,10 @@
       const displayName = f.archiveName || f.fileName;
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td><strong>${displayName}</strong><br><span class="muted">${f.fileName} · ${formatBytes(f.size || 0)}</span></td>
-        <td><span class="badge badge-dept">${f.deptName}</span></td>
+        <td><input type="checkbox" style="width:auto; margin-right:6px;" /><strong>${displayName}</strong><br><span class="muted">${f.fileName} · ${formatBytes(f.size || 0)}</span></td>
+        <td><span class="badge badge-blue">${f.deptName}</span></td>
         <td>${f.agentName || "-"}</td>
-        <td>${f.indices || "-"}</td>
+        <td><span class="badge badge-amber">${f.indices || "-"}</span></td>
         <td class="row">
           <button class="btn-secondary btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(displayName)}','${f.mimeType || ""}',false)">Aperçu</button>
           <button class="btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(displayName)}','${f.mimeType || ""}',true)">Imprimer</button>
@@ -1265,24 +1324,19 @@
     showView("viewDepartment");
     renderNav();
     const badge = document.getElementById("roleBadge");
-    badge.className = "badge badge-dept";
+    badge.className = "badge badge-blue";
     badge.textContent = "Département";
     badge.classList.remove("hidden");
 
     try {
       const snap = await db.collection("companies").doc(compId).collection("departments").doc(deptId).get();
-      if (!snap.exists) {
-        showAlert("Lien de département invalide.", "err");
-        return;
-      }
+      if (!snap.exists) { showAlert("Lien de département invalide.", "err"); return; }
       activeDeptData = { id: deptId, companyId: compId, ...snap.data() };
       badge.textContent = `Département ${activeDeptData.name}`;
       document.getElementById("authDeptName").value = activeDeptData.name;
       document.getElementById("deptWorkspaceTitle").textContent = activeDeptData.name;
       updateBreadcrumb();
-      if (localStorage.getItem(`archidoc_dept_${deptId}`) === "ok") {
-        unlockDept();
-      }
+      if (localStorage.getItem(`archidoc_dept_${deptId}`) === "ok") unlockDept();
     } catch (err) {
       showAlert("Erreur : " + err.message, "err");
     }
@@ -1337,9 +1391,7 @@
     if (document.querySelector(`script[src="${src}"]`)) return;
     await new Promise((resolve, reject) => {
       const s = document.createElement("script");
-      s.src = src;
-      s.onload = resolve;
-      s.onerror = reject;
+      s.src = src; s.onload = resolve; s.onerror = reject;
       document.head.appendChild(s);
     });
   }
@@ -1396,18 +1448,11 @@
       const tr = document.createElement("tr");
       const tdCheck = document.createElement("td");
       const cb = document.createElement("input");
-      cb.type = "checkbox";
-      cb.style.width = "auto";
-      cb.checked = item.selected;
+      cb.type = "checkbox"; cb.style.width = "auto"; cb.checked = item.selected;
       cb.addEventListener("change", () => { item.selected = cb.checked; });
       tdCheck.appendChild(cb);
 
-      const statusText = item.status === "ok"
-        ? `<span class="status-ok">Archivé</span>`
-        : item.status === "err"
-        ? `<span class="status-err">Erreur</span>`
-        : `<span class="status-wait">Prêt</span>`;
-
+      const statusText = item.status === "ok" ? `<span class="status-ok">Archivé</span>` : item.status === "err" ? `<span class="status-err">Erreur</span>` : `<span class="status-wait">Prêt</span>`;
       const autoName = buildAutoArchiveName(item, deptName, batchIndices);
       tr.innerHTML = `
         <td><strong>${autoName}</strong><br><span class="muted">${item.file.name}${item.scannedIndices ? " · indices: " + item.scannedIndices : ""}</span></td>
@@ -1420,10 +1465,7 @@
     });
   };
 
-  window.toggleAllPicked = (checked) => {
-    pickedEntries.forEach(item => { item.selected = checked; });
-    renderPickedFiles();
-  };
+  window.toggleAllPicked = (checked) => { pickedEntries.forEach(item => { item.selected = checked; }); renderPickedFiles(); };
 
   function fileToBase64(file) {
     return new Promise((resolve, reject) => {
@@ -1438,11 +1480,7 @@
     const batchIndices = document.getElementById("batchIndices").value.trim();
     const agentName = document.getElementById("batchAgentName").value.trim();
     const targets = pickedEntries.filter(item => item.selected);
-
-    if (!targets.length) {
-      showAlert("Sélectionnez au moins un fichier.", "warn");
-      return;
-    }
+    if (!targets.length) { showAlert("Sélectionnez au moins un fichier.", "warn"); return; }
 
     const btn = document.getElementById("btnSendBatch");
     btn.disabled = true;
@@ -1464,36 +1502,20 @@
         const base64 = await fileToBase64(item.file);
         const totalChunks = Math.ceil(base64.length / CHUNK_SIZE);
         const docRef = await deptRef.collection("files").add({
-          fileName: item.file.name,
-          archiveName,
-          mimeType: item.file.type || "application/octet-stream",
-          size: item.file.size,
-          agentName,
-          indices: mergedIndices,
-          totalChunks,
-          uploadedAt: new Date().toISOString()
+          fileName: item.file.name, archiveName, mimeType: item.file.type || "application/octet-stream",
+          size: item.file.size, agentName, indices: mergedIndices, totalChunks, uploadedAt: new Date().toISOString()
         });
         for (let c = 0; c < totalChunks; c++) {
-          await docRef.collection("chunks").add({
-            index: c,
-            data: base64.slice(c * CHUNK_SIZE, (c + 1) * CHUNK_SIZE)
-          });
+          await docRef.collection("chunks").add({ index: c, data: base64.slice(c * CHUNK_SIZE, (c + 1) * CHUNK_SIZE) });
         }
-        item.status = "ok";
-        okCount++;
-      } catch (err) {
-        item.status = "err";
-        console.error(err);
-      }
+        item.status = "ok"; okCount++;
+      } catch (err) { item.status = "err"; console.error(err); }
       bar.style.width = `${Math.round(((i + 1) / targets.length) * 100)}%`;
       renderPickedFiles();
     }
 
     await deptRef.collection("closures").add({
-      closedAt: new Date().toISOString(),
-      agentName,
-      batchIndices,
-      fileCount: okCount,
+      closedAt: new Date().toISOString(), agentName, batchIndices, fileCount: okCount,
       status: okCount === targets.length ? "completed" : "partial"
     });
 
