@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Archidoc — Archivage Digital</title>
   <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='6' width='11' height='20' rx='2.5' fill='%2315803d'/%3E%3Crect x='17' y='6' width='11' height='20' rx='2.5' fill='%2322c55e'/%3E%3C/svg%3E" />
   <meta name="theme-color" content="#15803d" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Archidoc" />
@@ -48,7 +49,7 @@
       animation: shimmer 1.6s linear infinite;
     }
 
-    /* Bannière connexion / hors ligne en haut */
+    /* Bannière réseau uniquement si pas d'internet */
     .auth-banner {
       background: #0f172a; color: #fff; padding: 10px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
@@ -217,7 +218,7 @@
 <body>
 
 <div id="authBanner" class="auth-banner hidden">
-  <span id="authBannerText">Aucune connexion active — Tableau de bord affiché en aperçu.</span>
+  <span id="authBannerText">Pas de connexion internet — mode hors ligne.</span>
   <button class="btn-sm" onclick="openLoginModal()">Se connecter</button>
 </div>
 
@@ -255,7 +256,7 @@
   <div class="row">
     <div id="headerAvatar" class="avatar hidden">A</div>
     <span id="userLabel" class="muted"></span>
-    <button id="btnInstallPwa" class="btn-sm hidden">Installer</button>
+    <button id="btnInstallPwa" class="btn-sm" onclick="handleInstallClick()">Installer</button>
     <button id="btnLogout" class="btn-danger btn-sm hidden">Déconnexion</button>
   </div>
 </header>
@@ -310,7 +311,7 @@
     </div>
   </section>
 
-  <!-- ARCHIVISTE (ET TABLEAU DE BORD VISIBLE MÊME HORS CONNEXION) -->
+  <!-- ARCHIVISTE -->
   <section id="viewArchivist">
     <div id="pageDashboard" class="page-in">
       <div class="hero-head">
@@ -583,6 +584,24 @@
     if (msg) document.getElementById("authBannerText").textContent = msg;
   }
 
+  function updateOnlineBanner() {
+    if (!navigator.onLine) setAuthBanner(true, "Pas de connexion internet — mode hors ligne.");
+    else setAuthBanner(false);
+  }
+  window.addEventListener("online", updateOnlineBanner);
+  window.addEventListener("offline", updateOnlineBanner);
+
+  function clearLocalCacheAndUI() {
+    localStorage.removeItem(CACHE_KEY);
+    allDepts = []; allArchFiles = []; filesByDept = {};
+    document.getElementById("archCompTitle").textContent = "Tableau de bord";
+    document.getElementById("kpiFiles").textContent = "0";
+    document.getElementById("kpiDepts").textContent = "0";
+    document.getElementById("kpiVolume").textContent = "0 Mo";
+    document.getElementById("kpiPlan").textContent = "Essentiel";
+    renderDashboard();
+  }
+
   function restoreCachedDashboard() {
     try {
       const raw = localStorage.getItem(CACHE_KEY);
@@ -616,27 +635,17 @@
     const q = (document.getElementById("filterSearch").value || "").trim().toLowerCase();
     const box = document.getElementById("searchSuggestions");
     const base = activeDeptId ? (filesByDept[activeDeptId] || []) : allArchFiles;
-
-    if (!q) {
-      box.classList.add("hidden");
-      box.innerHTML = "";
-      renderGroupedFiles("");
-      return;
-    }
-
+    if (!q) { box.classList.add("hidden"); box.innerHTML = ""; renderGroupedFiles(""); return; }
     const matches = base.filter(f => `${f.archiveName || ""} ${f.fileName || ""} ${f.indices || ""} ${f.agentName || ""}`.toLowerCase().includes(q));
     box.classList.remove("hidden");
-    if (!matches.length) {
-      box.innerHTML = `<div class="suggestion-item"><span class="muted">Aucun fichier</span></div>`;
-    } else {
-      box.innerHTML = matches.slice(0, 8).map(f => {
-        const name = f.archiveName || f.fileName;
-        return `<div class="suggestion-item" onclick="selectSuggestion('${escapeAttr(name)}')"><strong>${name}</strong><span class="badge badge-blue">${f.deptName}</span></div>`;
-      }).join("");
-    }
+    box.innerHTML = !matches.length
+      ? `<div class="suggestion-item"><span class="muted">Aucun fichier</span></div>`
+      : matches.slice(0, 8).map(f => {
+          const name = f.archiveName || f.fileName;
+          return `<div class="suggestion-item" onclick="selectSuggestion('${escapeAttr(name)}')"><strong>${name}</strong><span class="badge badge-blue">${f.deptName}</span></div>`;
+        }).join("");
     renderGroupedFiles(q);
   };
-
   window.selectSuggestion = (name) => {
     document.getElementById("filterSearch").value = name;
     document.getElementById("searchSuggestions").classList.add("hidden");
@@ -651,22 +660,13 @@
       stats: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
       report: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
       sync: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`,
-      settings: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
+      settings: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
     };
     return map[name] || map.folder;
   }
 
-  function cleanupListeners() {
-    if (companyListener) { companyListener(); companyListener = null; }
-    deptListeners.forEach(u => u());
-    deptListeners = [];
-  }
-
-  window.toggleDrawer = (force) => {
-    const dr = document.getElementById("mobileDrawer"), bd = document.getElementById("drawerBackdrop");
-    const open = typeof force === "boolean" ? force : !dr.classList.contains("open");
-    dr.classList.toggle("open", open); bd.classList.toggle("hidden", !open);
-  };
+  function cleanupListeners() { if (companyListener) { companyListener(); companyListener = null; } deptListeners.forEach(u => u()); deptListeners = []; }
+  window.toggleDrawer = (force) => { const dr = document.getElementById("mobileDrawer"), bd = document.getElementById("drawerBackdrop"); const open = typeof force === "boolean" ? force : !dr.classList.contains("open"); dr.classList.toggle("open", open); bd.classList.toggle("hidden", !open); };
   window.goDefaultPage = () => { if (currentRole === "super_admin") openSaPage("list"); else openArchPage("dashboard", "", "", false); };
   window.goBack = () => { if (!navHistory.length) { goDefaultPage(); return; } const p = navHistory.pop(); openArchPage(p.page, p.deptId, p.deptName, false); };
 
@@ -684,7 +684,6 @@
     topNav.innerHTML = ""; drawerItems.innerHTML = "";
     if (!currentRole || currentRole === "dept") { topNav.classList.add("hidden"); return; }
     topNav.classList.remove("hidden");
-
     const entries = currentRole === "super_admin"
       ? [{ label: "Entreprises", icon: "dash", active: activeSaPage === "list", fn: () => openSaPage("list") }, { label: "Nouvelle entreprise", icon: "folder", active: activeSaPage === "create", fn: () => openSaPage("create") }]
       : [
@@ -697,25 +696,17 @@
           { label: "Synchro", icon: "sync", active: activeArchPage === "sync", fn: () => openArchPage("sync", "") },
           { label: "Paramètres", icon: "settings", active: activeArchPage === "settings", fn: () => openArchPage("settings", "") }
         ];
-
     entries.forEach(item => {
-      const btn = document.createElement("button");
-      btn.className = `nav-tab ${item.active ? "active" : ""}`;
+      const btn = document.createElement("button"); btn.className = `nav-tab ${item.active ? "active" : ""}`;
       btn.innerHTML = `${iconSvg(item.icon)}<span>${item.label}</span>${typeof item.count === "number" ? `<span class="nav-count">${item.count}</span>` : ""}`;
-      btn.onclick = () => { item.fn(); toggleDrawer(false); };
-      topNav.appendChild(btn);
-
-      const dBtn = document.createElement("button");
-      dBtn.className = `nav-tab ${item.active ? "active" : ""}`;
-      dBtn.style.justifyContent = "space-between";
+      btn.onclick = () => { item.fn(); toggleDrawer(false); }; topNav.appendChild(btn);
+      const dBtn = document.createElement("button"); dBtn.className = `nav-tab ${item.active ? "active" : ""}`; dBtn.style.justifyContent = "space-between";
       dBtn.innerHTML = `<span class="row" style="gap:6px;">${iconSvg(item.icon)}<span>${item.label}</span></span>${typeof item.count === "number" ? `<span class="nav-count">${item.count}</span>` : ""}`;
-      dBtn.onclick = () => { item.fn(); toggleDrawer(false); };
-      drawerItems.appendChild(dBtn);
+      dBtn.onclick = () => { item.fn(); toggleDrawer(false); }; drawerItems.appendChild(dBtn);
     });
   }
 
   window.openSaPage = (page) => { activeSaPage = page; document.getElementById("saPageList").classList.toggle("hidden", page !== "list"); document.getElementById("saPageCreate").classList.toggle("hidden", page !== "create"); renderNav(); updateBreadcrumb(); };
-
   window.openArchPage = (page, deptId = "", deptName = "", pushHist = true) => {
     if (!currentRole && page !== "dashboard") { openLoginModal(); return; }
     if (pushHist && (page !== activeArchPage || deptId !== activeDeptId)) navHistory.push({ page: activeArchPage, deptId: activeDeptId, deptName: activeDeptName });
@@ -723,11 +714,7 @@
     const map = { dashboard: "pageDashboard", inbox: "pageInbox", depts: "pageDepts", stats: "pageStats", report: "pageReport", sync: "pageSync", settings: "pageSettings" };
     Object.values(map).forEach(id => document.getElementById(id).classList.add("hidden"));
     document.getElementById(map[page]).classList.remove("hidden");
-    if (page === "inbox") {
-      activeDeptId = deptId || ""; activeDeptName = deptName || "";
-      document.getElementById("inboxTitle").textContent = activeDeptId ? activeDeptName : "Documents reçus";
-      closeArchiveListPanel(); renderDeptMaquette(); renderDeptPie();
-    }
+    if (page === "inbox") { activeDeptId = deptId || ""; activeDeptName = deptName || ""; document.getElementById("inboxTitle").textContent = activeDeptId ? activeDeptName : "Documents reçus"; closeArchiveListPanel(); renderDeptMaquette(); renderDeptPie(); }
     renderNav(); updateBreadcrumb();
   };
 
@@ -739,19 +726,17 @@
     document.getElementById("btnToggleDeleteMode").classList.remove("hidden");
   }
   window.closeArchiveListPanel = closeArchiveListPanel;
-
-  window.toggleDeptArchiveList = () => {
-    inboxListOpen = !inboxListOpen;
-    document.getElementById("inboxListPanel").classList.toggle("hidden", !inboxListOpen);
-    if (!inboxListOpen) closeArchiveListPanel();
-    else renderGroupedFiles("");
-  };
+  window.toggleDeptArchiveList = () => { inboxListOpen = !inboxListOpen; document.getElementById("inboxListPanel").classList.toggle("hidden", !inboxListOpen); if (!inboxListOpen) closeArchiveListPanel(); else renderGroupedFiles(""); };
   window.enableDeleteMode = () => { deleteModeActive = true; selectedFileKeys.clear(); document.getElementById("btnToggleDeleteMode").classList.add("hidden"); document.getElementById("deleteModeControls").classList.remove("hidden"); renderGroupedFiles((document.getElementById("filterSearch").value || "").toLowerCase()); };
 
+  // PWA Installation (bouton toujours visible)
   let deferredPrompt = null;
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById("btnInstallPwa").classList.remove("hidden"); });
-  document.getElementById("btnInstallPwa").addEventListener("click", async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; document.getElementById("btnInstallPwa").classList.add("hidden"); });
+  window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
+  window.handleInstallClick = async () => {
+    if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; return; }
+    showAlert("Pour installer Archidoc sur Android ou Windows : vérifiez que icon-192.png et icon-512.png sont déposés à côté de index.html sur GitHub, puis utilisez le menu du navigateur → Installer.", "info");
+  };
 
   function showAlert(msg, type = "info") { const el = document.getElementById("globalAlert"); el.className = `alert alert-${type}`; el.textContent = msg; el.classList.remove("hidden"); clearTimeout(showAlert._t); showAlert._t = setTimeout(() => el.classList.add("hidden"), 5500); }
   function showView(id) { ["viewSuperAdmin", "viewArchivist", "viewDepartment"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id)); }
@@ -783,14 +768,8 @@
     return (parts.join("__") || "document") + ext;
   }
 
-  // Démarrage : afficher le tableau de bord avant de suggérer la connexion
-  restoreCachedDashboard();
-  showView("viewArchivist");
-  openArchPage("dashboard", "", "", false);
-  setAuthBanner(!navigator.onLine, navigator.onLine ? "Aucune connexion active — connectez-vous pour synchroniser." : "Pas de connexion internet — aperçu local affiché.");
-
-  window.addEventListener("online", () => { if (!currentRole) setAuthBanner(true, "Connexion rétablie — connectez-vous pour synchroniser."); });
-  window.addEventListener("offline", () => { setAuthBanner(true, "Pas de connexion internet — tableau de bord affiché hors ligne."); });
+  // Auth & Démarrage propre
+  updateOnlineBanner();
 
   if (urlCompId && urlDeptId) {
     setAuthBanner(false);
@@ -804,11 +783,19 @@
         document.getElementById("roleBadge").classList.add("hidden");
         document.getElementById("headerAvatar").classList.add("hidden");
         document.getElementById("userLabel").textContent = "";
-        renderNav(); updateBreadcrumb(); showView("viewArchivist"); openArchPage("dashboard", "", "", false);
-        setAuthBanner(true, navigator.onLine ? "Aucune connexion active — connectez-vous pour gérer vos archives." : "Pas de connexion internet — aperçu local affiché.");
+        renderNav(); updateBreadcrumb(); updateOnlineBanner();
+        if (!navigator.onLine) {
+          restoreCachedDashboard();
+          showView("viewArchivist");
+          openArchPage("dashboard", "", "", false);
+        } else {
+          clearLocalCacheAndUI();
+          showView("viewArchivist");
+          openLoginModal();
+        }
         return;
       }
-      setAuthBanner(false);
+      updateOnlineBanner();
       closeLoginModal();
       currentUser = user;
       document.getElementById("btnLogout").classList.remove("hidden");
@@ -816,7 +803,12 @@
     });
   }
 
-  document.getElementById("btnLogout").addEventListener("click", () => auth.signOut());
+  document.getElementById("btnLogout").addEventListener("click", async () => {
+    await auth.signOut();
+    clearLocalCacheAndUI();
+    openLoginModal();
+  });
+
   document.getElementById("formLogin").addEventListener("submit", async (e) => {
     e.preventDefault();
     try { await auth.signInWithEmailAndPassword(document.getElementById("loginEmail").value.trim(), document.getElementById("loginPassword").value); }
@@ -845,7 +837,12 @@
     } else if (profile.role === "archiviste") {
       currentRole = "archiviste"; currentCompanyId = profile.companyId; badge.textContent = "Archiviste"; showView("viewArchivist");
       companyListener = db.collection("companies").doc(currentCompanyId).onSnapshot((compSnap) => {
-        if (!compSnap.exists || compSnap.data().status === "blocked") { showAlert("Entreprise inactive ou bloquée.", "err"); auth.signOut(); return; }
+        if (!compSnap.exists || compSnap.data().status === "blocked") {
+          clearLocalCacheAndUI();
+          showAlert("Entreprise supprimée ou bloquée.", "err");
+          auth.signOut();
+          return;
+        }
         const comp = compSnap.data();
         document.getElementById("archCompTitle").textContent = comp.name;
         const plan = comp.plan || "Essentiel";
@@ -892,7 +889,7 @@
     renderNav();
   }
 
-  // Super Admin & Départements
+  // Super Admin
   document.getElementById("formCreateCompany").addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
@@ -914,8 +911,25 @@
     document.getElementById("kpiCompanies").textContent = total; document.getElementById("kpiActiveCompanies").textContent = active; document.getElementById("kpiBlockedCompanies").textContent = blocked;
   }
   window.toggleCompany = (id, s) => db.collection("companies").doc(id).update({ status: s === "active" ? "blocked" : "active" });
-  window.deleteCompany = async (id) => { if (!confirm("Supprimer cette entreprise ?")) return; await db.collection("companies").doc(id).delete(); };
+  window.deleteCompany = async (id) => {
+    if (!confirm("Supprimer définitivement cette entreprise et ses archives ?")) return;
+    const compRef = db.collection("companies").doc(id);
+    const deptsSnap = await compRef.collection("departments").get();
+    for (const d of deptsSnap.docs) {
+      const filesSnap = await d.ref.collection("files").get();
+      for (const f of filesSnap.docs) {
+        const chunksSnap = await f.ref.collection("chunks").get();
+        await Promise.all(chunksSnap.docs.map(c => c.ref.delete()));
+        await f.ref.delete();
+      }
+      await d.ref.delete();
+    }
+    await compRef.delete();
+    localStorage.removeItem(CACHE_KEY);
+    showAlert("Entreprise et cache local supprimés.", "ok");
+  };
 
+  // Départements
   document.getElementById("formCreateDept").addEventListener("submit", async (e) => {
     e.preventDefault();
     await db.collection("companies").doc(currentCompanyId).collection("departments").add({ name: document.getElementById("deptName").value.trim(), password: document.getElementById("deptPass").value, active: true, createdAt: new Date().toISOString() });
