@@ -8,10 +8,10 @@
   <meta name="theme-color" content="#15803d" />
   <style>
     :root {
-      --bg: #f6f8f7;
+      --bg: #f4f7f5;
       --surface: #ffffff;
       --surface-2: #f8faf9;
-      --border: #e3e8e5;
+      --border: #dfe7e3;
       --text: #0f172a;
       --muted: #64748b;
       --green: #15803d;
@@ -24,7 +24,7 @@
       --amber: #d97706;
       --amber-soft: #fef3c7;
       --danger: #dc2626;
-      --radius: 12px;
+      --radius: 14px;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
@@ -46,14 +46,15 @@
       animation: shimmer 1.6s linear infinite;
     }
 
-    /* Topbar horizontale type maquette */
+    /* Topbar horizontale */
     .topbar {
       position: sticky; top: 0; z-index: 30;
-      background: var(--surface); border-bottom: 1px solid var(--border);
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
       padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
     .topbar-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; flex: 1; min-width: 0; }
-    .brand-pill { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--green-dark); font-size: 1.04rem; cursor: pointer; }
+    .brand-pill { display: flex; align-items: center; gap: 8px; font-weight: 800; color: var(--green-dark); font-size: 1.06rem; cursor: pointer; }
     .top-nav { display: flex; align-items: center; gap: 3px; flex-wrap: wrap; }
     .nav-tab {
       background: transparent; color: #334155; padding: 6px 9px; border-radius: 8px;
@@ -65,7 +66,13 @@
     .nav-count { font-size: 0.69rem; padding: 1px 6px; border-radius: 999px; background: rgba(15,23,42,0.09); }
     .nav-tab.active .nav-count { background: rgba(255,255,255,0.24); color: #fff; }
 
-    /* Tiroir mobile uniquement */
+    .avatar {
+      width: 30px; height: 30px; border-radius: 999px; object-fit: cover;
+      border: 2px solid var(--green-soft); background: var(--green-soft);
+      display: inline-grid; place-items: center; font-weight: 800; color: var(--green-dark); font-size: 0.78rem;
+    }
+
+    /* Tiroir mobile */
     .drawer-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.45); z-index: 45; }
     .drawer {
       position: fixed; top: 0; left: -280px; width: 270px; height: 100vh; z-index: 50;
@@ -75,37 +82,40 @@
     .drawer.open { left: 0; }
     .menu-btn { display: none; background: var(--surface-2); color: var(--text); border: 1px solid var(--border); padding: 6px 10px; }
 
-    main { max-width: 1320px; margin: 14px auto; padding: 0 16px 56px; }
+    main { max-width: 1320px; margin: 14px auto; padding: 0 16px 64px; }
     .breadcrumb-bar {
       display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-      font-size: 0.8rem; color: var(--muted); margin-bottom: 10px;
+      font-size: 0.82rem; color: var(--muted); margin-bottom: 10px;
     }
     .hero-head {
       display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap;
       margin-bottom: 14px;
     }
-    .hero-title { font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; color: #0f172a; }
+    .hero-title { font-size: 1.85rem; font-weight: 800; letter-spacing: -0.02em; margin: 0; color: #0f172a; }
     .live-pill {
-      display: inline-flex; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700;
       background: var(--green-soft); color: var(--green-dark); padding: 4px 10px; border-radius: 999px;
     }
     .live-dot { width: 7px; height: 7px; border-radius: 999px; background: #16a34a; }
 
-    /* 4 KPI pastel alignés */
+    /* Cartes KPI / Départements cliquables */
     .kpi-row { display: grid; grid-template-columns: repeat(4, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
     .kpi-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
       padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+      transition: transform 0.16s var(--ease), border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
     }
+    .kpi-card.clickable { cursor: pointer; }
+    .kpi-card.clickable:hover { transform: translateY(-2px); border-color: var(--green); box-shadow: 0 6px 18px rgba(15,23,42,0.06); }
     .kpi-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .kpi-icon { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; }
-    .kpi-num { font-size: 1.65rem; font-weight: 800; line-height: 1.1; }
-    .kpi-sub { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
+    .kpi-num { font-size: 1.6rem; font-weight: 800; line-height: 1.1; }
+    .kpi-sub { font-size: 0.76rem; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; align-items: center; }
 
-    .layout-2col { display: grid; grid-template-columns: 1.65fr 1fr; gap: 14px; align-items: start; }
+    .layout-2col { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; align-items: start; }
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      padding: 16px 18px; margin-bottom: 14px;
+      padding: 16px 18px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(15,23,42,0.03);
     }
     .muted { color: var(--muted); font-size: 0.85rem; }
     .grid { display: grid; gap: 12px; }
@@ -150,20 +160,15 @@
     th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; background: var(--surface-2); }
 
-    .filter-strip {
-      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 8px; margin-top: 10px;
+    .date-group { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 10px; background: var(--surface); }
+    .date-group-head {
+      background: var(--surface-2); padding: 10px 14px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 700;
     }
-    .quick-strip { display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; }
-    .quick-tile {
-      border: 1px solid var(--border); border-radius: 10px; padding: 11px 13px;
-      background: var(--surface-2); cursor: pointer; display: flex; justify-content: space-between; align-items: center;
-      transition: border-color 0.15s var(--ease), background 0.15s var(--ease);
-    }
-    .quick-tile:hover { border-color: var(--green); background: #f0fdf4; }
 
     .flux-item {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 9px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2);
+      padding: 9px 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2);
     }
     .mini-bar-track { height: 9px; width: 100px; background: #e2e8f0; border-radius: 999px; overflow: hidden; display: inline-block; vertical-align: middle; }
     .mini-bar-fill { height: 100%; border-radius: 999px; transition: width 0.4s var(--ease); }
@@ -190,19 +195,20 @@
     .status-wait { color: #b45309; font-weight: 700; }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.72);
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.74);
       display: flex; align-items: center; justify-content: center; z-index: 60; padding: 14px;
     }
     .modal-card {
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
-      width: 100%; max-width: 920px; max-height: 90vh; display: flex; flex-direction: column; overflow: hidden;
+      width: 100%; max-width: 940px; max-height: 92vh; display: flex; flex-direction: column; overflow: hidden;
     }
-    .modal-body { padding: 12px; overflow: auto; flex: 1; background: #0f172a; }
-    .modal-body iframe, .modal-body img { width: 100%; height: 70vh; object-fit: contain; border: none; }
+    .modal-body { padding: 12px; overflow: auto; flex: 1; background: #0f172a; display: flex; align-items: center; justify-content: center; }
+    .modal-body iframe { width: 100%; height: 74vh; border: none; background: #fff; border-radius: 8px; }
+    .modal-body img { max-width: 100%; max-height: 74vh; object-fit: contain; border-radius: 8px; }
 
     @media (max-width: 1040px) {
-      .kpi-row { grid-template-columns: repeat(2, minmax(170px, 1fr)); }
-      .layout-2col, .filter-strip, .quick-strip { grid-template-columns: 1fr; }
+      .kpi-row { grid-template-columns: repeat(2, minmax(160px, 1fr)); }
+      .layout-2col { grid-template-columns: 1fr; }
       .top-nav { display: none; }
       .menu-btn { display: inline-flex; }
     }
@@ -243,33 +249,30 @@
   </div>
 
   <div class="row">
+    <div id="headerAvatar" class="avatar hidden">A</div>
     <span id="userLabel" class="muted"></span>
     <button id="btnInstallPwa" class="btn-sm hidden">Installer</button>
-    <button id="btnHeaderSync" class="btn-sm hidden" onclick="syncAllArchivist()">+ Synchroniser</button>
     <button id="btnLogout" class="btn-danger btn-sm hidden">Déconnexion</button>
   </div>
 </header>
 
 <main>
   <div class="breadcrumb-bar">
-    <div id="breadcrumbText">Accueil</div>
-    <div id="syncMiniText" class="muted"></div>
+    <div class="row" style="gap:8px;">
+      <button id="btnBack" class="btn-secondary btn-sm hidden" onclick="goBack()">← Retour</button>
+      <span id="breadcrumbText">Accueil</span>
+    </div>
+    <div id="syncMiniText" class="muted">Temps réel actif</div>
   </div>
   <div id="globalAlert" class="alert hidden"></div>
 
   <!-- CONNEXION -->
   <section id="viewLogin" class="card page-in" style="max-width:440px; margin:42px auto;">
     <h2>Connexion Archidoc</h2>
-    <p class="muted">Espace Super Admin & Archiviste. Collections Firestore automatiques.</p>
+    <p class="muted">Espace Super Admin & Archiviste — mises à jour en temps réel.</p>
     <form id="formLogin" class="grid">
-      <div>
-        <label>Email</label>
-        <input type="email" id="loginEmail" required placeholder="loydrob0@gmail.com" />
-      </div>
-      <div>
-        <label>Mot de passe</label>
-        <input type="password" id="loginPassword" required placeholder="••••••••" />
-      </div>
+      <div><label>Email</label><input type="email" id="loginEmail" required placeholder="loydrob0@gmail.com" /></div>
+      <div><label>Mot de passe</label><input type="password" id="loginPassword" required placeholder="••••••••" /></div>
       <button type="submit">Se connecter</button>
     </form>
   </section>
@@ -277,30 +280,19 @@
   <!-- SUPER ADMIN -->
   <section id="viewSuperAdmin" class="hidden page-in">
     <div class="kpi-row" style="grid-template-columns:repeat(3,minmax(180px,1fr));">
-      <div class="kpi-card">
-        <div class="kpi-top"><span class="muted">Entreprises</span><span class="kpi-icon badge-green">E</span></div>
-        <div id="kpiCompanies" class="kpi-num" style="color:var(--green-dark);">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-top"><span class="muted">Actives</span><span class="kpi-icon badge-blue">✓</span></div>
-        <div id="kpiActiveCompanies" class="kpi-num" style="color:var(--blue);">0</div>
-      </div>
-      <div class="kpi-card">
-        <div class="kpi-top"><span class="muted">Bloquées</span><span class="kpi-icon badge-coral">!</span></div>
-        <div id="kpiBlockedCompanies" class="kpi-num" style="color:var(--coral);">0</div>
-      </div>
+      <div class="kpi-card"><div class="kpi-top"><span class="muted">Entreprises</span><span class="kpi-icon badge-green">E</span></div><div id="kpiCompanies" class="kpi-num" style="color:var(--green-dark);">0</div></div>
+      <div class="kpi-card"><div class="kpi-top"><span class="muted">Actives</span><span class="kpi-icon badge-blue">✓</span></div><div id="kpiActiveCompanies" class="kpi-num" style="color:var(--blue);">0</div></div>
+      <div class="kpi-card"><div class="kpi-top"><span class="muted">Bloquées</span><span class="kpi-icon badge-coral">!</span></div><div id="kpiBlockedCompanies" class="kpi-num" style="color:var(--coral);">0</div></div>
     </div>
 
     <div id="saPageList" class="card">
       <div class="row space-between">
         <h3>Entreprises enregistrées</h3>
-        <button class="btn-secondary btn-sm" onclick="loadCompanies()">Actualiser</button>
+        <button class="btn-secondary btn-sm" onclick="openSaPage('create')">+ Nouvelle entreprise</button>
       </div>
       <div style="overflow-x:auto;">
         <table>
-          <thead>
-            <tr><th>Entreprise</th><th>Palier</th><th>Archiviste</th><th>Statut</th><th>Actions</th></tr>
-          </thead>
+          <thead><tr><th>Entreprise</th><th>Palier</th><th>Archiviste</th><th>Statut</th><th>Actions</th></tr></thead>
           <tbody id="companiesTableBody"></tbody>
         </table>
       </div>
@@ -309,7 +301,7 @@
     <div id="saPageCreate" class="card hidden">
       <h2>Créer une entreprise & son Archiviste</h2>
       <form id="formCreateCompany" class="grid grid-2">
-        <div><label>Nom de l'entreprise</label><input id="compName" required placeholder="Ex: Société Togolaise SA" /></div>
+        <div><label>Nom de l'entreprise</label><input id="compName" required placeholder="Ex: Cimtogo" /></div>
         <div>
           <label>Palier commercial</label>
           <select id="compPlan">
@@ -325,97 +317,57 @@
     </div>
   </section>
 
-  <!-- ARCHIVISTE (RUBRIQUES INDÉPENDANTES) -->
+  <!-- ARCHIVISTE -->
   <section id="viewArchivist" class="hidden">
-    <!-- 1. Tableau de bord (récapitulatif global type maquette) -->
+    <!-- 1. Tableau de bord (raccourcis départements en maquette, sans les 3 blocs du bas) -->
     <div id="pageDashboard" class="page-in">
       <div class="hero-head">
         <div>
           <div class="row" style="gap:10px;">
             <h1 id="archCompTitle" class="hero-title">Tableau de bord</h1>
-            <span class="live-pill"><span class="live-dot"></span>Synchronisation active</span>
+            <span class="live-pill"><span class="live-dot"></span>Temps réel</span>
           </div>
-          <p id="dashRecapText" class="muted" style="margin:4px 0 0;">Récapitulatif global de l'entreprise.</p>
+          <p id="dashRecapText" class="muted" style="margin:4px 0 0;">Récapitulatif global.</p>
         </div>
-        <div class="row">
-          <span id="archPlanBadge" class="badge badge-green"></span>
-          <button class="btn-secondary btn-sm" onclick="openArchPage('depts','')">Tous les départements →</button>
-        </div>
+        <span id="archPlanBadge" class="badge badge-green"></span>
       </div>
 
       <div class="kpi-row">
-        <div class="kpi-card">
-          <div class="kpi-top"><span class="muted">Documents reçus</span><span class="kpi-icon badge-green">📄</span></div>
-          <div id="kpiFiles" class="kpi-num" style="color:var(--green-dark);">0</div>
-          <div class="kpi-sub">Total archivé</div>
+        <div class="kpi-card"><div class="kpi-top"><span class="muted">Documents reçus</span><span class="kpi-icon badge-green">📄</span></div><div id="kpiFiles" class="kpi-num" style="color:var(--green-dark);">0</div><div class="kpi-sub"><span>Total archivé</span></div></div>
+        <div class="kpi-card"><div class="kpi-top"><span class="muted">Départements</span><span class="kpi-icon badge-coral">📁</span></div><div id="kpiDepts" class="kpi-num" style="color:var(--coral);">0</div><div class="kpi-sub"><span>Services actifs</span></div></div>
+        <div class="kpi-card"><div class="kpi-top"><span class="muted">Volume total</span><span class="kpi-icon badge-blue">💾</span></div><div id="kpiVolume" class="kpi-num" style="color:var(--blue);">0 Mo</div><div class="kpi-sub"><span>Firestore</span></div></div>
+        <div class="kpi-card"><div class="kpi-top"><span class="muted">Palier</span><span class="kpi-icon badge-amber">★</span></div><div id="kpiPlan" class="kpi-num" style="color:var(--amber); font-size:1.3rem;">Essentiel</div><div class="kpi-sub"><span>Offre active</span></div></div>
+      </div>
+
+      <!-- Départements présentés en maquette KPI avec flèche vers la page individuelle -->
+      <div class="card">
+        <div class="row space-between" style="margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0;">Accès rapide aux départements</h3>
+            <div class="muted">Cliquez sur un département pour ouvrir sa page individuelle</div>
+          </div>
+          <button class="btn-secondary btn-sm" onclick="openArchPage('depts','')">Gérer les départements →</button>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-top"><span class="muted">Départements</span><span class="kpi-icon badge-coral">📁</span></div>
-          <div id="kpiDepts" class="kpi-num" style="color:var(--coral);">0</div>
-          <div class="kpi-sub">Services actifs</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-top"><span class="muted">Volume total</span><span class="kpi-icon badge-blue">💾</span></div>
-          <div id="kpiVolume" class="kpi-num" style="color:var(--blue);">0 Mo</div>
-          <div class="kpi-sub">Stockage Firestore</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-top"><span class="muted">Palier</span><span class="kpi-icon badge-amber">★</span></div>
-          <div id="kpiPlan" class="kpi-num" style="color:var(--amber); font-size:1.3rem;">Essentiel</div>
-          <div class="kpi-sub">Offre active</div>
-        </div>
+        <div id="dashDeptCards" class="kpi-row" style="margin-bottom:0;"></div>
       </div>
 
       <div class="layout-2col">
-        <div>
-          <div class="card">
-            <div class="row space-between">
-              <div>
-                <h3 style="margin:0;">Documents récemment reçus</h3>
-                <div class="muted">Aperçu récapitulatif des derniers fichiers</div>
-              </div>
-              <button class="btn-secondary btn-sm" onclick="openArchPage('inbox','')">Tout voir →</button>
-            </div>
-            <div style="overflow-x:auto;">
-              <table>
-                <thead><tr><th>Fichier</th><th>Département</th><th>Agent</th></tr></thead>
-                <tbody id="dashRecentBody"></tbody>
-              </table>
-            </div>
-
-            <div class="quick-strip">
-              <div class="quick-tile" onclick="openArchPage('depts','')">
-                <div><strong>Départements</strong><div class="muted">Gérer & liens</div></div>
-                <span>→</span>
-              </div>
-              <div class="quick-tile" onclick="openArchPage('report','')">
-                <div><strong>Voir le rapport</strong><div class="muted">Export CSV</div></div>
-                <span>→</span>
-              </div>
-              <div class="quick-tile" onclick="openArchPage('inbox','')">
-                <div><strong>Documents reçus</strong><div class="muted">Liste & aperçu</div></div>
-                <span>→</span>
-              </div>
-            </div>
+        <div class="card">
+          <div class="row space-between">
+            <h3 style="margin:0;">Documents reçus (7 jours)</h3>
+            <span class="badge badge-green">Live</span>
           </div>
+          <svg id="areaChartSvg" width="100%" height="140" viewBox="0 0 360 140" style="margin-top:8px;"></svg>
         </div>
 
         <div>
           <div class="card">
             <div class="row space-between">
-              <h3 style="margin:0;">Documents reçus</h3>
-              <span class="badge badge-green">7 jours</span>
-            </div>
-            <svg id="areaChartSvg" width="100%" height="120" viewBox="0 0 360 120" style="margin-top:8px;"></svg>
-          </div>
-
-          <div class="card">
-            <div class="row space-between">
-              <h3 style="margin:0;">Répartition par département</h3>
+              <h3 style="margin:0;">Répartition globale</h3>
               <button class="btn-secondary btn-sm" onclick="openArchPage('stats','')">Détails</button>
             </div>
             <div class="row" style="justify-content:center; gap:14px; margin-top:8px;">
-              <svg id="dashPieSvg" width="140" height="140" viewBox="0 0 180 180"></svg>
+              <svg id="dashPieSvg" width="144" height="144" viewBox="0 0 180 180"></svg>
               <div id="dashPieLegend" class="grid" style="gap:5px; font-size:0.82rem;"></div>
             </div>
           </div>
@@ -428,33 +380,48 @@
       </div>
     </div>
 
-    <!-- 2. Documents reçus / Vue Département filtrée -->
-    <div id="pageInbox" class="card hidden page-in">
-      <div class="row space-between">
+    <!-- 2. Page individuelle d'un département OU Documents reçus -->
+    <div id="pageInbox" class="hidden page-in">
+      <div class="hero-head">
         <div>
-          <h2 id="inboxTitle" style="margin-bottom:2px;">Documents reçus</h2>
-          <p id="inboxCountHint" class="muted" style="margin:0;">Liste masquée par défaut — cliquez sur le bouton pour l'ouvrir.</p>
-        </div>
-        <div class="row">
-          <button id="btnToggleInboxList" class="btn-sm" onclick="toggleInboxList()">Afficher la liste des fichiers archivés</button>
-          <button class="btn-secondary btn-sm" onclick="openArchPage('dashboard','')">Tableau de bord</button>
+          <div class="row" style="gap:10px;">
+            <h1 id="inboxTitle" class="hero-title">Documents reçus</h1>
+            <span id="deptStatusPill" class="live-pill"><span class="live-dot"></span>Actif</span>
+          </div>
+          <p id="inboxSubtitle" class="muted" style="margin:4px 0 0;">Cliquez sur la maquette du département pour afficher ou refermer la liste par date.</p>
         </div>
       </div>
 
-      <div id="inboxListPanel" class="hidden mt">
-        <div class="filter-strip">
-          <div><label>Recherche</label><input type="text" id="filterSearch" oninput="renderArchivistFiles()" placeholder="Nom auto, agent, indices..." /></div>
-          <div><label>Département</label><select id="filterDept" onchange="renderArchivistFiles()"><option value="">Tous</option></select></div>
-          <div><label>Format</label><select id="filterExt" onchange="renderArchivistFiles()"><option value="">Tous</option><option value="pdf">PDF</option><option value="img">Images</option><option value="doc">Texte/CSV</option></select></div>
-          <div><label>Tri</label><select id="filterSort" onchange="renderArchivistFiles()"><option value="desc">Plus récents</option><option value="asc">Plus anciens</option></select></div>
+      <div id="deptMaquetteRow" class="kpi-row"></div>
+
+      <div class="layout-2col">
+        <div class="card">
+          <div class="row space-between">
+            <div>
+              <h3 style="margin:0;">Archives par date d'arrivée</h3>
+              <div id="inboxCountHint" class="muted">Liste repliée — cliquez sur la maquette ci-dessus pour l'ouvrir.</div>
+            </div>
+            <div id="deleteModeControls" class="row hidden">
+              <button id="btnConfirmDeleteSelected" class="btn-danger btn-sm" onclick="confirmDeleteSelected()">Confirmer la suppression</button>
+              <button class="btn-secondary btn-sm" onclick="closeArchiveListPanel()">Refermer</button>
+            </div>
+          </div>
+
+          <div id="inboxListPanel" class="hidden mt">
+            <div class="row space-between" style="margin-bottom:8px;">
+              <input type="text" id="filterSearch" oninput="renderArchivistFiles()" placeholder="Filtrer par nom auto, agent, indices..." style="max-width:340px;" />
+              <button id="btnToggleDeleteMode" class="btn-danger btn-sm" onclick="enableDeleteMode()">Supprimer</button>
+            </div>
+            <div id="groupedFilesContainer"></div>
+          </div>
         </div>
-        <div style="overflow-x:auto;">
-          <table>
-            <thead>
-              <tr><th>Fichier (nommé par indices)</th><th>Département</th><th>Agent</th><th>Indices</th><th>Actions</th></tr>
-            </thead>
-            <tbody id="archFilesBody"></tbody>
-          </table>
+
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Répartition individuelle</h3>
+          <div class="row" style="justify-content:center; gap:14px;">
+            <svg id="deptPieSvg" width="156" height="156" viewBox="0 0 180 180"></svg>
+            <div id="deptPieLegend" class="grid" style="gap:5px; font-size:0.83rem;"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -498,9 +465,33 @@
 
     <!-- 6. Synchronisation -->
     <div id="pageSync" class="card hidden page-in">
-      <h2>Synchronisation</h2>
-      <p id="syncStatusText" class="muted">Dernière synchronisation : en attente</p>
-      <button class="mt" onclick="syncAllArchivist()">Synchroniser maintenant</button>
+      <h2>Synchronisation temps réel</h2>
+      <p id="syncStatusText" class="muted">Écoute Firestore active (onSnapshot).</p>
+    </div>
+
+    <!-- 7. Paramètres -->
+    <div id="pageSettings" class="hidden page-in">
+      <div class="card">
+        <h2>Profil & Sécurité</h2>
+        <div class="grid grid-2 mt">
+          <div>
+            <label>Photo de profil (PNG/JPG)</label>
+            <input type="file" id="profilePhotoInput" accept="image/*" onchange="updateProfilePhoto(this)" />
+          </div>
+          <div>
+            <label>Nouveau mot de passe du compte</label>
+            <div class="row">
+              <input type="password" id="newAccountPass" minlength="6" placeholder="Min. 6 caractères" style="flex:1;" />
+              <button type="button" onclick="updateAccountPassword()">Mettre à jour</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Gestion des départements (Mot de passe / Activation)</h2>
+        <div id="settingsDeptsList" class="grid mt"></div>
+      </div>
     </div>
   </section>
 
@@ -537,7 +528,7 @@
 
         <div id="deptControls" class="hidden mt">
           <div class="grid grid-2">
-            <div><label>Indices complémentaires du lot</label><input type="text" id="batchIndices" oninput="refreshAutoNamesPreview()" placeholder="Ex: 2027-01-01 - Matin" /></div>
+            <div><label>Indices complémentaires du lot</label><input type="text" id="batchIndices" oninput="refreshAutoNamesPreview()" placeholder="Ex: 2027-01-02 - Matin" /></div>
             <div><label>Votre nom (Agent)</label><input type="text" id="batchAgentName" placeholder="Ex: Jean Mensah" /></div>
           </div>
           <div class="row space-between mt">
@@ -571,6 +562,7 @@
       <div class="row space-between">
         <strong id="previewTitle">Aperçu</strong>
         <div class="row">
+          <a id="btnDownloadPreview" class="btn-secondary btn-sm" style="text-decoration:none; padding:5px 10px; border-radius:8px; color:#0f172a; background:#e2e8f0; font-weight:600;" download>Télécharger</a>
           <button id="btnModalPrint" class="btn-secondary btn-sm" onclick="printPreview()">Imprimer</button>
           <button class="btn-danger btn-sm" onclick="closePreview()">Fermer</button>
         </div>
@@ -603,18 +595,25 @@
 
   const SUPER_ADMIN_EMAIL = "loydrob0@gmail.com";
   const CHUNK_SIZE = 700 * 1024;
-  const CHART_COLORS = ["#15803d", "#2563eb", "#0ea5e9", "#f59e0b", "#8b5cf6", "#ec4899"];
+  const CHART_COLORS = ["#15803d", "#2563eb", "#e11d48", "#d97706", "#8b5cf6", "#0ea5e9"];
 
   let currentRole = null;
+  let currentUser = null;
   let currentCompanyId = null;
   let allDepts = [];
+  let filesByDept = {};
   let allArchFiles = [];
-  let currentPreviewUrl = null;
+  let deptListeners = [];
+  let companyListener = null;
 
+  let currentPreviewUrl = null;
+  let navHistory = [];
   let activeArchPage = "dashboard";
   let activeDeptId = "";
   let activeDeptName = "";
   let inboxListOpen = false;
+  let deleteModeActive = false;
+  let selectedFileKeys = new Set();
   let activeSaPage = "list";
 
   const params = new URLSearchParams(window.location.search);
@@ -630,9 +629,16 @@
       folder: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`,
       stats: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
       report: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`,
-      sync: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`
+      sync: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>`,
+      settings: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`
     };
     return map[name] || map.folder;
+  }
+
+  function cleanupListeners() {
+    if (companyListener) { companyListener(); companyListener = null; }
+    deptListeners.forEach(unsub => unsub());
+    deptListeners = [];
   }
 
   window.toggleDrawer = (force) => {
@@ -644,12 +650,21 @@
   };
 
   window.goDefaultPage = () => {
-    if (currentRole === "archiviste") openArchPage("dashboard", "");
+    if (currentRole === "archiviste") openArchPage("dashboard", "", "", false);
     else if (currentRole === "super_admin") openSaPage("list");
+  };
+
+  window.goBack = () => {
+    if (!navHistory.length) { goDefaultPage(); return; }
+    const prev = navHistory.pop();
+    openArchPage(prev.page, prev.deptId, prev.deptName, false);
   };
 
   function updateBreadcrumb() {
     const bc = document.getElementById("breadcrumbText");
+    const btnBack = document.getElementById("btnBack");
+    btnBack.classList.toggle("hidden", navHistory.length === 0);
+
     if (currentRole === "archiviste") {
       if (activeArchPage === "inbox" && activeDeptId) bc.textContent = `Accueil / Départements / ${activeDeptName}`;
       else {
@@ -659,7 +674,8 @@
           depts: "Accueil / Départements",
           stats: "Accueil / Statistiques",
           report: "Accueil / Rapport",
-          sync: "Accueil / Synchronisation"
+          sync: "Accueil / Synchronisation",
+          settings: "Accueil / Paramètres"
         };
         bc.textContent = labels[activeArchPage] || "Accueil";
       }
@@ -678,12 +694,7 @@
     topNav.innerHTML = "";
     drawerItems.innerHTML = "";
 
-    document.getElementById("btnHeaderSync").classList.toggle("hidden", currentRole !== "archiviste");
-
-    if (!currentRole || currentRole === "dept") {
-      topNav.classList.add("hidden");
-      return;
-    }
+    if (!currentRole || currentRole === "dept") { topNav.classList.add("hidden"); return; }
     topNav.classList.remove("hidden");
 
     const entries = [];
@@ -695,12 +706,13 @@
       entries.push({ label: "Documents reçus", icon: "inbox", count: allArchFiles.length, active: activeArchPage === "inbox" && !activeDeptId, fn: () => openArchPage("inbox", "") });
       entries.push({ label: "Départements", icon: "folder", active: activeArchPage === "depts", fn: () => openArchPage("depts", "") });
       allDepts.forEach(d => {
-        const cnt = allArchFiles.filter(f => f.deptId === d.id).length;
+        const cnt = (filesByDept[d.id] || []).length;
         entries.push({ label: d.name, icon: "folder", count: cnt, active: activeArchPage === "inbox" && activeDeptId === d.id, fn: () => openArchPage("inbox", d.id, d.name) });
       });
       entries.push({ label: "Statistiques", icon: "stats", active: activeArchPage === "stats", fn: () => openArchPage("stats", "") });
       entries.push({ label: "Rapport", icon: "report", active: activeArchPage === "report", fn: () => openArchPage("report", "") });
       entries.push({ label: "Synchro", icon: "sync", active: activeArchPage === "sync", fn: () => openArchPage("sync", "") });
+      entries.push({ label: "Paramètres", icon: "settings", active: activeArchPage === "settings", fn: () => openArchPage("settings", "") });
     }
 
     entries.forEach(item => {
@@ -727,32 +739,64 @@
     updateBreadcrumb();
   };
 
-  window.openArchPage = (page, deptId = "", deptName = "") => {
+  window.openArchPage = (page, deptId = "", deptName = "", pushHist = true) => {
+    if (pushHist && (page !== activeArchPage || deptId !== activeDeptId)) {
+      navHistory.push({ page: activeArchPage, deptId: activeDeptId, deptName: activeDeptName });
+    }
     activeArchPage = page;
-    const map = { dashboard: "pageDashboard", inbox: "pageInbox", depts: "pageDepts", stats: "pageStats", report: "pageReport", sync: "pageSync" };
+    const map = {
+      dashboard: "pageDashboard",
+      inbox: "pageInbox",
+      depts: "pageDepts",
+      stats: "pageStats",
+      report: "pageReport",
+      sync: "pageSync",
+      settings: "pageSettings"
+    };
     Object.values(map).forEach(id => document.getElementById(id).classList.add("hidden"));
     document.getElementById(map[page]).classList.remove("hidden");
 
     if (page === "inbox") {
       activeDeptId = deptId || "";
       activeDeptName = deptName || "";
-      document.getElementById("filterDept").value = activeDeptId;
-      document.getElementById("inboxTitle").textContent = activeDeptId ? `Département ${deptName}` : "Documents reçus";
-      setInboxListOpen(false);
-      renderArchivistFiles();
+      document.getElementById("inboxTitle").textContent = activeDeptId ? activeDeptName : "Documents reçus";
+      closeArchiveListPanel();
+      renderDeptMaquette();
+      renderDeptPie();
     }
     renderNav();
     updateBreadcrumb();
   };
 
-  function setInboxListOpen(open) {
-    inboxListOpen = open;
-    document.getElementById("inboxListPanel").classList.toggle("hidden", !open);
-    document.getElementById("btnToggleInboxList").textContent = open
-      ? "Masquer la liste des fichiers archivés"
-      : "Afficher la liste des fichiers archivés";
+  function closeArchiveListPanel() {
+    inboxListOpen = false;
+    deleteModeActive = false;
+    selectedFileKeys.clear();
+    document.getElementById("inboxListPanel").classList.add("hidden");
+    document.getElementById("deleteModeControls").classList.add("hidden");
+    document.getElementById("btnToggleDeleteMode").classList.remove("hidden");
   }
-  window.toggleInboxList = () => setInboxListOpen(!inboxListOpen);
+  window.closeArchiveListPanel = closeArchiveListPanel;
+
+  window.toggleDeptArchiveList = () => {
+    inboxListOpen = !inboxListOpen;
+    document.getElementById("inboxListPanel").classList.toggle("hidden", !inboxListOpen);
+    if (!inboxListOpen) {
+      deleteModeActive = false;
+      selectedFileKeys.clear();
+      document.getElementById("deleteModeControls").classList.add("hidden");
+      document.getElementById("btnToggleDeleteMode").classList.remove("hidden");
+    }
+    renderGroupedFiles();
+  };
+
+  window.enableDeleteMode = () => {
+    deleteModeActive = true;
+    selectedFileKeys.clear();
+    document.getElementById("btnToggleDeleteMode").classList.add("hidden");
+    document.getElementById("deleteModeControls").classList.remove("hidden");
+    renderGroupedFiles();
+  };
 
   // PWA
   let deferredPrompt = null;
@@ -776,7 +820,7 @@
     el.textContent = msg;
     el.classList.remove("hidden");
     clearTimeout(showAlert._t);
-    showAlert._t = setTimeout(() => el.classList.add("hidden"), 6000);
+    showAlert._t = setTimeout(() => el.classList.add("hidden"), 5500);
   }
   function showView(id) {
     ["viewLogin", "viewSuperAdmin", "viewArchivist", "viewDepartment"].forEach(v => {
@@ -789,13 +833,17 @@
     return (b / 1048576).toFixed(2) + " Mo";
   }
   function escapeAttr(s) { return String(s).replace(/'/g, "\\'"); }
+  function dateKeyFromIso(iso) {
+    if (!iso) return "Date inconnue";
+    const d = new Date(iso);
+    if (isNaN(d.getTime())) return "Date inconnue";
+    return d.toLocaleDateString("fr-FR", { year: "numeric", month: "2-digit", day: "2-digit" });
+  }
 
   // 2 indices auto
   function sanitizeSlug(str) {
-    return String(str || "")
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-zA-Z0-9._-]+/g, "_")
-      .replace(/^_+|_+$/g, "").slice(0, 48);
+    return String(str || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-zA-Z0-9._-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 48);
   }
   function extractTwoIndicesFromText(text) {
     const cleaned = String(text || "").replace(/\s+/g, " ").trim();
@@ -831,21 +879,23 @@
     return (parts.join("__") || sanitizeSlug(originalName.replace(/\.[^.]+$/, "")) || "document") + ext;
   }
 
-  // Routage
+  // Auth & Temps réel
   if (urlCompId && urlDeptId) {
     initDepartmentShortcut(urlCompId, urlDeptId);
   } else {
     auth.onAuthStateChanged(async (user) => {
+      cleanupListeners();
+      navHistory = [];
       if (!user) {
-        currentRole = null;
+        currentRole = null; currentUser = null;
         document.getElementById("btnLogout").classList.add("hidden");
         document.getElementById("roleBadge").classList.add("hidden");
+        document.getElementById("headerAvatar").classList.add("hidden");
         document.getElementById("userLabel").textContent = "";
-        renderNav();
-        updateBreadcrumb();
-        showView("viewLogin");
+        renderNav(); updateBreadcrumb(); showView("viewLogin");
         return;
       }
+      currentUser = user;
       document.getElementById("btnLogout").classList.remove("hidden");
       await routeUser(user);
     });
@@ -860,10 +910,18 @@
         document.getElementById("loginEmail").value.trim(),
         document.getElementById("loginPassword").value
       );
-    } catch (err) {
-      showAlert("Connexion impossible : " + err.message, "err");
-    }
+    } catch (err) { showAlert("Connexion impossible : " + err.message, "err"); }
   });
+
+  function renderAvatar(photoData, email) {
+    const av = document.getElementById("headerAvatar");
+    av.classList.remove("hidden");
+    if (photoData) {
+      av.innerHTML = `<img src="${photoData}" alt="Profil" style="width:100%;height:100%;border-radius:999px;object-fit:cover;" />`;
+    } else {
+      av.textContent = (email || "A").slice(0, 1).toUpperCase();
+    }
+  }
 
   async function routeUser(user) {
     const userRef = db.collection("users").doc(user.uid);
@@ -874,43 +932,101 @@
       profile = { role: "super_admin", email: user.email, createdAt: new Date().toISOString() };
       await userRef.set(profile);
     }
-    if (!profile) {
-      showAlert("Profil non autorisé.", "err");
-      await auth.signOut();
-      return;
-    }
+    if (!profile) { showAlert("Profil non autorisé.", "err"); await auth.signOut(); return; }
 
     const badge = document.getElementById("roleBadge");
     badge.classList.remove("hidden");
     document.getElementById("userLabel").textContent = user.email;
+    renderAvatar(profile.photoData || "", user.email);
 
     if (profile.role === "super_admin") {
       currentRole = "super_admin";
       badge.textContent = "Super Admin";
       openSaPage("list");
       showView("viewSuperAdmin");
-      loadCompanies();
+      db.collection("companies").orderBy("createdAt", "desc").onSnapshot(renderCompaniesSnap);
     } else if (profile.role === "archiviste") {
       currentRole = "archiviste";
       currentCompanyId = profile.companyId;
-      const compSnap = await db.collection("companies").doc(currentCompanyId).get();
-      if (!compSnap.exists || compSnap.data().status === "blocked") {
-        showAlert("Entreprise inactive ou bloquée.", "err");
-        await auth.signOut();
-        return;
-      }
-      const comp = compSnap.data();
       badge.textContent = "Archiviste";
-      document.getElementById("archCompTitle").textContent = comp.name;
-      const plan = comp.plan || "Essentiel";
-      document.getElementById("kpiPlan").textContent = plan;
-      const pBadge = document.getElementById("archPlanBadge");
-      pBadge.textContent = "Palier " + plan;
-      pBadge.className = "badge " + (plan === "Pro" ? "badge-pro" : plan === "Entreprise" ? "badge-ent" : "badge-green");
       showView("viewArchivist");
-      await syncAllArchivist();
-      openArchPage("dashboard", "");
+
+      companyListener = db.collection("companies").doc(currentCompanyId).onSnapshot((compSnap) => {
+        if (!compSnap.exists || compSnap.data().status === "blocked") {
+          showAlert("Entreprise inactive ou bloquée.", "err");
+          auth.signOut();
+          return;
+        }
+        const comp = compSnap.data();
+        document.getElementById("archCompTitle").textContent = comp.name;
+        const plan = comp.plan || "Essentiel";
+        document.getElementById("kpiPlan").textContent = plan;
+        const pBadge = document.getElementById("archPlanBadge");
+        pBadge.textContent = "Palier " + plan;
+        pBadge.className = "badge " + (plan === "Pro" ? "badge-pro" : plan === "Entreprise" ? "badge-ent" : "badge-green");
+      });
+
+      startRealtimeDepartments();
+      openArchPage("dashboard", "", "", false);
     }
+  }
+
+  function startRealtimeDepartments() {
+    deptListeners.forEach(u => u());
+    deptListeners = [];
+
+    const unsubDepts = db.collection("companies").doc(currentCompanyId)
+      .collection("departments").orderBy("createdAt", "asc")
+      .onSnapshot((snap) => {
+        const nextDepts = [];
+        snap.forEach(doc => nextDepts.push({ id: doc.id, ...doc.data() }));
+        allDepts = nextDepts;
+
+        // Nettoyer les listeners de départements supprimés
+        deptListeners.slice(1).forEach(u => u());
+        deptListeners = [unsubDepts];
+
+        // Garder uniquement les fichiers des départements existants
+        const validIds = new Set(allDepts.map(d => d.id));
+        Object.keys(filesByDept).forEach(id => { if (!validIds.has(id)) delete filesByDept[id]; });
+
+        allDepts.forEach(d => {
+          const unsubFiles = db.collection("companies").doc(currentCompanyId)
+            .collection("departments").doc(d.id).collection("files")
+            .orderBy("uploadedAt", "desc")
+            .onSnapshot((fSnap) => {
+              filesByDept[d.id] = fSnap.docs.map(doc => ({ id: doc.id, deptId: d.id, deptName: d.name, ...doc.data() }));
+              recomputeAndRenderAll();
+            });
+          deptListeners.push(unsubFiles);
+        });
+
+        renderDepartmentsList();
+        renderSettingsDepts();
+        recomputeAndRenderAll();
+      });
+    deptListeners.push(unsubDepts);
+  }
+
+  function recomputeAndRenderAll() {
+    allArchFiles = [];
+    let totalBytes = 0;
+    allDepts.forEach(d => {
+      const list = filesByDept[d.id] || [];
+      list.forEach(f => { totalBytes += f.size || 0; allArchFiles.push(f); });
+    });
+    allArchFiles.sort((a, b) => (b.uploadedAt || "").localeCompare(a.uploadedAt || ""));
+
+    document.getElementById("kpiFiles").textContent = allArchFiles.length;
+    document.getElementById("kpiDepts").textContent = allDepts.length;
+    document.getElementById("kpiVolume").textContent = (totalBytes / 1048576).toFixed(1) + " Mo";
+    document.getElementById("syncMiniText").textContent = `Live · ${new Date().toLocaleTimeString("fr-FR")}`;
+
+    renderDashboard();
+    renderDeptMaquette();
+    renderDeptPie();
+    renderGroupedFiles();
+    renderNav();
   }
 
   // Super Admin
@@ -924,10 +1040,8 @@
       const cred = await secondaryAuth.createUserWithEmailAndPassword(email, pass);
       const archUid = cred.user.uid;
       await secondaryAuth.signOut();
-
       const compRef = await db.collection("companies").add({
-        name, plan, archivistEmail: email, archivistUid: archUid,
-        status: "active", createdAt: new Date().toISOString()
+        name, plan, archivistEmail: email, archivistUid: archUid, status: "active", createdAt: new Date().toISOString()
       });
       await db.collection("users").doc(archUid).set({
         role: "archiviste", email, companyId: compRef.id, createdAt: new Date().toISOString()
@@ -935,16 +1049,12 @@
       e.target.reset();
       showAlert(`Entreprise "${name}" créée.`, "ok");
       openSaPage("list");
-      loadCompanies();
-    } catch (err) {
-      showAlert("Erreur : " + err.message, "err");
-    }
+    } catch (err) { showAlert("Erreur : " + err.message, "err"); }
   });
 
-  async function loadCompanies() {
+  function renderCompaniesSnap(snap) {
     const tbody = document.getElementById("companiesTableBody");
     tbody.innerHTML = "";
-    const snap = await db.collection("companies").orderBy("createdAt", "desc").get();
     let total = 0, active = 0, blocked = 0;
     snap.forEach((doc) => {
       const c = doc.data();
@@ -968,73 +1078,54 @@
     document.getElementById("kpiBlockedCompanies").textContent = blocked;
   }
 
-  window.toggleCompany = async (id, status) => {
-    await db.collection("companies").doc(id).update({ status: status === "active" ? "blocked" : "active" });
-    loadCompanies();
-  };
+  window.toggleCompany = (id, status) => db.collection("companies").doc(id).update({ status: status === "active" ? "blocked" : "active" });
 
   window.deleteCompany = async (id) => {
-    if (!confirm("Supprimer définitivement cette entreprise et ses départements/archives ?")) return;
+    if (!confirm("Supprimer définitivement cette entreprise et ses archives ?")) return;
     const compRef = db.collection("companies").doc(id);
     const deptsSnap = await compRef.collection("departments").get();
     for (const d of deptsSnap.docs) {
       const filesSnap = await d.ref.collection("files").get();
       for (const f of filesSnap.docs) {
         const chunksSnap = await f.ref.collection("chunks").get();
-        for (const c of chunksSnap.docs) await c.ref.delete();
+        await Promise.all(chunksSnap.docs.map(c => c.ref.delete()));
         await f.ref.delete();
       }
-      const closuresSnap = await d.ref.collection("closures").get();
-      for (const cl of closuresSnap.docs) await cl.ref.delete();
       await d.ref.delete();
     }
     await compRef.delete();
-    showAlert("Entreprise et archives supprimées.", "ok");
-    loadCompanies();
+    showAlert("Entreprise supprimée.", "ok");
   };
 
-  // Archiviste
+  // Départements
   document.getElementById("formCreateDept").addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = document.getElementById("deptName").value.trim();
     const password = document.getElementById("deptPass").value;
     try {
       await db.collection("companies").doc(currentCompanyId).collection("departments").add({
-        name, password, createdAt: new Date().toISOString()
+        name, password, active: true, createdAt: new Date().toISOString()
       });
       e.target.reset();
       showAlert(`Département "${name}" créé.`, "ok");
-      await syncAllArchivist();
-    } catch (err) {
-      showAlert("Erreur : " + err.message, "err");
-    }
+    } catch (err) { showAlert("Erreur : " + err.message, "err"); }
   });
 
-  async function loadDepartments() {
+  function renderDepartmentsList() {
     const list = document.getElementById("deptsList");
-    const select = document.getElementById("filterDept");
     list.innerHTML = "";
-    select.innerHTML = `<option value="">Tous</option>`;
-    allDepts = [];
-
-    const snap = await db.collection("companies").doc(currentCompanyId).collection("departments").orderBy("createdAt", "asc").get();
-    snap.forEach((doc) => {
-      const d = { id: doc.id, ...doc.data() };
-      allDepts.push(d);
-
-      const opt = document.createElement("option");
-      opt.value = d.id;
-      opt.textContent = d.name;
-      select.appendChild(opt);
-
+    allDepts.forEach(d => {
       const shortcutUrl = `${window.location.origin}${window.location.pathname}?company=${currentCompanyId}&dept=${d.id}`;
       const div = document.createElement("div");
       div.style.cssText = "border:1px solid var(--border); border-radius:10px; padding:12px; background:var(--surface-2);";
       div.innerHTML = `
         <div class="row space-between">
-          <strong>${d.name}</strong>
           <div class="row">
-            <button class="btn-secondary btn-sm" onclick="openArchPage('inbox','${d.id}','${escapeAttr(d.name)}')">Voir archives</button>
+            <strong>${d.name}</strong>
+            <span class="badge ${d.active === false ? "badge-coral" : "badge-green"}">${d.active === false ? "Désactivé" : "Actif"}</span>
+          </div>
+          <div class="row">
+            <button class="btn-secondary btn-sm" onclick="openArchPage('inbox','${d.id}','${escapeAttr(d.name)}')">Ouvrir la page</button>
             <button class="btn-secondary btn-sm" onclick="copyText('${shortcutUrl}')">Copier le lien</button>
           </div>
         </div>
@@ -1042,72 +1133,25 @@
       `;
       list.appendChild(div);
     });
-    if (activeDeptId && allDepts.some(d => d.id === activeDeptId)) select.value = activeDeptId;
-    document.getElementById("kpiDepts").textContent = allDepts.length;
   }
 
-  window.copyText = async (txt) => {
-    await navigator.clipboard.writeText(txt);
-    showAlert("Lien raccourci copié.", "ok");
-  };
+  window.copyText = async (txt) => { await navigator.clipboard.writeText(txt); showAlert("Lien copié.", "ok"); };
 
-  window.syncAllArchivist = async () => {
-    await loadDepartments();
-    allArchFiles = [];
-    let totalBytes = 0;
-    for (const d of allDepts) {
-      const snap = await db.collection("companies").doc(currentCompanyId)
-        .collection("departments").doc(d.id).collection("files")
-        .orderBy("uploadedAt", "desc").get();
-      snap.forEach((doc) => {
-        const data = doc.data();
-        totalBytes += data.size || 0;
-        allArchFiles.push({ id: doc.id, deptId: d.id, deptName: d.name, ...data });
-      });
-    }
-    document.getElementById("kpiFiles").textContent = allArchFiles.length;
-    document.getElementById("kpiVolume").textContent = (totalBytes / 1048576).toFixed(1) + " Mo";
-    const timeStr = `Synchro : ${new Date().toLocaleTimeString("fr-FR")}`;
-    document.getElementById("syncMiniText").textContent = timeStr;
-    document.getElementById("syncStatusText").textContent = `Dernière synchronisation : ${new Date().toLocaleTimeString("fr-FR")} (${allArchFiles.length} document(s))`;
-    renderDashboardAndStats();
-    renderArchivistFiles();
-    renderNav();
-  };
-
-  function drawAreaChart() {
-    const svg = document.getElementById("areaChartSvg");
-    const buckets = [0, 0, 0, 0, 0, 0, 0];
-    const now = Date.now();
-    allArchFiles.forEach(f => {
-      const t = f.uploadedAt ? new Date(f.uploadedAt).getTime() : now;
-      const diffDays = Math.floor((now - t) / 86400000);
-      if (diffDays >= 0 && diffDays < 7) buckets[6 - diffDays]++;
-    });
-    const maxV = Math.max(1, ...buckets);
-    const pts = buckets.map((v, i) => {
-      const x = 10 + (i * 340) / 6;
-      const y = 100 - (v / maxV) * 78;
-      return `${x},${y}`;
-    });
-    const areaD = `M 10,106 L ${pts.join(" L ")} L 350,106 Z`;
-    svg.innerHTML = `
-      <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#15803d" stop-opacity="0.32"/><stop offset="100%" stop-color="#15803d" stop-opacity="0.02"/></linearGradient></defs>
-      <path d="${areaD}" fill="url(#gArea)"/>
-      <polyline fill="none" stroke="#15803d" stroke-width="2.5" points="${pts.join(" ")}"/>
-    `;
-  }
-
+  // Graphiques SVG fiables (dont 100% d'un seul département)
   function drawPie(svgId, legendId, counts, total) {
-    const pieSvg = document.getElementById(svgId);
+    const svg = document.getElementById(svgId);
     const legend = document.getElementById(legendId);
-    pieSvg.innerHTML = "";
+    if (!svg || !legend) return;
+    svg.innerHTML = "";
     legend.innerHTML = "";
-    const cx = 90, cy = 90, r = 68;
+    const cx = 90, cy = 90, r = 64;
+
     if (!total) {
-      pieSvg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="24"/>`;
+      svg.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="22"/>
+        <text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="16" font-weight="800" fill="#64748b">0</text>`;
       return;
     }
+
     let acc = 0;
     counts.forEach(item => {
       const pct = Math.round((item.count / total) * 100);
@@ -1116,6 +1160,10 @@
       legend.appendChild(leg);
 
       if (!item.count) return;
+      if (item.count === total) {
+        svg.innerHTML += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${item.color}" stroke-width="24"/>`;
+        return;
+      }
       const frac = item.count / total;
       const start = acc * 2 * Math.PI - Math.PI / 2;
       acc += frac;
@@ -1123,18 +1171,56 @@
       const x1 = cx + r * Math.cos(start), y1 = cy + r * Math.sin(start);
       const x2 = cx + r * Math.cos(end), y2 = cy + r * Math.sin(end);
       const large = frac > 0.5 ? 1 : 0;
-      pieSvg.innerHTML += `<path d="M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z" fill="${item.color}" stroke="#fff" stroke-width="1.5"/>`;
+      const d = `M ${cx} ${cy} L ${x1} ${y1} A ${r} ${r} 0 ${large} 1 ${x2} ${y2} Z`;
+      svg.innerHTML += `<path d="${d}" fill="${item.color}" stroke="#fff" stroke-width="1.5"/>`;
     });
-    pieSvg.innerHTML += `<circle cx="${cx}" cy="${cy}" r="34" fill="#fff"/><text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="16" font-weight="800" fill="#0f172a">${total}</text>`;
+    svg.innerHTML += `<circle cx="${cx}" cy="${cy}" r="36" fill="#fff"/>
+      <text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="18" font-weight="800" fill="#0f172a">${total}</text>`;
   }
 
-  function renderDashboardAndStats() {
+  function drawAreaChart() {
+    const svg = document.getElementById("areaChartSvg");
+    const buckets = [0, 0, 0, 0, 0, 0, 0];
+    const now = Date.now();
+    allArchFiles.forEach(f => {
+      const t = f.uploadedAt ? new Date(f.uploadedAt).getTime() : now;
+      const diff = Math.floor((now - t) / 86400000);
+      if (diff >= 0 && diff < 7) buckets[6 - diff]++;
+    });
+    const maxV = Math.max(1, ...buckets);
+    const pts = buckets.map((v, i) => `${12 + (i * 336) / 6},${118 - (v / maxV) * 96}`);
+    svg.innerHTML = `
+      <defs><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#15803d" stop-opacity="0.32"/><stop offset="100%" stop-color="#15803d" stop-opacity="0.02"/></linearGradient></defs>
+      <path d="M 12,126 L ${pts.join(" L ")} L 348,126 Z" fill="url(#gArea)"/>
+      <polyline fill="none" stroke="#15803d" stroke-width="2.5" points="${pts.join(" ")}"/>
+    `;
+  }
+
+  function renderDashboard() {
     const total = allArchFiles.length;
     const counts = allDepts.map((d, i) => ({
       name: d.name,
-      count: allArchFiles.filter(f => f.deptId === d.id).length,
+      count: (filesByDept[d.id] || []).length,
       color: CHART_COLORS[i % CHART_COLORS.length]
     }));
+
+    // Cartes départements sur le tableau de bord (avec flèche ->)
+    const deptCards = document.getElementById("dashDeptCards");
+    deptCards.innerHTML = "";
+    allDepts.forEach((d, i) => {
+      const list = filesByDept[d.id] || [];
+      const bytes = list.reduce((s, f) => s + (f.size || 0), 0);
+      const color = CHART_COLORS[i % CHART_COLORS.length];
+      const card = document.createElement("div");
+      card.className = "kpi-card clickable";
+      card.onclick = () => openArchPage("inbox", d.id, d.name);
+      card.innerHTML = `
+        <div class="kpi-top"><span class="muted">${d.name}</span><span class="kpi-icon" style="background:${color}18; color:${color};">→</span></div>
+        <div class="kpi-num" style="color:${color};">${list.length}</div>
+        <div class="kpi-sub"><span>${(bytes / 1048576).toFixed(1)} Mo</span><span>Ouvrir →</span></div>
+      `;
+      deptCards.appendChild(card);
+    });
 
     drawAreaChart();
     drawPie("dashPieSvg", "dashPieLegend", counts, total);
@@ -1142,11 +1228,11 @@
 
     const flux = document.getElementById("fluxList");
     flux.innerHTML = "";
-    allDepts.slice(0, 4).forEach(d => {
-      const cnt = allArchFiles.filter(f => f.deptId === d.id).length;
+    allDepts.forEach(d => {
+      const cnt = (filesByDept[d.id] || []).length;
       const div = document.createElement("div");
       div.className = "flux-item";
-      div.innerHTML = `<div><strong>${d.name}</strong><div class="muted">${cnt} fichier(s)</div></div><span class="badge badge-green">Connecté</span>`;
+      div.innerHTML = `<div><strong>${d.name}</strong><div class="muted">${cnt} fichier(s)</div></div><span class="badge ${d.active === false ? "badge-coral" : "badge-green"}">${d.active === false ? "Désactivé" : "Connecté"}</span>`;
       flux.appendChild(div);
     });
 
@@ -1157,123 +1243,218 @@
       const tr = document.createElement("tr");
       tr.innerHTML = `
         <td><span class="legend-dot" style="background:${item.color};"></span><strong>${item.name}</strong></td>
-        <td>${item.count}</td>
-        <td>${pct}%</td>
+        <td>${item.count}</td><td>${pct}%</td>
         <td><div class="mini-bar-track"><div class="mini-bar-fill" style="width:${item.count ? Math.max(pct, 6) : 0}%; background:${item.color};"></div></div></td>
       `;
       tbody.appendChild(tr);
     });
 
-    const recentBody = document.getElementById("dashRecentBody");
-    recentBody.innerHTML = "";
-    allArchFiles.slice(0, 6).forEach(f => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><strong>${f.archiveName || f.fileName}</strong></td>
-        <td><span class="badge badge-blue">${f.deptName}</span></td>
-        <td>${f.agentName || "-"}</td>
-      `;
-      recentBody.appendChild(tr);
-    });
-
     const agents = new Set(allArchFiles.map(f => f.agentName).filter(Boolean));
-    document.getElementById("dashRecapText").textContent =
-      `Récapitulatif global : ${total} document(s) · ${allDepts.length} département(s) · ${agents.size} agent(s).`;
-    document.getElementById("reportSummaryText").textContent =
-      `Total : ${total} document(s) archivé(s) sur ${allDepts.length} département(s) · ${agents.size} agent(s) actif(s).`;
+    document.getElementById("dashRecapText").textContent = `Récapitulatif global : ${total} document(s) · ${allDepts.length} département(s) · ${agents.size} agent(s).`;
+    document.getElementById("reportSummaryText").textContent = `Total : ${total} document(s) archivé(s) sur ${allDepts.length} département(s) · ${agents.size} agent(s).`;
   }
 
-  window.exportReportCsv = () => {
-    const rows = [["Nom archive", "Nom original", "Departement", "Agent", "Indices", "Taille octets"]];
-    allArchFiles.forEach(f => {
-      rows.push([f.archiveName || f.fileName, f.fileName, f.deptName, f.agentName || "", f.indices || "", f.size || 0]);
+  function renderDeptMaquette() {
+    const row = document.getElementById("deptMaquetteRow");
+    if (!row) return;
+    const deptObj = allDepts.find(d => d.id === activeDeptId);
+    const pill = document.getElementById("deptStatusPill");
+    if (pill) {
+      const isOff = deptObj && deptObj.active === false;
+      pill.className = "live-pill " + (isOff ? "badge-coral" : "");
+      pill.innerHTML = `<span class="live-dot" style="background:${isOff ? "#dc2626" : "#16a34a"};"></span>${isOff ? "Désactivé" : "Actif"}`;
+    }
+
+    const list = activeDeptId ? (filesByDept[activeDeptId] || []) : allArchFiles;
+    const bytes = list.reduce((s, f) => s + (f.size || 0), 0);
+    const datesCount = new Set(list.map(f => dateKeyFromIso(f.uploadedAt))).size;
+
+    row.innerHTML = `
+      <div class="kpi-card clickable" onclick="toggleDeptArchiveList()">
+        <div class="kpi-top"><span class="muted">Documents</span><span class="kpi-icon badge-green">📄</span></div>
+        <div class="kpi-num" style="color:var(--green-dark);">${list.length}</div>
+        <div class="kpi-sub"><span>Cliquer pour liste</span><span>${inboxListOpen ? "▲" : "▼"}</span></div>
+      </div>
+      <div class="kpi-card clickable" onclick="toggleDeptArchiveList()">
+        <div class="kpi-top"><span class="muted">Jours d'arrivée</span><span class="kpi-icon badge-coral">📅</span></div>
+        <div class="kpi-num" style="color:var(--coral);">${datesCount}</div>
+        <div class="kpi-sub"><span>Groupé par date</span></div>
+      </div>
+      <div class="kpi-card clickable" onclick="toggleDeptArchiveList()">
+        <div class="kpi-top"><span class="muted">Volume</span><span class="kpi-icon badge-blue">💾</span></div>
+        <div class="kpi-num" style="color:var(--blue);">${(bytes / 1048576).toFixed(1)} Mo</div>
+        <div class="kpi-sub"><span>Stockage</span></div>
+      </div>
+      <div class="kpi-card clickable" onclick="toggleDeptArchiveList()">
+        <div class="kpi-top"><span class="muted">Action</span><span class="kpi-icon badge-amber">☰</span></div>
+        <div class="kpi-num" style="color:var(--amber); font-size:1.15rem;">${inboxListOpen ? "Ouverte" : "Masquée"}</div>
+        <div class="kpi-sub"><span>Tri & suppression</span></div>
+      </div>
+    `;
+  }
+
+  function renderDeptPie() {
+    const list = activeDeptId ? (filesByDept[activeDeptId] || []) : allArchFiles;
+    const byType = { PDF: 0, Images: 0, Autres: 0 };
+    list.forEach(f => {
+      const m = (f.mimeType || "").toLowerCase();
+      if (m.includes("pdf") || (f.fileName || "").toLowerCase().endsWith(".pdf")) byType.PDF++;
+      else if (m.startsWith("image/")) byType.Images++;
+      else byType.Autres++;
     });
-    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "rapport_archidoc.csv";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+    const counts = [
+      { name: "PDF", count: byType.PDF, color: "#15803d" },
+      { name: "Images", count: byType.Images, color: "#2563eb" },
+      { name: "Autres", count: byType.Autres, color: "#d97706" }
+    ];
+    drawPie("deptPieSvg", "deptPieLegend", counts, list.length);
+  }
 
-  window.renderArchivistFiles = () => {
-    const fDept = document.getElementById("filterDept").value;
-    const fExt = document.getElementById("filterExt").value;
-    const fSort = document.getElementById("filterSort").value;
-    const fSearch = document.getElementById("filterSearch").value.toLowerCase();
-    const tbody = document.getElementById("archFilesBody");
-    tbody.innerHTML = "";
+  function renderGroupedFiles() {
+    if (!inboxListOpen) return;
+    const q = (document.getElementById("filterSearch").value || "").toLowerCase();
+    const base = activeDeptId ? (filesByDept[activeDeptId] || []) : allArchFiles;
+    const filtered = base.filter(f => !q || `${f.archiveName || ""} ${f.fileName} ${f.agentName || ""} ${f.indices || ""} ${f.deptName}`.toLowerCase().includes(q));
 
-    let filtered = allArchFiles
-      .filter(f => !fDept || f.deptId === fDept)
-      .filter(f => {
-        if (!fExt) return true;
-        const mime = (f.mimeType || "").toLowerCase();
-        if (fExt === "pdf") return mime.includes("pdf") || f.fileName.toLowerCase().endsWith(".pdf");
-        if (fExt === "img") return mime.startsWith("image/");
-        return mime.startsWith("text/") || /\.(csv|txt|json)$/i.test(f.fileName);
-      })
-      .filter(f => !fSearch || `${f.archiveName || ""} ${f.fileName} ${f.agentName || ""} ${f.indices || ""} ${f.deptName}`.toLowerCase().includes(fSearch));
+    document.getElementById("inboxCountHint").textContent = `${filtered.length} fichier(s) classé(s) par date d'arrivée.`;
 
-    if (fSort === "asc") filtered = [...filtered].reverse();
-
-    document.getElementById("inboxCountHint").textContent =
-      `${filtered.length} fichier(s) — cliquez sur le bouton pour ouvrir/fermer la liste.`;
-
+    const groups = new Map();
     filtered.forEach(f => {
-      const displayName = f.archiveName || f.fileName;
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td><input type="checkbox" style="width:auto; margin-right:6px;" /><strong>${displayName}</strong><br><span class="muted">${f.fileName} · ${formatBytes(f.size || 0)}</span></td>
-        <td><span class="badge badge-blue">${f.deptName}</span></td>
-        <td>${f.agentName || "-"}</td>
-        <td><span class="badge badge-amber">${f.indices || "-"}</span></td>
-        <td class="row">
-          <button class="btn-secondary btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(displayName)}','${f.mimeType || ""}',false)">Aperçu</button>
-          <button class="btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(displayName)}','${f.mimeType || ""}',true)">Imprimer</button>
-          <button class="btn-danger btn-sm" onclick="deleteArchivedFile('${f.deptId}','${f.id}')">Supprimer définitivement</button>
-        </td>
-      `;
-      tbody.appendChild(tr);
+      const dk = dateKeyFromIso(f.uploadedAt);
+      if (!groups.has(dk)) groups.set(dk, []);
+      groups.get(dk).push(f);
     });
+
+    const container = document.getElementById("groupedFilesContainer");
+    container.innerHTML = "";
+
+    if (!groups.size) {
+      container.innerHTML = `<p class="muted">Aucun fichier à afficher.</p>`;
+      return;
+    }
+
+    groups.forEach((items, dateLabel) => {
+      const keysInDate = items.map(f => `${f.deptId}::${f.id}`);
+      const allDateChecked = keysInDate.length > 0 && keysInDate.every(k => selectedFileKeys.has(k));
+
+      const box = document.createElement("div");
+      box.className = "date-group";
+      box.innerHTML = `
+        <div class="date-group-head">
+          <div class="row" style="gap:8px;">
+            ${deleteModeActive ? `<input type="checkbox" style="width:auto;" ${allDateChecked ? "checked" : ""} onchange="toggleDateSelection('${escapeAttr(dateLabel)}', this.checked)" />` : ""}
+            <span>📅 ${dateLabel}</span>
+            <span class="badge badge-blue">${items.length}</span>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table style="margin:0;">
+            <tbody>
+              ${items.map(f => {
+                const key = `${f.deptId}::${f.id}`;
+                const checked = selectedFileKeys.has(key);
+                const displayName = f.archiveName || f.fileName;
+                return `
+                  <tr>
+                    ${deleteModeActive ? `<td style="width:36px;"><input type="checkbox" style="width:auto;" ${checked ? "checked" : ""} onchange="toggleFileSelection('${escapeAttr(key)}', this.checked)" /></td>` : ""}
+                    <td><strong>${displayName}</strong><br><span class="muted">${f.deptName} · ${f.agentName || "-"} · ${formatBytes(f.size || 0)}</span></td>
+                    <td><span class="badge badge-amber">${f.indices || "-"}</span></td>
+                    <td class="row">
+                      <button class="btn-secondary btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(displayName)}','${f.mimeType || ""}',false)">Aperçu</button>
+                      <button class="btn-sm" onclick="previewArchivedFile('${f.deptId}','${f.id}','${escapeAttr(displayName)}','${f.mimeType || ""}',true)">Imprimer</button>
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+      container.appendChild(box);
+    });
+  }
+
+  window.toggleFileSelection = (key, checked) => {
+    if (checked) selectedFileKeys.add(key); else selectedFileKeys.delete(key);
   };
+
+  window.toggleDateSelection = (dateLabel, checked) => {
+    const base = activeDeptId ? (filesByDept[activeDeptId] || []) : allArchFiles;
+    base.filter(f => dateKeyFromIso(f.uploadedAt) === dateLabel).forEach(f => {
+      const key = `${f.deptId}::${f.id}`;
+      if (checked) selectedFileKeys.add(key); else selectedFileKeys.delete(key);
+    });
+    renderGroupedFiles();
+  };
+
+  window.confirmDeleteSelected = async () => {
+    if (!selectedFileKeys.size) { showAlert("Cochez au moins un fichier ou une date.", "warn"); return; }
+    if (!confirm(`Supprimer définitivement ${selectedFileKeys.size} fichier(s) ?`)) return;
+    for (const key of Array.from(selectedFileKeys)) {
+      const [deptId, fileId] = key.split("::");
+      const fRef = db.collection("companies").doc(currentCompanyId).collection("departments").doc(deptId).collection("files").doc(fileId);
+      const chunksSnap = await fRef.collection("chunks").get();
+      await Promise.all(chunksSnap.docs.map(c => c.ref.delete()));
+      await fRef.delete();
+    }
+    showAlert(`${selectedFileKeys.size} fichier(s) supprimé(s).`, "ok");
+    closeArchiveListPanel();
+  };
+
+  // Aperçu corrigé (base64 nettoyé + fallback data URI + téléchargement)
+  function cleanBase64(raw) {
+    let s = String(raw || "").trim();
+    const idx = s.indexOf("base64,");
+    if (idx !== -1) s = s.slice(idx + 7);
+    return s.replace(/[^A-Za-z0-9+/=]/g, "");
+  }
 
   async function buildBlobFromChunks(deptId, fileId, mimeType) {
     const chunksSnap = await db.collection("companies").doc(currentCompanyId)
       .collection("departments").doc(deptId).collection("files").doc(fileId)
       .collection("chunks").orderBy("index", "asc").get();
-    let fullBase64 = "";
-    chunksSnap.forEach(c => { fullBase64 += c.data().data; });
-    const byteChars = atob(fullBase64);
-    const byteNums = new Array(byteChars.length);
-    for (let i = 0; i < byteChars.length; i++) byteNums[i] = byteChars.charCodeAt(i);
-    return new Blob([new Uint8Array(byteNums)], { type: mimeType || "application/octet-stream" });
+    const base64 = cleanBase64(chunksSnap.docs.map(c => c.data().data || "").join(""));
+    const byteChars = atob(base64);
+    const bytes = new Uint8Array(byteChars.length);
+    for (let i = 0; i < byteChars.length; i++) bytes[i] = byteChars.charCodeAt(i);
+    return new Blob([bytes], { type: mimeType || "application/octet-stream" });
   }
 
   function openPreviewBlob(blob, fileName, mimeType, showPrint, autoPrint) {
     if (currentPreviewUrl) URL.revokeObjectURL(currentPreviewUrl);
     currentPreviewUrl = URL.createObjectURL(blob);
     document.getElementById("previewTitle").textContent = fileName;
+    const dl = document.getElementById("btnDownloadPreview");
+    dl.href = currentPreviewUrl;
+    dl.download = fileName;
     document.getElementById("btnModalPrint").classList.toggle("hidden", !showPrint);
+
     const body = document.getElementById("previewBody");
-    if ((mimeType || "").startsWith("image/")) {
+    const m = (mimeType || "").toLowerCase();
+    if (m.startsWith("image/")) {
       body.innerHTML = `<img id="previewFrame" src="${currentPreviewUrl}" alt="${fileName}" />`;
-    } else {
+    } else if (m.includes("pdf") || fileName.toLowerCase().endsWith(".pdf")) {
       body.innerHTML = `<iframe id="previewFrame" src="${currentPreviewUrl}"></iframe>`;
+    } else {
+      const reader = new FileReader();
+      reader.onload = () => {
+        const txt = String(reader.result || "").slice(0, 12000);
+        body.innerHTML = `<pre style="color:#f8fafc; white-space:pre-wrap; width:100%; padding:12px;">${txt.replace(/</g, "&lt;")}</pre>`;
+      };
+      reader.readAsText(blob);
     }
     document.getElementById("previewModal").classList.remove("hidden");
-    if (autoPrint) setTimeout(() => printPreview(), 500);
+    if (autoPrint) setTimeout(() => printPreview(), 600);
   }
 
   window.previewArchivedFile = async (deptId, fileId, fileName, mimeType, autoPrint) => {
     try {
       showAlert("Chargement du document...", "info");
       const blob = await buildBlobFromChunks(deptId, fileId, mimeType);
+      if (!blob.size) { showAlert("Fichier vide ou morceaux manquants.", "warn"); return; }
       openPreviewBlob(blob, fileName, mimeType, true, autoPrint);
     } catch (err) {
-      showAlert("Erreur aperçu : " + err.message, "err");
+      showAlert("Impossible d'afficher l'aperçu : " + err.message, "err");
     }
   };
 
@@ -1286,39 +1467,86 @@
   window.printPreview = () => {
     try {
       const frame = document.getElementById("previewFrame");
-      if (frame && frame.tagName === "IFRAME" && frame.contentWindow) {
-        frame.contentWindow.focus();
-        frame.contentWindow.print();
-        return;
-      }
+      if (frame && frame.tagName === "IFRAME" && frame.contentWindow) { frame.contentWindow.focus(); frame.contentWindow.print(); return; }
     } catch (_) {}
-    if (currentPreviewUrl) {
-      const w = window.open(currentPreviewUrl, "_blank");
-      if (w) setTimeout(() => w.print(), 400);
-    }
+    if (currentPreviewUrl) { const w = window.open(currentPreviewUrl, "_blank"); if (w) setTimeout(() => w.print(), 400); }
   };
 
   window.closePreview = () => {
     document.getElementById("previewModal").classList.add("hidden");
     document.getElementById("previewBody").innerHTML = "";
-    if (currentPreviewUrl) {
-      URL.revokeObjectURL(currentPreviewUrl);
-      currentPreviewUrl = null;
-    }
+    if (currentPreviewUrl) { URL.revokeObjectURL(currentPreviewUrl); currentPreviewUrl = null; }
   };
 
-  window.deleteArchivedFile = async (deptId, fileId) => {
-    if (!confirm("Supprimer définitivement ce fichier et ses morceaux ?")) return;
-    const fRef = db.collection("companies").doc(currentCompanyId)
-      .collection("departments").doc(deptId).collection("files").doc(fileId);
-    const chunksSnap = await fRef.collection("chunks").get();
-    for (const c of chunksSnap.docs) await c.ref.delete();
-    await fRef.delete();
-    showAlert("Fichier supprimé définitivement.", "ok");
-    await syncAllArchivist();
+  // Paramètres
+  window.updateProfilePhoto = async (input) => {
+    const file = input.files && input.files[0];
+    if (!file || !currentUser) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      await db.collection("users").doc(currentUser.uid).set({ photoData: reader.result }, { merge: true });
+      renderAvatar(reader.result, currentUser.email);
+      showAlert("Photo de profil mise à jour.", "ok");
+    };
+    reader.readAsDataURL(file);
   };
 
-  // Département
+  window.updateAccountPassword = async () => {
+    const pass = document.getElementById("newAccountPass").value;
+    if (!pass || pass.length < 6) { showAlert("6 caractères minimum.", "warn"); return; }
+    try {
+      await currentUser.updatePassword(pass);
+      document.getElementById("newAccountPass").value = "";
+      showAlert("Mot de passe du compte mis à jour.", "ok");
+    } catch (err) { showAlert("Reconnexion requise : " + err.message, "err"); }
+  };
+
+  function renderSettingsDepts() {
+    const list = document.getElementById("settingsDeptsList");
+    if (!list) return;
+    list.innerHTML = "";
+    allDepts.forEach(d => {
+      const isActive = d.active !== false;
+      const div = document.createElement("div");
+      div.style.cssText = "border:1px solid var(--border); border-radius:10px; padding:12px; background:var(--surface-2);";
+      div.innerHTML = `
+        <div class="row space-between">
+          <strong>${d.name}</strong>
+          <button class="btn-secondary btn-sm" onclick="toggleDeptActive('${d.id}', ${!isActive})">${isActive ? "Désactiver" : "Réactiver"}</button>
+        </div>
+        <div class="row mt">
+          <input type="password" id="deptPass_${d.id}" placeholder="Nouveau mot de passe du département" style="max-width:260px;" />
+          <button class="btn-sm" onclick="saveDeptPass('${d.id}')">Changer le mot de passe</button>
+        </div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  window.toggleDeptActive = async (deptId, nextActive) => {
+    await db.collection("companies").doc(currentCompanyId).collection("departments").doc(deptId).update({ active: nextActive });
+    showAlert(nextActive ? "Département réactivé." : "Département désactivé.", "ok");
+  };
+
+  window.saveDeptPass = async (deptId) => {
+    const val = document.getElementById(`deptPass_${deptId}`).value;
+    if (!val || val.length < 4) { showAlert("4 caractères minimum.", "warn"); return; }
+    await db.collection("companies").doc(currentCompanyId).collection("departments").doc(deptId).update({ password: val });
+    document.getElementById(`deptPass_${deptId}`).value = "";
+    showAlert("Mot de passe du département mis à jour.", "ok");
+  };
+
+  window.exportReportCsv = () => {
+    const rows = [["Nom archive", "Nom original", "Departement", "Agent", "Indices", "Taille octets", "Date"]];
+    allArchFiles.forEach(f => rows.push([f.archiveName || f.fileName, f.fileName, f.deptName, f.agentName || "", f.indices || "", f.size || 0, f.uploadedAt || ""]));
+    const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = "rapport_archidoc.csv"; a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  // Département (raccourci web)
   async function initDepartmentShortcut(compId, deptId) {
     currentRole = "dept";
     showView("viewDepartment");
@@ -1332,14 +1560,13 @@
       const snap = await db.collection("companies").doc(compId).collection("departments").doc(deptId).get();
       if (!snap.exists) { showAlert("Lien de département invalide.", "err"); return; }
       activeDeptData = { id: deptId, companyId: compId, ...snap.data() };
+      if (activeDeptData.active === false) { showAlert("Ce département est désactivé.", "err"); return; }
       badge.textContent = `Département ${activeDeptData.name}`;
       document.getElementById("authDeptName").value = activeDeptData.name;
       document.getElementById("deptWorkspaceTitle").textContent = activeDeptData.name;
       updateBreadcrumb();
       if (localStorage.getItem(`archidoc_dept_${deptId}`) === "ok") unlockDept();
-    } catch (err) {
-      showAlert("Erreur : " + err.message, "err");
-    }
+    } catch (err) { showAlert("Erreur : " + err.message, "err"); }
   }
 
   document.getElementById("formDeptAuth").addEventListener("submit", (e) => {
@@ -1347,22 +1574,11 @@
     if (document.getElementById("authDeptPass").value === activeDeptData.password) {
       localStorage.setItem(`archidoc_dept_${activeDeptData.id}`, "ok");
       unlockDept();
-    } else {
-      showAlert("Mot de passe incorrect.", "err");
-    }
+    } else { showAlert("Mot de passe incorrect.", "err"); }
   });
 
-  function unlockDept() {
-    document.getElementById("deptAuthCard").classList.add("hidden");
-    document.getElementById("deptWorkspace").classList.remove("hidden");
-  }
-
-  window.logoutDept = () => {
-    if (activeDeptData) localStorage.removeItem(`archidoc_dept_${activeDeptData.id}`);
-    pickedEntries = [];
-    document.getElementById("deptWorkspace").classList.add("hidden");
-    document.getElementById("deptAuthCard").classList.remove("hidden");
-  };
+  function unlockDept() { document.getElementById("deptAuthCard").classList.add("hidden"); document.getElementById("deptWorkspace").classList.remove("hidden"); }
+  window.logoutDept = () => { if (activeDeptData) localStorage.removeItem(`archidoc_dept_${activeDeptData.id}`); pickedEntries = []; document.getElementById("deptWorkspace").classList.add("hidden"); document.getElementById("deptAuthCard").classList.remove("hidden"); };
 
   const filePickerInput = document.getElementById("filePickerInput");
   document.getElementById("btnPickFiles").addEventListener("click", () => filePickerInput.click());
@@ -1389,11 +1605,7 @@
 
   async function loadScriptOnce(src) {
     if (document.querySelector(`script[src="${src}"]`)) return;
-    await new Promise((resolve, reject) => {
-      const s = document.createElement("script");
-      s.src = src; s.onload = resolve; s.onerror = reject;
-      document.head.appendChild(s);
-    });
+    await new Promise((resolve, reject) => { const s = document.createElement("script"); s.src = src; s.onload = resolve; s.onerror = reject; document.head.appendChild(s); });
   }
 
   window.runSmartScanAll = async () => {
@@ -1427,23 +1639,16 @@
       }
       renderPickedFiles();
       showAlert("Extraction des indices terminée.", "ok");
-    } catch (err) {
-      showAlert("Scan partiel : " + err.message, "warn");
-    } finally {
-      btn.disabled = false;
-    }
+    } catch (err) { showAlert("Scan partiel : " + err.message, "warn"); }
+    finally { btn.disabled = false; }
   };
 
   window.renderPickedFiles = () => {
     const tbody = document.getElementById("pickedFilesBody");
     tbody.innerHTML = "";
-    if (!pickedEntries.length) {
-      tbody.innerHTML = `<tr><td colspan="5" class="muted" style="text-align:center;">Aucun fichier dans le lot.</td></tr>`;
-      return;
-    }
+    if (!pickedEntries.length) { tbody.innerHTML = `<tr><td colspan="5" class="muted" style="text-align:center;">Aucun fichier dans le lot.</td></tr>`; return; }
     const batchIndices = document.getElementById("batchIndices").value.trim();
     const deptName = activeDeptData?.name || "Dept";
-
     pickedEntries.forEach((item, idx) => {
       const tr = document.createElement("tr");
       const tdCheck = document.createElement("td");
@@ -1451,15 +1656,9 @@
       cb.type = "checkbox"; cb.style.width = "auto"; cb.checked = item.selected;
       cb.addEventListener("change", () => { item.selected = cb.checked; });
       tdCheck.appendChild(cb);
-
       const statusText = item.status === "ok" ? `<span class="status-ok">Archivé</span>` : item.status === "err" ? `<span class="status-err">Erreur</span>` : `<span class="status-wait">Prêt</span>`;
       const autoName = buildAutoArchiveName(item, deptName, batchIndices);
-      tr.innerHTML = `
-        <td><strong>${autoName}</strong><br><span class="muted">${item.file.name}${item.scannedIndices ? " · indices: " + item.scannedIndices : ""}</span></td>
-        <td>${formatBytes(item.file.size)}</td>
-        <td>${statusText}</td>
-        <td><button type="button" class="btn-secondary btn-sm" onclick="previewLocalFile(${idx})">Aperçu</button></td>
-      `;
+      tr.innerHTML = `<td><strong>${autoName}</strong><br><span class="muted">${item.file.name}${item.scannedIndices ? " · indices: " + item.scannedIndices : ""}</span></td><td>${formatBytes(item.file.size)}</td><td>${statusText}</td><td><button type="button" class="btn-secondary btn-sm" onclick="previewLocalFile(${idx})">Aperçu</button></td>`;
       tr.prepend(tdCheck);
       tbody.appendChild(tr);
     });
@@ -1470,7 +1669,7 @@
   function fileToBase64(file) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onload = () => resolve(reader.result.split(",")[1]);
+      reader.onload = () => resolve(String(reader.result || "").split(",")[1] || "");
       reader.onerror = reject;
       reader.readAsDataURL(file);
     });
@@ -1489,10 +1688,9 @@
     const txt = document.getElementById("progressText");
     wrap.classList.remove("hidden");
 
-    const deptRef = db.collection("companies").doc(activeDeptData.companyId)
-      .collection("departments").doc(activeDeptData.id);
-
+    const deptRef = db.collection("companies").doc(activeDeptData.companyId).collection("departments").doc(activeDeptData.id);
     let okCount = 0;
+
     for (let i = 0; i < targets.length; i++) {
       const item = targets[i];
       const archiveName = buildAutoArchiveName(item, activeDeptData.name, batchIndices);
@@ -1514,18 +1712,12 @@
       renderPickedFiles();
     }
 
-    await deptRef.collection("closures").add({
-      closedAt: new Date().toISOString(), agentName, batchIndices, fileCount: okCount,
-      status: okCount === targets.length ? "completed" : "partial"
-    });
-
     pickedEntries = pickedEntries.filter(e => e.status !== "ok");
     filePickerInput.value = "";
-    document.getElementById("pickedCountText").textContent =
-      pickedEntries.length ? `${pickedEntries.length} fichier(s) restant(s)` : "Lot archivé et envoyé chez l'archiviste.";
+    document.getElementById("pickedCountText").textContent = pickedEntries.length ? `${pickedEntries.length} fichier(s) restant(s)` : "Lot archivé en temps réel.";
     renderPickedFiles();
     txt.textContent = `${okCount} / ${targets.length} fichier(s) archivé(s).`;
-    showAlert(`${okCount} fichier(s) envoyé(s) dans la boîte de l'archiviste.`, "ok");
+    showAlert(`${okCount} fichier(s) envoyé(s).`, "ok");
     btn.disabled = false;
   });
 </script>
