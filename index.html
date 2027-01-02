@@ -544,6 +544,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-functions-compat.js"></script>
 
 <script>
   const firebaseConfig = {
@@ -558,6 +559,7 @@
   firebase.initializeApp(firebaseConfig);
   const auth = firebase.auth();
   const db = firebase.firestore();
+  const functions = firebase.functions();
   const secondaryApp = firebase.initializeApp(firebaseConfig, "Secondary");
   const secondaryAuth = secondaryApp.auth();
 
@@ -752,7 +754,7 @@
     showAlert("Pour installer Archidoc sur Android ou Windows : vérifiez que icon-192.png et icon-512.png sont déposés à côté de index.html sur GitHub, puis utilisez le menu du navigateur → Installer.", "info");
   };
 
-  function showAlert(msg, type = "info") { const el = document.getElementById("globalAlert"); el.className = `alert alert-${type}`; el.textContent = msg; el.classList.remove("hidden"); clearTimeout(showAlert._t); showAlert._t = setTimeout(() => el.classList.add("hidden"), 6000); }
+  function showAlert(msg, type = "info") { const el = document.getElementById("globalAlert"); el.className = `alert alert-${type}`; el.textContent = msg; el.classList.remove("hidden"); clearTimeout(showAlert._t); showAlert._t = setTimeout(() => el.classList.add("hidden"), 6500); }
   function showView(id) { ["viewSuperAdmin", "viewArchivist", "viewDepartment"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id)); }
   function formatBytes(b) { if (b < 1024) return b + " o"; if (b < 1048576) return (b / 1024).toFixed(1) + " Ko"; return (b / 1048576).toFixed(2) + " Mo"; }
   function escapeAttr(s) { return String(s).replace(/'/g, "\\'"); }
@@ -961,12 +963,27 @@
   document.getElementById("formCreateCompany").addEventListener("submit", async (e) => {
     e.preventDefault();
     try {
-      const cred = await secondaryAuth.createUserWithEmailAndPassword(document.getElementById("archEmail").value.trim(), document.getElementById("archPass").value);
+      const email = document.getElementById("archEmail").value.trim();
+      const pass = document.getElementById("archPass").value;
+      const cred = await secondaryAuth.createUserWithEmailAndPassword(email, pass);
       const uid = cred.user.uid; await secondaryAuth.signOut();
-      const compRef = await db.collection("companies").add({ name: document.getElementById("compName").value.trim(), plan: document.getElementById("compPlan").value, archivistEmail: document.getElementById("archEmail").value.trim(), archivistUid: uid, status: "active", createdAt: new Date().toISOString() });
-      await db.collection("users").doc(uid).set({ role: "archiviste", email: document.getElementById("archEmail").value.trim(), companyId: compRef.id, createdAt: new Date().toISOString() });
+      const compRef = await db.collection("companies").add({
+        name: document.getElementById("compName").value.trim(),
+        plan: document.getElementById("compPlan").value,
+        archivistEmail: email,
+        archivistUid: uid,
+        status: "active",
+        createdAt: new Date().toISOString()
+      });
+      await db.collection("users").doc(uid).set({ role: "archiviste", email, companyId: compRef.id, createdAt: new Date().toISOString() });
       e.target.reset(); showAlert("Entreprise créée.", "ok"); openSaPage("list");
-    } catch (err) { showAlert("Erreur : " + err.message, "err"); }
+    } catch (err) {
+      if (err.code === "auth/email-already-in-use") {
+        showAlert("Cet email existe déjà dans Firebase Auth. Supprimez-le dans Console Firebase > Authentication ou déployez la fonction deleteArchivistAuthUser.", "warn");
+      } else {
+        showAlert("Erreur : " + err.message, "err");
+      }
+    }
   });
 
   function renderCompaniesSnap(snap) {
@@ -1001,7 +1018,18 @@
       }
       await compRef.delete();
       localStorage.removeItem(CACHE_KEY);
-      showAlert("Entreprise et toutes ses données supprimées de la base.", "ok");
+
+      if (compData?.archivistUid) {
+        try {
+          const fn = functions.httpsCallable("deleteArchivistAuthUser");
+          await fn({ uid: compData.archivistUid });
+          showAlert("Entreprise et compte Authentication supprimés.", "ok");
+        } catch (_) {
+          showAlert("Données Firestore supprimées. Fonction Auth non déployée : retirez " + (compData.archivistEmail || "") + " dans Console Firebase > Authentication.", "warn");
+        }
+      } else {
+        showAlert("Entreprise et toutes ses données supprimées de la base.", "ok");
+      }
     } catch (err) {
       showAlert("Erreur suppression entreprise : " + err.message, "err");
     }
