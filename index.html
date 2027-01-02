@@ -572,6 +572,7 @@
   let currentPreviewUrl = null, navHistory = [];
   let activeArchPage = "dashboard", activeDeptId = "", activeDeptName = "";
   let inboxListOpen = false, deleteModeActive = false, selectedFileKeys = new Set(), activeSaPage = "list";
+  let authBlockedByCompany = false;
 
   const params = new URLSearchParams(window.location.search);
   const urlCompId = params.get("company"), urlDeptId = params.get("dept");
@@ -751,7 +752,7 @@
     showAlert("Pour installer Archidoc sur Android ou Windows : vérifiez que icon-192.png et icon-512.png sont déposés à côté de index.html sur GitHub, puis utilisez le menu du navigateur → Installer.", "info");
   };
 
-  function showAlert(msg, type = "info") { const el = document.getElementById("globalAlert"); el.className = `alert alert-${type}`; el.textContent = msg; el.classList.remove("hidden"); clearTimeout(showAlert._t); showAlert._t = setTimeout(() => el.classList.add("hidden"), 5500); }
+  function showAlert(msg, type = "info") { const el = document.getElementById("globalAlert"); el.className = `alert alert-${type}`; el.textContent = msg; el.classList.remove("hidden"); clearTimeout(showAlert._t); showAlert._t = setTimeout(() => el.classList.add("hidden"), 6000); }
   function showView(id) { ["viewSuperAdmin", "viewArchivist", "viewDepartment"].forEach(v => document.getElementById(v).classList.toggle("hidden", v !== id)); }
   function formatBytes(b) { if (b < 1024) return b + " o"; if (b < 1048576) return (b / 1024).toFixed(1) + " Ko"; return (b / 1048576).toFixed(2) + " Mo"; }
   function escapeAttr(s) { return String(s).replace(/'/g, "\\'"); }
@@ -781,6 +782,22 @@
     return (parts.join("__") || "document") + ext;
   }
 
+  async function deleteCollectionBatch(colRef) {
+    while (true) {
+      const snap = await colRef.limit(400).get();
+      if (snap.empty) break;
+      const batch = db.batch();
+      snap.docs.forEach(d => batch.delete(d.ref));
+      await batch.commit();
+    }
+  }
+
+  async function deleteArchivedFileCompletely(companyId, deptId, fileId) {
+    const fileRef = db.collection("companies").doc(companyId).collection("departments").doc(deptId).collection("files").doc(fileId);
+    await deleteCollectionBatch(fileRef.collection("chunks"));
+    await fileRef.delete();
+  }
+
   updateOnlineBanner();
 
   if (urlCompId && urlDeptId) {
@@ -790,14 +807,14 @@
     auth.onAuthStateChanged(async (user) => {
       cleanupListeners(); navHistory = [];
       if (!user) {
-        currentRole = null; currentUser = null;
+        currentRole = null; currentUser = null; currentCompanyId = null;
         document.getElementById("btnLogout").classList.add("hidden");
         document.getElementById("roleBadge").classList.add("hidden");
         document.getElementById("headerAvatar").classList.add("hidden");
         document.getElementById("userLabel").textContent = "";
         renderNav(); updateBreadcrumb(); updateOnlineBanner();
 
-        if (!navigator.onLine) {
+        if (!navigator.onLine && !authBlockedByCompany) {
           restoreCachedDashboard();
           setLoginModalLocked(false);
           document.getElementById("loginModal").classList.add("hidden");
@@ -814,6 +831,7 @@
         return;
       }
 
+      authBlockedByCompany = false;
       updateOnlineBanner();
       currentUser = user;
       setLoginModalLocked(false);
@@ -825,14 +843,19 @@
   }
 
   document.getElementById("btnLogout").addEventListener("click", async () => {
+    authBlockedByCompany = false;
     await auth.signOut();
     clearLocalCacheAndUI();
   });
 
   document.getElementById("formLogin").addEventListener("submit", async (e) => {
     e.preventDefault();
-    try { await auth.signInWithEmailAndPassword(document.getElementById("loginEmail").value.trim(), document.getElementById("loginPassword").value); }
-    catch (err) { showAlert("Connexion impossible : " + err.message, "err"); }
+    try {
+      authBlockedByCompany = false;
+      await auth.signInWithEmailAndPassword(document.getElementById("loginEmail").value.trim(), document.getElementById("loginPassword").value);
+    } catch (err) {
+      showAlert("Connexion impossible : " + err.message, "err");
+    }
   });
 
   function renderAvatar(photoData, email) {
@@ -844,8 +867,17 @@
     const userRef = db.collection("users").doc(user.uid);
     const snap = await userRef.get();
     let profile = snap.exists ? snap.data() : null;
-    if (!profile && user.email.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase()) { profile = { role: "super_admin", email: user.email, createdAt: new Date().toISOString() }; await userRef.set(profile); }
-    if (!profile) { showAlert("Profil non autorisé.", "err"); await auth.signOut(); return; }
+    if (!profile && user.email.toLowerCase() === SUPER_ADMIN_EMAIL.toLowerCase()) {
+      profile = { role: "super_admin", email: user.email, createdAt: new Date().toISOString() };
+      await userRef.set(profile);
+    }
+    if (!profile) {
+      authBlockedByCompany = true;
+      clearLocalCacheAndUI();
+      showAlert("Compte archiviste supprimé ou non autorisé.", "err");
+      await auth.signOut();
+      return;
+    }
 
     const badge = document.getElementById("roleBadge"); badge.classList.remove("hidden");
     document.getElementById("userLabel").textContent = user.email;
@@ -855,12 +887,28 @@
       currentRole = "super_admin"; badge.textContent = "Super Admin"; openSaPage("list"); showView("viewSuperAdmin");
       db.collection("companies").orderBy("createdAt", "desc").onSnapshot(renderCompaniesSnap);
     } else if (profile.role === "archiviste") {
-      currentRole = "archiviste"; currentCompanyId = profile.companyId; badge.textContent = "Archiviste"; showView("viewArchivist");
-      companyListener = db.collection("companies").doc(currentCompanyId).onSnapshot((compSnap) => {
+      const compRef = db.collection("companies").doc(profile.companyId || "");
+      const initialComp = await compRef.get();
+      if (!initialComp.exists || initialComp.data().status === "blocked") {
+        authBlockedByCompany = true;
+        clearLocalCacheAndUI();
+        showAlert(!initialComp.exists ? "Cette entreprise n'existe plus dans la base." : "Cette entreprise est bloquée par le Super Admin.", "err");
+        await auth.signOut();
+        return;
+      }
+
+      currentRole = "archiviste";
+      currentCompanyId = profile.companyId;
+      badge.textContent = "Archiviste";
+      showView("viewArchivist");
+
+      companyListener = compRef.onSnapshot(async (compSnap) => {
         if (!compSnap.exists || compSnap.data().status === "blocked") {
+          authBlockedByCompany = true;
+          cleanupListeners();
           clearLocalCacheAndUI();
-          showAlert("Entreprise supprimée ou bloquée.", "err");
-          auth.signOut();
+          showAlert(!compSnap.exists ? "Entreprise supprimée." : "Entreprise bloquée par le Super Admin.", "err");
+          await auth.signOut();
           return;
         }
         const comp = compSnap.data();
@@ -870,6 +918,7 @@
         const pBadge = document.getElementById("archPlanBadge"); pBadge.textContent = "Palier " + plan;
         pBadge.className = "badge " + (plan === "Pro" ? "badge-pro" : plan === "Entreprise" ? "badge-ent" : "badge-green");
       });
+
       startRealtimeDepartments();
       openArchPage("dashboard", "", "", false);
     }
@@ -930,22 +979,32 @@
     document.getElementById("kpiCompanies").textContent = total; document.getElementById("kpiActiveCompanies").textContent = active; document.getElementById("kpiBlockedCompanies").textContent = blocked;
   }
   window.toggleCompany = (id, s) => db.collection("companies").doc(id).update({ status: s === "active" ? "blocked" : "active" });
+
   window.deleteCompany = async (id) => {
-    if (!confirm("Supprimer définitivement cette entreprise et ses archives ?")) return;
-    const compRef = db.collection("companies").doc(id);
-    const deptsSnap = await compRef.collection("departments").get();
-    for (const d of deptsSnap.docs) {
-      const filesSnap = await d.ref.collection("files").get();
-      for (const f of filesSnap.docs) {
-        const chunksSnap = await f.ref.collection("chunks").get();
-        await Promise.all(chunksSnap.docs.map(c => c.ref.delete()));
-        await f.ref.delete();
+    if (!confirm("Supprimer définitivement cette entreprise, ses départements et tous ses fichiers ?")) return;
+    try {
+      const compRef = db.collection("companies").doc(id);
+      const compSnap = await compRef.get();
+      const compData = compSnap.exists ? compSnap.data() : null;
+
+      const deptsSnap = await compRef.collection("departments").get();
+      for (const d of deptsSnap.docs) {
+        const filesSnap = await d.ref.collection("files").get();
+        for (const f of filesSnap.docs) {
+          await deleteCollectionBatch(f.ref.collection("chunks"));
+          await f.ref.delete();
+        }
+        await d.ref.delete();
       }
-      await d.ref.delete();
+      if (compData?.archivistUid) {
+        await db.collection("users").doc(compData.archivistUid).delete().catch(() => {});
+      }
+      await compRef.delete();
+      localStorage.removeItem(CACHE_KEY);
+      showAlert("Entreprise et toutes ses données supprimées de la base.", "ok");
+    } catch (err) {
+      showAlert("Erreur suppression entreprise : " + err.message, "err");
     }
-    await compRef.delete();
-    localStorage.removeItem(CACHE_KEY);
-    showAlert("Entreprise et cache local supprimés.", "ok");
   };
 
   document.getElementById("formCreateDept").addEventListener("submit", async (e) => {
@@ -1056,15 +1115,17 @@
 
   window.confirmDeleteSelected = async () => {
     if (!selectedFileKeys.size) { showAlert("Cochez au moins un fichier ou une date.", "warn"); return; }
-    if (!confirm(`Supprimer définitivement ${selectedFileKeys.size} fichier(s) ?`)) return;
-    for (const key of Array.from(selectedFileKeys)) {
-      const [deptId, fileId] = key.split("::");
-      const fRef = db.collection("companies").doc(currentCompanyId).collection("departments").doc(deptId).collection("files").doc(fileId);
-      const chunks = await fRef.collection("chunks").get();
-      await Promise.all(chunks.docs.map(c => c.ref.delete()));
-      await fRef.delete();
+    if (!confirm(`Supprimer définitivement ${selectedFileKeys.size} fichier(s) de la base ?`)) return;
+    try {
+      for (const key of Array.from(selectedFileKeys)) {
+        const [deptId, fileId] = key.split("::");
+        await deleteArchivedFileCompletely(currentCompanyId, deptId, fileId);
+      }
+      showAlert("Fichier(s) supprimé(s) de la base.", "ok");
+      closeArchiveListPanel();
+    } catch (err) {
+      showAlert("Erreur suppression : " + err.message, "err");
     }
-    showAlert("Suppression effectuée.", "ok"); closeArchiveListPanel();
   };
 
   function cleanBase64(raw) { let s = String(raw || "").trim(); const i = s.indexOf("base64,"); if (i !== -1) s = s.slice(i + 7); return s.replace(/[^A-Za-z0-9+/=]/g, ""); }
@@ -1104,6 +1165,8 @@
     currentRole = "dept";
     document.getElementById("mainContent").classList.remove("hidden");
     showView("viewDepartment"); renderNav();
+    const compSnap = await db.collection("companies").doc(compId).get();
+    if (!compSnap.exists || compSnap.data().status === "blocked") { showAlert("Entreprise inactive ou supprimée.", "err"); return; }
     const snap = await db.collection("companies").doc(compId).collection("departments").doc(deptId).get();
     if (!snap.exists) { showAlert("Lien invalide.", "err"); return; }
     activeDeptData = { id: deptId, companyId: compId, ...snap.data() };
